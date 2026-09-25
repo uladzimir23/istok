@@ -1,11 +1,19 @@
 ---
 title: ADR-012 — Monorepo apps + packages on Bun workspaces
-description: Переход с плоской структуры (ADR-007) на монорепо-раскладку `apps/{web,admin,pocketbase}` + `packages/design-system` на Bun workspaces. Триггер — три активных деплой-таргета с общим design-system.
+description: Переход с плоской структуры (ADR-007) на монорепо-раскладку `apps/{site,admin} + services/pocketbase` + `packages/design-system` на Bun workspaces. Триггер — три активных деплой-таргета с общим design-system.
 order: 12
 status: accepted
 supersedes: ADR-007
 date: 2026-09-19
+lastRefined: 2026-09-25
 ---
+
+> **Refinement 2026-09-25** (по референсу clariva-spa): исходная раскладка
+> `apps/{web,admin,pocketbase}` уточнена до `apps/{site,admin}` + `services/pocketbase`:
+> - `apps/web` → `apps/site` (семантически «сайт», не «web-стек»);
+> - `apps/pocketbase` → `services/pocketbase` (PB — сервис, не JS-приложение).
+>
+> Ниже по тексту сохранены исходные названия для истории миграции.
 
 # ADR-012 — Monorepo apps + packages on Bun workspaces
 
@@ -36,7 +44,7 @@ ADR-007 (2026-05-01) зафиксировал плоскую структуру 
   канонического места, где отражена симметрия «сайт / админка / PB»; новый проект фабрики,
   скопировавший этот шаблон, наследует ту же путаницу.
 
-### B. Bun workspaces, `apps/{web,admin,pocketbase}` + `packages/design-system`
+### B. Bun workspaces, `apps/{site,admin} + services/pocketbase` + `packages/design-system`
 - Плюсы: canonical monorepo layout, три деплой-юнита в одном месте; общий пакет
   design-system сидит там, где ожидается; каркас готов принять `packages/content-schema`,
   `packages/ui`, второй `apps/mobile` без реструктуризации; онбординг новых проектов
