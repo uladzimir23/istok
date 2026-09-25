@@ -41,7 +41,7 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
 
       - name: web — lint + typecheck + validate content
-        working-directory: apps/web
+        working-directory: apps/site
         run: |
           bun install --frozen-lockfile
           bun run lint
@@ -82,7 +82,7 @@ jobs:
         uses: docker/build-push-action@f9f3042f7e2789586610d6e8b85c8f03e5195baf # v7.2.0
         with:
           context: .
-          file: apps/web/Dockerfile
+          file: apps/site/Dockerfile
           push: true
           tags: |
             ${{ env.IMAGE }}:latest
@@ -113,8 +113,8 @@ jobs:
       - name: Build & push pocketbase
         uses: docker/build-push-action@f9f3042f7e2789586610d6e8b85c8f03e5195baf # v7.2.0
         with:
-          context: apps/pocketbase
-          file: apps/pocketbase/Dockerfile
+          context: services/pocketbase
+          file: services/pocketbase/Dockerfile
           push: true
           tags: |
             ${{ env.IMAGE_PB }}:latest

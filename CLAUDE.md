@@ -12,7 +12,7 @@
   бренд-архитектура (один сайт, два бренда), content-as-code (PocketBase отложен в Phase 2
   по триггерам), плоская структура. Hosting-цепочка: ADR-006 (Docker VPS) → ADR-008
   (GitHub Pages) → **ADR-009 (сервер агентства SYNC, Hetzner)** — актуальное.
-- **Phase 1 имплементация — выполнена (2026-06-26).** Собран рабочий сайт: `apps/web/`
+- **Phase 1 имплементация — выполнена (2026-06-26).** Собран рабочий сайт: `apps/site/`
   (Next.js 16, App Router, TS strict, FSD-lite), все категории (кресла, кроватки,
   корпусная → комоды/столы/стеллажи/шкафы) + карточки товаров (SSG), дизайн-система
   Исток/ELIS, ~18 виджетов, 26 MDX-товаров с Zod-валидацией, SEO. `bun run build` проходит.
@@ -20,7 +20,7 @@
   `nginx:alpine` в Docker-образе; деплой `push → GHCR → ssh → compose` на `89.169.54.11`,
   порт 3008 (3007 занят другим стеком). Host-nginx проксирует apex `istokmebel.by` +
   `www.istokmebel.by` + preview `new.istokmebel.by` → 127.0.0.1:3008. Обвязка в репо:
-  `apps/{web,admin}/Dockerfile`, `infra/nginx/{container.conf,istokmebel.by.conf,new.istokmebel.by.conf}`,
+  `apps/{site,admin}/Dockerfile`, `infra/nginx/{container.conf,istokmebel.by.conf,new.istokmebel.by.conf}`,
   `infra/docker-compose.yml`, `.github/workflows/deploy.yml`. Карта сервера — внешний волт
   `~/Desktop/sync-agency-server/`.
 - **DNS-cutover apex завершён (2026-09-18).** `istokmebel.by` и `www.istokmebel.by`
@@ -100,7 +100,7 @@
 | Backend Phase 2 | **PocketBase** при наступлении trigger-условий (см. ADR-005) | [[ADR-001]] (superseded), [[ADR-005]] |
 | Бренд-архитектура | Один сайт `istokmebel.by`, ELIS — раздел `/krovatki` со своей темой | [[ADR-003]] |
 | Хостинг | **Сервер агентства SYNC** (Hetzner, GHCR + compose, `nginx:alpine` раздаёт static export); `new.istokmebel.by` | [[ADR-009]] (supersedes [[ADR-008]], [[ADR-006]]) |
-| Структура репо | Монорепо `apps/{web,admin,pocketbase}` + `packages/design-system` + `content/` (Bun workspaces web/admin) | [[ADR-007]] superseded 2026-09-19 |
+| Структура репо | Монорепо `apps/{site,admin}` + `services/pocketbase` + `packages/design-system` + `content/` (Bun workspaces) | [[ADR-007]] superseded 2026-09-19 |
 | Аналитика | **Яндекс.Метрика + GA4** + пиксели | базис, отдельный ADR |
 | Формы | **react-hook-form + zod**, submit через `Promise.allSettled` | паттерн comforthotel ADR-014 |
 | AI-пайплайн | Gemini + Krea (формализуем как playbook позже, отдельный ADR Phase 2+) | отложено |
@@ -112,32 +112,34 @@
 ```
 istok/
 ├── apps/
-│   ├── web/                         # Next.js 16 сайт (ADR-002)
+│   ├── site/                        # Next.js 16 сайт (ADR-002)
 │   │   ├── src/{app,widgets,features,entities,shared}/   # FSD-lite
+│   │   ├── src/app/not-found.tsx    # 404 (кастомная страница)
 │   │   ├── scripts/{validate-content,pb/*}.ts
 │   │   ├── next.config.ts           # output:"export", loadPaths="../.."
 │   │   ├── Dockerfile               # multi-stage: bun deps → node build → nginx:alpine
 │   │   └── package.json
-│   ├── admin/                       # Vite + React SPA админка (ADR-011)
-│   │   ├── src/
-│   │   ├── vite.config.ts           # loadPaths="../.."
-│   │   ├── Dockerfile
-│   │   └── package.json
-│   └── pocketbase/                  # PocketBase бинарь + миграции + hooks (ADR-010)
-│       ├── Dockerfile               # без package.json — из workspaces исключён
+│   └── admin/                       # Vite + React SPA админка (ADR-011)
+│       ├── src/
+│       ├── vite.config.ts           # loadPaths="../.."
+│       ├── Dockerfile
+│       └── package.json
+├── services/
+│   └── pocketbase/                  # PocketBase бинарь + миграции (ADR-010)
+│       ├── Dockerfile               # свой build-context, package.json нет
 │       ├── pb_data/                 # в git не идёт (persistent volume)
 │       └── pb_migrations/
 ├── packages/
-│   └── design-system/               # SCSS токены/миксины/базы (общий для web + admin)
+│   └── design-system/               # SCSS токены/миксины/базы (общий для site + admin)
 ├── content/                         # MDX (Phase 1) — уезжает в PB (Phase 2)
 │   ├── products/{chairs,cabinets,cribs}/    # 26 MDX-товаров
 │   └── projects/                    # портфолио госзаказа
-├── infra/                           # IaC деплоя (ADR-009)
+├── infra/                           # IaC прод-деплоя (ADR-009)
 │   ├── nginx/{container,istokmebel.by,new.istokmebel.by}.conf
 │   └── docker-compose.yml           # источник для /opt/istok/ на сервере
-├── docker-compose.dev.yml           # локальный dev-стек (PB рядом с web+admin dev)
+├── docker-compose.dev.yml           # локальный dev: PB рядом с site+admin dev
 ├── docs/                            # Obsidian vault (Johnny Decimal 00–97)
-├── package.json                     # workspaces: apps/*, packages/*
+├── package.json                     # workspaces: apps/site, apps/admin, packages/*
 ├── .dockerignore
 ├── .github/workflows/deploy.yml     # CI: 3 образа (site+admin+pb) → GHCR → ssh compose
 ├── .claude/{agents,skills,settings.local.json}

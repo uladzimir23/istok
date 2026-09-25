@@ -37,7 +37,7 @@ coverage/
 web-legacy/
 
 # Next.js export output
-apps/web/out/
+apps/site/out/
 
 # TypeScript incremental build cache
 *.tsbuildinfo
@@ -56,11 +56,11 @@ pb_data/
 /tilda-old/
 
 # PocketBase (Phase 2) — бинарь не коммитим (pb_data уже игнорится)
-apps/pocketbase/pocketbase
-apps/pocketbase/pb.zip
+services/pocketbase/pocketbase
+services/pocketbase/pb.zip
 
 # PB-снапшот для билда (генерируется prebuild)
-apps/web/.pb/
+apps/site/.pb/
 
 # PB-фото (скачиваются export-ом на билд)
-apps/web/public/images/pb/
+apps/site/public/images/pb/

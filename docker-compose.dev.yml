@@ -4,7 +4,7 @@
 #
 # Использование:
 #   docker compose -f docker-compose.dev.yml up -d pb
-#   bun --cwd apps/web dev
+#   bun --cwd apps/site dev
 #   bun --cwd apps/admin dev
 #
 # Первый запуск: создать суперюзера в дашборде http://127.0.0.1:8090/_/
@@ -13,15 +13,15 @@
 services:
   pb:
     build:
-      context: ./apps/pocketbase
+      context: ./services/pocketbase
       dockerfile: Dockerfile
     container_name: istok-pb-dev
     restart: unless-stopped
     ports:
       - "127.0.0.1:8090:8090"   # web/admin ходят на http://127.0.0.1:8090
     volumes:
-      - ./apps/pocketbase/pb_data:/pb/pb_data
-      - ./apps/pocketbase/pb_migrations:/pb/pb_migrations
+      - ./services/pocketbase/pb_data:/pb/pb_data
+      - ./services/pocketbase/pb_migrations:/pb/pb_migrations
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8090/api/health"]
       interval: 30s

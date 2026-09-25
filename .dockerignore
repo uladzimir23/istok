@@ -4,17 +4,17 @@
 
 # Зависимости и build-выводы (ставятся/генерятся внутри образа)
 **/node_modules
-apps/web/.next
-apps/web/out
+apps/site/.next
+apps/site/out
 apps/admin/dist
 .next
 out
 
 # PocketBase: данные и локальный бинарь — не нужны ни одному образу
-# (site/admin делят этот контекст; PB-образ собирается из apps/pocketbase/).
-apps/pocketbase/pb_data
-apps/pocketbase/pocketbase
-apps/pocketbase/pb.zip
+# (site/admin делят этот контекст; PB-образ собирается из services/pocketbase/).
+services/pocketbase/pb_data
+services/pocketbase/pocketbase
+services/pocketbase/pb.zip
 
 # VCS / CI / редакторы / приватка
 .git
