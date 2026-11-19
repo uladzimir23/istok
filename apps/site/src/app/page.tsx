@@ -15,13 +15,14 @@ import { CTABand } from "@/widgets/CTABand";
 import {
   getProductsByCategory,
   getCabinetSubCategory,
+  getCabinetsBySub,
   type CabinetSubCategory,
 } from "@/entities/product";
 import type { Product } from "@/entities/product";
 import { getAllProjects } from "@/entities/project";
 
 const CHAIR_LABELS: Record<string, string> = {
-  m1: "М1", m2: "М2", m3: "М3", "m3-1": "М3-1", "m3-g": "М3-Г", "pm-1": "ПМ-1",
+  m1: "М1", m2: "М2", m3: "М3", "m3-1": "М3-1", "m3-g": "М3-Г", "pm-1": "ПМ-1", m4: "М4",
 };
 const CHAIR_DESCRIPTIONS: Record<string, string> = {
   m1: "Базовое театральное кресло с откидным сиденьем. Антивандальная обивка.",
@@ -30,6 +31,7 @@ const CHAIR_DESCRIPTIONS: Record<string, string> = {
   "m3-1": "Топовая модель. Высокая спинка, мягкое сиденье, расширенные опции.",
   "m3-g": "Гостевое исполнение М3. Без откидного сиденья.",
   "pm-1": "Полумягкое для образовательных и общественных пространств.",
+  m4: "Новая модель. Деревянные подлокотники полного обхвата, современный силуэт.",
 };
 const CHAIR_PRICES: Record<string, string> = {
   m1: "от 260 BYN", m2: "от 295 BYN", m3: "от 340 BYN",
@@ -42,6 +44,7 @@ const CABINET_SUB_LABEL: Record<CabinetSubCategory, string> = {
   stoly: "Столы",
   stelazhi: "Стеллажи",
   shkafy: "Шкафы",
+  spalnya: "Мебель для спальни",
 };
 
 function toChairItem(p: Product): CollectionItem {
@@ -57,15 +60,15 @@ function toChairItem(p: Product): CollectionItem {
   };
 }
 
-function toCribItem(p: Product): CollectionItem {
+function toSpalnyaItem(p: Product): CollectionItem {
   return {
     slug: p.slug,
     name: p.name,
-    shortLabel: p.name.toUpperCase(),
+    shortLabel: p.name.split(" ")[0].toUpperCase(),
     description: p.summary,
     hero: p.hero.src,
     thumb: p.hero.src,
-    href: `/krovatki/${p.slug}/`,
+    href: `/spalnya/${p.slug}/`,
   };
 }
 
@@ -85,7 +88,7 @@ function toCabinetItem(p: Product, sub: CabinetSubCategory, indexInSub: number):
 
 function buildCabinetGroups(products: Product[]): CollectionGroup[] {
   const buckets: Record<CabinetSubCategory, Product[]> = {
-    komody: [], stoly: [], stelazhi: [], shkafy: [],
+    komody: [], stoly: [], stelazhi: [], shkafy: [], spalnya: [],
   };
   for (const p of products) {
     const sub = getCabinetSubCategory(p);
@@ -100,7 +103,7 @@ function buildCabinetGroups(products: Product[]): CollectionGroup[] {
 
 export default function Home() {
   const chairs = getProductsByCategory("chairs").map(toChairItem);
-  const cribs = getProductsByCategory("cribs").map(toCribItem);
+  const spalnya = getCabinetsBySub("spalnya").map(toSpalnyaItem);
   const cabinetGroups = buildCabinetGroups(getProductsByCategory("cabinets"));
 
   return (
@@ -119,7 +122,7 @@ export default function Home() {
         withAmbient
       />
       <CollectionSwitcher
-        eyebrow="Производство · Берёза + MDF"
+        eyebrow="Берёза + ЛДСП 18мм"
         title="КОРПУСНАЯ МЕБЕЛЬ"
         groups={cabinetGroups}
         catalogHref="/korpusnaya/"
@@ -129,11 +132,11 @@ export default function Home() {
       <ProjectsTeaser projects={getAllProjects()} />
       <Certificates />
       <CollectionSwitcher
-        eyebrow="ELIS Kids Beds"
-        title="ДЕТСКИЕ КРОВАТКИ"
-        items={cribs}
-        catalogHref="/krovatki/"
-        catalogLabel="Все кроватки"
+        eyebrow="Мебель из МДФ"
+        title="МЕБЕЛЬ ДЛЯ СПАЛЬНИ"
+        items={spalnya}
+        catalogHref="/spalnya/"
+        catalogLabel="Вся спальня"
         withAmbient
       />
       <FAQ />

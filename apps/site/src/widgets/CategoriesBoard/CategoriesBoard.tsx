@@ -20,7 +20,7 @@ const CARDS: Card[] = [
     num: "01",
     eyebrow: "B2B / Госзаказ",
     title: "Театральные кресла",
-    meta: "6 моделей · с 2008",
+    meta: "6 моделей · с 2001",
     href: "/kresla/",
     photo: "/images/categories/chairs.jpg",
     text: "light",
@@ -36,11 +36,11 @@ const CARDS: Card[] = [
   },
   {
     num: "03",
-    eyebrow: "ELIS Kids Beds",
-    title: "Детские кроватки",
-    meta: "8 моделей · берёза · подростковые",
-    href: "/krovatki/",
-    photo: "/images/categories/cribs.jpg",
+    eyebrow: "Мебель из МДФ",
+    title: "Мебель для спальни",
+    meta: "Комоды · тумбы · тахты · шкафы",
+    href: "/spalnya/",
+    photo: "/images/spalnya/komod/01.jpg",
     text: "dark",
   },
   {
@@ -56,7 +56,7 @@ const CARDS: Card[] = [
 
 export function CategoriesBoard() {
   return (
-    <section className={styles.section} aria-labelledby="cat-board-h2">
+    <section id="catalog" className={styles.section} aria-labelledby="cat-board-h2">
       <Reveal>
         <header className={styles.head}>
           <p className={styles.eyebrow}>
@@ -69,7 +69,7 @@ export function CategoriesBoard() {
             </h2>
             <p className={styles.lede}>
               Четыре направления одной фабрики. Каждое — отдельная производственная
-              цепочка, технология и каталог.
+              цепочка и каталог.
             </p>
           </div>
         </header>

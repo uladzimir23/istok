@@ -14,10 +14,10 @@ export function HeroBanner() {
             <Wordmark className={styles.wordmark} />
           </h1>
           <p className={styles.tagline}>
-            Кресла, корпусная мебель, кроватки ELIS · Беларусь, с 2008
+            Кресла, корпусная мебель, мебель для спальни · Беларусь, с 2001
           </p>
           <div className={styles.foot}>
-            <Link href="/kresla/" className={styles.cta}>
+            <Link href="/katalog/" className={styles.cta}>
               Перейти в каталог
               <ArrowIcon variant="chevron" direction="right" size="0.85em" />
             </Link>

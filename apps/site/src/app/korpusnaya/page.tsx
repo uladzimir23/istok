@@ -30,12 +30,12 @@ const COVERS: Record<string, { src: string; alt: string }> = {
 };
 
 export default function KorpusnayaPage() {
-  const cards = CATEGORIES.filter((c) => c.source.type === "cabinet-sub").map(
-    (c) => {
-      const key = c.source.type === "cabinet-sub" ? c.source.key : "komody";
-      return { cat: c, cover: COVERS[c.slug], count: getCabinetsBySub(key).length };
-    },
-  );
+  const cards = CATEGORIES.filter(
+    (c) => c.source.type === "cabinet-sub" && c.source.key !== "spalnya",
+  ).map((c) => {
+    const key = c.source.type === "cabinet-sub" ? c.source.key : "komody";
+    return { cat: c, cover: COVERS[c.slug], count: getCabinetsBySub(key).length };
+  });
 
   return (
     <PageShell crumbs={[{ label: "Корпусная" }]}>

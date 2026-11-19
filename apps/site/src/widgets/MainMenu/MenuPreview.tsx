@@ -14,6 +14,7 @@ const PREVIEW: Array<{ rows: { name: string; meta?: string; href?: string }[] }>
       { name: "М3-1 · Топовая", meta: "от 380 BYN", href: "/kresla/m3-1/" },
       { name: "М3-Г · Гостевая", meta: "от 320 BYN", href: "/kresla/m3-g/" },
       { name: "ПМ-1 · Полумягкое", meta: "от 215 BYN", href: "/kresla/pm-1/" },
+      { name: "М4 · Новинка", href: "/kresla/m4/" },
     ],
   },
   {
@@ -26,14 +27,10 @@ const PREVIEW: Array<{ rows: { name: string; meta?: string; href?: string }[] }>
   },
   {
     rows: [
-      { name: "Афина", href: "/krovatki/afina/" },
-      { name: "Доминика", href: "/krovatki/dominika/" },
-      { name: "Мелита", href: "/krovatki/melita/" },
-      { name: "Мишель", href: "/krovatki/mishel/" },
-      { name: "Николь", href: "/krovatki/nikol/" },
-      { name: "Паулина", href: "/krovatki/paulina/" },
-      { name: "Эльза", href: "/krovatki/elza/" },
-      { name: "Ясмина", href: "/krovatki/yasmina/" },
+      { name: "Комод МДФ", href: "/spalnya/komod/" },
+      { name: "Тумба МДФ", href: "/spalnya/tumba/" },
+      { name: "Тахта МДФ", href: "/spalnya/takhta/" },
+      { name: "Шкаф МДФ", href: "/spalnya/shkaf/" },
     ],
   },
   {
@@ -46,7 +43,7 @@ const PREVIEW: Array<{ rows: { name: string; meta?: string; href?: string }[] }>
   },
   {
     rows: [
-      { name: "Производство в Березино", meta: "с 2008 года" },
+      { name: "Производство в Березино", meta: "с 2001 года" },
       { name: "Полный цикл", meta: "заготовка → отгрузка" },
       { name: "≈ ⅓ залов РБ", meta: "по госзаказу" },
       { name: "СНГ + ЕС", meta: "география поставок" },

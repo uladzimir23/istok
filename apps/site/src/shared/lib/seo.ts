@@ -1,18 +1,27 @@
 export const SITE = {
   url: process.env.SITE_URL || "https://istokmebel.by",
   name: "Исток-мебель",
-  legal: "ОДО «Исток-Мебель»",
+  legal: "ООО «Элис»",
+  unp: "500320745",
   phone: "+375 29 587-34-40",
+  phoneLabel: "Кресла",
   phoneAlt: "+375 44 594-70-46",
+  phoneAltLabel: "Мебель",
   email: "istok-mebel@mail.ru",
   telegram: "https://t.me/fomz1",
   viber: "viber://add?number=80293037755",
   address: {
-    // Производственная площадка фабрики.
     streetAddress: "ул. Зелёная, д. 31",
     addressLocality: "Березино",
     addressRegion: "Минская область",
-    postalCode: "222160",
+    postalCode: "223311",
+    addressCountry: "BY",
+  },
+  legalAddress: {
+    streetAddress: "д. Зарудичи",
+    addressLocality: "Сморгонский р-н",
+    addressRegion: "Гродненская область",
+    postalCode: "231001",
     addressCountry: "BY",
   },
 } as const;

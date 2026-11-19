@@ -1,0 +1,16 @@
+.group {
+  margin-block-start: var(--space-2xl, 4rem);
+
+  &:first-of-type {
+    margin-block-start: 0;
+  }
+}
+
+.groupTitle {
+  font-size: var(--fs-xl, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  padding-block-end: var(--space-m, 1.5rem);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  margin-block-end: 0;
+}

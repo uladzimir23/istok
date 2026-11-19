@@ -10,10 +10,10 @@ interface Stat {
 }
 
 const STATS: Stat[] = [
-  { value: 18, label: "лет производства", note: "с 2008 года" },
+  { value: 25, label: "лет производства", note: "с 2001 года" },
   { raw: "≈⅓", label: "залов РБ", note: "по госзаказу на кресла" },
   { raw: "СНГ + ЕС", label: "география", note: "поставки за пределы РБ" },
-  { value: 26, label: "моделей в каталоге", note: "кресла · корпусная · ELIS" },
+  { value: 26, label: "моделей в каталоге", note: "кресла · корпусная · спальня" },
 ];
 
 export function AboutStrip() {

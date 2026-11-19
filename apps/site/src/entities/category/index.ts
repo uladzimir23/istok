@@ -8,7 +8,7 @@ export interface CategoryConfig {
   brand: Brand;
   source: { type: "category"; key: ProductCategory } | {
     type: "cabinet-sub";
-    key: "komody" | "stoly" | "stelazhi" | "shkafy";
+    key: "komody" | "stoly" | "stelazhi" | "shkafy" | "spalnya";
   };
 }
 
@@ -27,7 +27,7 @@ export const CATEGORIES: CategoryConfig[] = [
     title: "Театральные и зрительские кресла",
     eyebrow: "Кресла «Исток-мебель»",
     description:
-      "Кресла для театров, домов культуры, концертных залов. Поставки по госзаказу с 2008 года.",
+      "Кресла для театров, домов культуры, концертных залов. Поставки по госзаказу с 2001 года.",
     brand: "istok",
     source: { type: "category", key: "chairs" },
   },
@@ -62,6 +62,14 @@ export const CATEGORIES: CategoryConfig[] = [
     description: "Распашные и купе. Под индивидуальные размеры.",
     brand: "istok",
     source: { type: "cabinet-sub", key: "shkafy" },
+  },
+  {
+    slug: "spalnya",
+    title: "Мебель для спальни",
+    eyebrow: "Мебель для спальни",
+    description: "Комоды, тумбы, тахты и шкафы из МДФ — современный дизайн с панельными фасадами.",
+    brand: "istok",
+    source: { type: "cabinet-sub", key: "spalnya" },
   },
 ];
 

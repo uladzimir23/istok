@@ -6,12 +6,9 @@ import { asset } from "@/shared/lib/assetPath";
 import styles from "./Footer.module.scss";
 
 const CATALOG = [
-  { href: "/kresla/", label: "Кресла" },
-  { href: "/komody/", label: "Комоды" },
-  { href: "/stoly/", label: "Столы" },
-  { href: "/stelazhi/", label: "Стеллажи" },
-  { href: "/shkafy/", label: "Шкафы" },
-  { href: "/krovatki/", label: "Кроватки ELIS" },
+  { href: "/kresla/", label: "Театральные кресла" },
+  { href: "/korpusnaya/", label: "Корпусная мебель" },
+  { href: "/spalnya/", label: "Мебель для спальни" },
 ];
 
 const COMPANY = [
@@ -53,9 +50,11 @@ export function Footer() {
         <div className={styles.col}>
           <span className={styles.label}>Связь</span>
           <p>
+            <span className={styles.phoneLabel}>{SITE.phoneLabel}</span>
             <a href={`tel:${SITE.phone.replace(/[^0-9+]/g, "")}`}>{SITE.phone}</a>
           </p>
           <p>
+            <span className={styles.phoneLabel}>{SITE.phoneAltLabel}</span>
             <a href={`tel:${SITE.phoneAlt.replace(/[^0-9+]/g, "")}`}>{SITE.phoneAlt}</a>
           </p>
           <p>
@@ -80,11 +79,21 @@ export function Footer() {
             {SITE.address.streetAddress}
             <br />
             {SITE.address.addressLocality}
-          </p>
-          <p className={styles.colMeta}>
-            {SITE.address.addressRegion}
             <br />
-            {SITE.address.postalCode}, {SITE.address.addressCountry}
+            <span className={styles.colMeta}>
+              {SITE.address.addressRegion}, {SITE.address.postalCode}
+            </span>
+          </p>
+          <p>
+            <strong>Юридический</strong>
+            <br />
+            {SITE.legalAddress.streetAddress}
+            <br />
+            <span className={styles.colMeta}>
+              {SITE.legalAddress.addressLocality},{" "}
+              {SITE.legalAddress.addressRegion},{" "}
+              {SITE.legalAddress.postalCode}
+            </span>
           </p>
         </div>
 
@@ -109,10 +118,10 @@ export function Footer() {
 
       <div className={styles.bottom}>
         <p className={styles.copyright}>
-          © {new Date().getFullYear()} {SITE.legal} · УНП ████████
+          © {new Date().getFullYear()} {SITE.legal} · УНП {SITE.unp}
         </p>
         <p className={styles.bottomMeta}>
-          Сайт: <a href={SITE.url}>{SITE.url.replace(/^https?:\/\//, "")}</a>
+          <a href={SITE.url}>{SITE.url.replace(/^https?:\/\//, "")}</a>
         </p>
       </div>
     </footer>

@@ -66,8 +66,8 @@ export function getProductBySlug(
   return loadAll().find((p) => p.category === category && p.slug === slug);
 }
 
-export type CabinetSubCategory = "komody" | "stoly" | "stelazhi" | "shkafy";
-const CABINET_SUB_PATTERN = /^\/images\/(komody|stoly|stelazhi|shkafy)\//;
+export type CabinetSubCategory = "komody" | "stoly" | "stelazhi" | "shkafy" | "spalnya";
+const CABINET_SUB_PATTERN = /^\/images\/(komody|stoly|stelazhi|shkafy|spalnya)\//;
 
 export function getCabinetSubCategory(p: ProductT): CabinetSubCategory | null {
   if (p.category !== "cabinets") return null;

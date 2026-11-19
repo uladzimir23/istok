@@ -48,8 +48,13 @@ pb_data/
 # Raw input (большие исходники клиента, не для git)
 # Перенести в docs/95 - Attachments/ под латинскими именами, когда дойдут руки
 /Мебель/
+/Мебель из ндф/
+/M4/
 /Фотографии кроваток 2/
 /Компания Исток - Вектор.svg
+
+# Generated script output
+apps/site/scripts/output/
 
 # Tilda export — 165 МБ статики, источник для контент-парсера
 # Живёт локально, индексируется в docs/20 - Audit/Tilda export inventory.md

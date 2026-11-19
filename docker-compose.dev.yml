@@ -1,14 +1,26 @@
-# Локальный dev-стек. Поднимает PocketBase рядом с ним, чтобы редактор контента
-# работал как в проде. Сам web/admin запускаются `bun run dev` вне контейнера —
-# hot-reload быстрее на маке, чем в docker-desktop VM.
-#
-# Использование:
-#   docker compose -f docker-compose.dev.yml up -d pb
+# Локальный dev-стек: PocketBase + Next.js site + Vite admin.
+# Все три сервиса в Docker — удобно для смоук-теста полного стека.
+# Для быстрой работы с кодом (hot-reload без VM-оверхеда) можно запускать
+# site/admin напрямую:
 #   bun --cwd apps/site dev
 #   bun --cwd apps/admin dev
 #
-# Первый запуск: создать суперюзера в дашборде http://127.0.0.1:8090/_/
-# (или через `docker exec istok-pb-dev /pb/pocketbase superuser upsert <email> <pass>`).
+# Полный стек:
+#   docker compose -f docker-compose.dev.yml up -d
+#
+# Только PocketBase (apps через bun вне Docker):
+#   docker compose -f docker-compose.dev.yml up -d pb
+#   export PB_URL=http://127.0.0.1:8092
+#
+# Порты:
+#   http://127.0.0.1:3000  — сайт (Next.js dev)
+#   http://127.0.0.1:5174  — админка (Vite dev)
+#   http://127.0.0.1:8092/_/ — PocketBase dashboard
+#
+# Порт 8092 (не 8090/8091) — 8091 занят ops_2026_11_minsk_sweep.
+#
+# Первый запуск PB — создать суперюзера:
+#   docker exec istok-pb-dev /pb/pocketbase superuser upsert <email> <pass>
 
 services:
   pb:
@@ -18,7 +30,7 @@ services:
     container_name: istok-pb-dev
     restart: unless-stopped
     ports:
-      - "127.0.0.1:8090:8090"   # web/admin ходят на http://127.0.0.1:8090
+      - "127.0.0.1:8092:8090"   # хост:8092 → контейнер:8090
     volumes:
       - ./services/pocketbase/pb_data:/pb/pb_data
       - ./services/pocketbase/pb_migrations:/pb/pb_migrations
@@ -28,3 +40,49 @@ services:
       timeout: 5s
       start_period: 10s
       retries: 3
+
+  site:
+    image: oven/bun:1
+    container_name: istok-site-dev
+    working_dir: /app
+    command: sh -c "bun install && cd apps/site && bunx next dev --hostname 0.0.0.0"
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - .:/app
+      - root_nm:/app/node_modules              # hoisted workspace packages
+      - site_nm:/app/apps/site/node_modules    # Linux-бинари отдельно от хоста
+      - admin_nm:/app/apps/admin/node_modules  # чтобы bun install не писал на хост
+    environment:
+      PB_URL: http://istok-pb-dev:8090         # для scripts/pb/* внутри контейнера
+    depends_on:
+      pb:
+        condition: service_healthy
+    restart: unless-stopped
+
+  admin:
+    image: oven/bun:1
+    container_name: istok-admin-dev
+    working_dir: /app
+    command: sh -c "bun install && cd apps/admin && bunx vite --host"
+    ports:
+      - "127.0.0.1:5174:5174"
+    volumes:
+      - .:/app
+      - root_nm:/app/node_modules              # shared с site — один install на двоих
+      - site_nm:/app/apps/site/node_modules
+      - admin_nm:/app/apps/admin/node_modules
+    environment:
+      VITE_PB_URL: http://localhost:8092       # браузер обращается через хост
+      VITE_SITE_URL: http://localhost:3000
+      VITE_REBUILD_URL: ""
+      VITE_AI_GEN_URL: ""
+    depends_on:
+      pb:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  root_nm:
+  site_nm:
+  admin_nm:

@@ -19,7 +19,7 @@ const NAV = [
   { href: "/", label: "Главная" },
   { href: "/kresla/", label: "Кресла" },
   { href: "/korpusnaya/", label: "Корпусная" },
-  { href: "/krovatki/", label: "Кроватки" },
+  { href: "/spalnya/", label: "Спальня" },
   { href: "/proekty/", label: "Проекты" },
   { href: "/about/", label: "О фабрике" },
   { href: "/contacts/", label: "Контакты" },
@@ -62,7 +62,7 @@ export function Header({ brand = "istok" }: Props) {
 
         {/* Каталог-pill — основной CTA после лого. Бренд-dot слева, метка,
             corner-arrow справа. Hover = заливка accent'ом слева-направо. */}
-        <Link href="/kresla/" className={styles.catalogBtn} aria-label="Каталог кресел">
+        <Link href="/katalog/" className={styles.catalogBtn} aria-label="Каталог продукции">
           <span className={styles.catalogDot} aria-hidden="true" />
           <span>Каталог</span>
           <ArrowIcon

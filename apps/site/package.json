@@ -11,7 +11,8 @@
     "validate:content": "bun scripts/validate-content.ts",
     "pb:setup": "bun scripts/pb/setup.ts",
     "pb:seed": "bun scripts/pb/seed.ts",
-    "pb:export": "bun scripts/pb/export.ts"
+    "pb:export": "bun scripts/pb/export.ts",
+    "generate:catalog": "bun scripts/generate-catalog.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -30,6 +31,7 @@
     "@types/node": "^25.6.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "docx": "^9.16.0",
     "eslint": "^9",
     "eslint-config-next": "16.2.4",
     "gray-matter": "^4.0.3",

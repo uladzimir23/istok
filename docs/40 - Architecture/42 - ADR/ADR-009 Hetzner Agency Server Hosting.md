@@ -2,9 +2,10 @@
 title: ADR-009 — Hetzner Agency Server Hosting
 description: Хостинг istokmebel.by переносится с GitHub Pages (ADR-008) на общий сервер агентства SYNC (Hetzner 89.169.54.11) по каноническому паттерну GHCR + Docker Compose + nginx:alpine.
 order: 9
-status: proposed
+status: superseded
 date: 2026-06-26
 supersedes: ADR-008
+superseded-by: ADR-013
 ---
 
 # ADR-009 — Hetzner Agency Server Hosting

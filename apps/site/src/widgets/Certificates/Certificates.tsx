@@ -8,16 +8,35 @@ interface Cert {
   title: string;
   meta: string;
   scope: string;
+  pdf: string;
+  filename: string;
 }
 
-// Placeholder-ряд для тендерного комплекта. Реальные номера/годы
-// подгрузим когда заказчик передаст копии. ████ = redacted-плейсхолдер
-// (см. CLAUDE.md → Redaction policy).
 const CERTS: Cert[] = [
-  { abbr: "СТБ", title: "СТБ ████-████",        meta: "Кресла театральные · ГОСТ-эквивалент",  scope: "Беларусь" },
-  { abbr: "ISO", title: "ISO 9001",            meta: "Система менеджмента качества",            scope: "Международный" },
-  { abbr: "ПБ",  title: "Пожарная безопасность", meta: "Группа горючести Г1 · сертификат МЧС",   scope: "Беларусь, РФ" },
-  { abbr: "СГР", title: "Гигиена",              meta: "Свидетельство о госрегистрации ТС",       scope: "ЕАЭС" },
+  {
+    abbr: "ДС",
+    title: "Декларация соответствия ЕАЭС",
+    meta: "ТР ТС 025/2012 · кресла ПМ-1..М5 · № BY/112 11.01.ТР025 000.00 40273",
+    scope: "ЕАЭС · до 05.05.2030",
+    pdf: "/documents/certs/deklaraciya-sootvetstviia.pdf",
+    filename: "Декларация_соответствия_Элис.pdf",
+  },
+  {
+    abbr: "БТПП",
+    title: "Сертификат собственного производства",
+    meta: "Кресла ПМ-1..М-5, М1..М5 · № BYPR6107314001",
+    scope: "Беларусь · до 26.06.2027",
+    pdf: "/documents/certs/sertifikat-btpp.pdf",
+    filename: "Элис_кресла_сертификат.pdf",
+  },
+  {
+    abbr: "СГР",
+    title: "Свидетельство о государственной регистрации",
+    meta: "ООО «Элис» · рег. № 500320745 · г. Сморгонь",
+    scope: "Беларусь · с 13.11.2001",
+    pdf: "/documents/certs/svidetelstvo-gr.pdf",
+    filename: "СВИДЕТЕЛЬСТВО_производитель.pdf",
+  },
 ];
 
 export function Certificates() {
@@ -59,6 +78,23 @@ export function Certificates() {
                 <span className={styles.scopeLabel}>Действие</span>
                 {c.scope}
               </p>
+              <div className={styles.itemActions}>
+                <a
+                  href={c.pdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.actionBtn}
+                >
+                  Просмотреть
+                </a>
+                <a
+                  href={c.pdf}
+                  download={c.filename}
+                  className={`${styles.actionBtn} ${styles.actionBtnDownload}`}
+                >
+                  Скачать
+                </a>
+              </div>
             </li>
           </Reveal>
         ))}
@@ -66,10 +102,10 @@ export function Certificates() {
 
       <Reveal delay={CERTS.length * 90}>
         <p className={styles.note}>
-          Также по запросу:
-          паспорта изделий, протоколы испытаний, копии договоров с госзаказчиками
+          Также по запросу: паспорта изделий, протоколы испытаний тканей
+          (воспламеняемость, токсичность), копии договоров с госзаказчиками
           (за вычетом коммерческих условий), портфолио поставок по тендерам
-          с 2008&nbsp;года.
+          с 2001&nbsp;года.
         </p>
       </Reveal>
     </section>

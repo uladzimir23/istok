@@ -6,7 +6,7 @@
 # admin.istokmebel.by (/api/, /_/) → 127.0.0.1:8093 → этот контейнер :8090.
 #
 # Build-контекст = pocketbase/ (не корень репо).
-FROM alpine:3.20
+FROM alpine:3.21
 RUN apk add --no-cache ca-certificates wget unzip
 ARG PB_VERSION=0.25.9
 RUN wget -q "https://github.com/pocketbase/pocketbase/releases/download/v${PB_VERSION}/pocketbase_${PB_VERSION}_linux_amd64.zip" -O /tmp/pb.zip \
