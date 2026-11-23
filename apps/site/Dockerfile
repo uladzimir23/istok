@@ -5,7 +5,7 @@
 
 # ─── Stage 1: deps (bun — bun.lock fidelity) ────────────────────────────────
 # --ignore-scripts: postinstall'ы (sharp/unrs) в образе раздачи не нужны.
-FROM oven/bun:1.2-alpine AS deps
+FROM oven/bun:1.3-alpine AS deps
 WORKDIR /app/apps/site
 COPY apps/site/package.json apps/site/bun.lock* ./
 RUN bun install --frozen-lockfile --ignore-scripts
