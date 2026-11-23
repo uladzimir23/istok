@@ -31,6 +31,7 @@ interface Product {
   category: string;
   brand: string;
   published: boolean;
+  hero?: { src: string };
 }
 
 function loadProducts(): Product[] {
@@ -47,11 +48,6 @@ function loadProducts(): Product[] {
   }
   walk(path.join(CONTENT, "products"));
   return products.sort((a, b) => a.name.localeCompare(b.name, "ru"));
-}
-
-function getHeroPath(slug: string, products: Product[]): string {
-  const p = products.find((x) => x.slug === slug);
-  return p ? (p as any).hero?.src ?? "" : "";
 }
 
 function subLabel(heroSrc: string): string {
@@ -86,7 +82,6 @@ function subHeading(text: string): Paragraph {
 }
 
 function productRow(p: Product, href: string): Table {
-  const heroSrc = (p as any).hero?.src ?? "";
   return new Table({
     width: { size: 100, type: WidthType.PERCENTAGE },
     margins: { top: 60, bottom: 60, left: 120, right: 120 },
@@ -160,11 +155,10 @@ async function main() {
 
   const chairs = products.filter((p) => p.category === "chairs");
   const cabinets = products.filter((p) => p.category === "cabinets");
-  const cribs = products.filter((p) => p.category === "cribs");
 
   const cabinetsByGroup: Record<string, Product[]> = {};
   for (const p of cabinets) {
-    const src = (p as any).hero?.src ?? "";
+    const src = p.hero?.src ?? "";
     const group = subLabel(src);
     if (!cabinetsByGroup[group]) cabinetsByGroup[group] = [];
     cabinetsByGroup[group].push(p);
@@ -233,7 +227,6 @@ async function main() {
       .flatMap(([group, items]) => [
         subHeading(`${group} (${items.length})`),
         ...items.flatMap((p) => {
-          const sub = group.toLowerCase().replace(/\s+/g, "-").replace(/ё/g, "e");
           const subSlug = {
             "Комоды": "komody",
             "Столы": "stoly",
@@ -260,21 +253,6 @@ async function main() {
       spacer(),
     ]),
 
-    sectionHeading(`ДЕТСКИЕ КРОВАТКИ ELIS (${cribs.length} моделей)`),
-    new Paragraph({
-      children: [
-        new TextRun({
-          text: "ELIS Kids Beds · из натуральной берёзы.",
-          size: 20,
-          color: "555555",
-        }),
-      ],
-      spacing: { after: 240 },
-    }),
-    ...cribs.flatMap((p) => [
-      productRow(p, `/krovatki/${p.slug}/`),
-      spacer(),
-    ]),
   ];
 
   const doc = new Document({
@@ -290,7 +268,7 @@ async function main() {
   const buffer = await Packer.toBuffer(doc);
   fs.writeFileSync(outPath, buffer);
   console.log(`✓ Документ создан: ${outPath}`);
-  console.log(`  Товаров: ${products.length} (кресла ${chairs.length}, корпусная ${cabinets.length}, кроватки ${cribs.length})`);
+  console.log(`  Товаров: ${products.length} (кресла ${chairs.length}, корпусная ${cabinets.length})`);
 }
 
 main().catch((e) => { console.error(e); process.exit(1); });
