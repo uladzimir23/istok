@@ -65,7 +65,7 @@ function esc(s: string): string {
 }
 
 function formatDim(d: Dim): string {
-  if (d.length <= 1 && d.width <= 1 && d.height <= 1) return "—";
+  if (!d || (d.length <= 1 && d.width <= 1 && d.height <= 1)) return "—";
   return `${d.length} × ${d.width} × ${d.height}`;
 }
 
@@ -82,106 +82,134 @@ function productUrl(p: Product): string {
   return `/${p.slug}/`;
 }
 
+function colorSwatches(colors: ColorItem[]): string {
+  if (!colors || colors.length === 0) return `<span class="muted">—</span>`;
+  return `<div class="swatches">${colors.map((c) =>
+    `<span class="swatch" style="background:${c.hex}" title="${esc(c.name)}"></span>`
+  ).join("")}</div>`;
+}
 
-const SUB_LABEL: Record<string, string> = {
-  komody: "Комоды",
-  stoly: "Столы",
-  stelazhi: "Стеллажи",
-  shkafy: "Шкафы",
-  spalnya: "Мебель для спальни МДФ",
-};
-
-const SUB_ORDER = ["komody", "stoly", "stelazhi", "shkafy"];
+function tiersTable(tiers: PricingTier[]): string {
+  if (!tiers || tiers.length === 0) return "";
+  return `<table class="tiers-table">
+    ${tiers.map((t) => `<tr>
+      <td class="tier-name">${esc(t.label)}</td>
+      <td class="tier-price">${t.priceByn.toLocaleString("ru-RU")} ₽</td>
+    </tr>`).join("")}
+  </table>`;
+}
 
 // ── Row renderer ──────────────────────────────────────────────────────────────
 
-function productRow(p: Product, idx: number): string {
+function productRow(p: Product): string {
   const url = productUrl(p);
   const realSizes = (p.sizes ?? []).filter(
-    (s) => !(s.totalDimensions.length <= 1 && s.totalDimensions.width <= 1 && s.totalDimensions.height <= 1)
+    (s) => s.totalDimensions && !(s.totalDimensions.length <= 1 && s.totalDimensions.width <= 1 && s.totalDimensions.height <= 1)
   );
-  const hasBed = realSizes.some((s) => s.bedDimensions);
 
   const sizeCell = realSizes.length === 0
-    ? `<span class="empty">уточнить</span>`
+    ? `<span class="muted">уточнить</span>`
     : realSizes.map((s) => {
-        const bed = hasBed
-          ? (s.bedDimensions ? `<span class="bed">${s.bedDimensions.length}×${s.bedDimensions.width}</span> ` : "")
+        const bed = s.bedDimensions
+          ? `<span class="bed-badge">${s.bedDimensions.width}×${s.bedDimensions.length}</span>`
           : "";
-        return `${bed}${formatDim(s.totalDimensions)}`;
-      }).join("<br>");
+        return `<div class="size-line">${bed}<span>${formatDim(s.totalDimensions)}</span></div>`;
+      }).join("");
 
-  const materialsList = (p.materials ?? []).length > 0
-    ? `<ul>${(p.materials ?? []).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>`
-    : `<span class="empty">—</span>`;
-
-  const optionsList = (p.options ?? []).length > 0
-    ? `<ul>${(p.options ?? []).map((o) => `<li>${esc(o)}</li>`).join("")}</ul>`
-    : `<span class="empty">—</span>`;
-
-  const tiers = p.pricingTiers ?? [];
-  const price = tiers.length > 0
-    ? `<strong class="price">от ${p.priceByn} BYN</strong>` +
-      `<div class="tiers">${tiers.map((t) =>
-        `<div class="tier"><span class="tier-label">${esc(t.label)}</span> <span class="tier-price">${t.priceByn} BYN</span></div>`
-      ).join("")}</div>`
-    : p.priceByn
-    ? `<strong class="price">от ${p.priceByn} BYN</strong>`
-    : `<span class="empty">по запросу</span>`;
+  const matList = (p.materials ?? []).length > 0
+    ? `<ul class="inline-list">${(p.materials ?? []).map((m) => `<li>${esc(m)}</li>`).join("")}</ul>`
+    : `<span class="muted">—</span>`;
 
   const photoCount = (p.gallery ?? []).length;
-  const photoMark = photoCount > 0
-    ? `<span class="badge photo">${photoCount} фото</span>`
-    : `<span class="badge no-photo">нет фото</span>`;
+  const tiers = p.pricingTiers ?? [];
 
-  const pubBadge = p.published === false
-    ? `<span class="badge draft">черновик</span>`
-    : `<span class="badge live">опубликован</span>`;
+  const priceBlock = tiers.length > 0
+    ? `<div class="base-price">от ${(p.priceByn ?? 0).toLocaleString("ru-RU")} BYN</div>${tiersTable(tiers)}`
+    : p.priceByn
+    ? `<div class="base-price">${p.priceByn.toLocaleString("ru-RU")} BYN</div>`
+    : `<span class="muted">по запросу</span>`;
 
-  return `
-  <tr class="${idx % 2 === 0 ? "even" : "odd"}">
-    <td class="slug-cell">
-      <code>${esc(p.slug)}</code><br>
-      <a href="https://istokmebel.by${url}" class="url">${esc(url)}</a><br>
-      <div class="badges">${pubBadge}${photoMark}</div>
+  const statusDot = p.published === false
+    ? `<span class="dot dot-draft" title="Черновик"></span>`
+    : `<span class="dot dot-live" title="Опубликован"></span>`;
+
+  const photoTag = photoCount > 0
+    ? `<span class="tag tag-photo">${photoCount} фото</span>`
+    : `<span class="tag tag-nophoto">нет фото</span>`;
+
+  // data attributes for JS search/filter
+  const dataAttrs = `data-name="${esc(p.name.toLowerCase())}" data-slug="${esc(p.slug)}" data-cat="${esc(p.category)}" data-sub="${esc(p.subcategory ?? "")}"`;
+
+  return `<tr class="product-row" ${dataAttrs}>
+    <td class="cell-id">
+      ${statusDot}
+      <div class="slug-wrap">
+        <code class="slug">${esc(p.slug)}</code>
+        <a href="https://istokmebel.by${url}" class="url-link" target="_blank">${esc(url)}</a>
+      </div>
+      ${photoTag}
     </td>
-    <td class="name-cell">
+    <td class="cell-name">
       <strong>${esc(p.name)}</strong>
       ${p.summary ? `<p class="summary">${esc(p.summary)}</p>` : ""}
-      ${p.updatedAt ? `<small class="upd">обновлён: ${esc(p.updatedAt)}</small>` : ""}
     </td>
-    <td class="size-cell">${sizeCell}</td>
-    <td class="mat-cell">${materialsList}</td>
-    <td class="opt-cell">${optionsList}</td>
-    <td class="price-cell">${price}</td>
+    <td class="cell-size">${sizeCell}</td>
+    <td class="cell-mat">${matList}</td>
+    <td class="cell-colors">${colorSwatches(p.colors ?? [])}</td>
+    <td class="cell-price">${priceBlock}</td>
   </tr>`;
 }
 
-// ── Section renderer ──────────────────────────────────────────────────────────
+// ── Section ───────────────────────────────────────────────────────────────────
 
-function tableHeader(): string {
-  return `
-  <thead>
-    <tr>
-      <th class="col-slug">Артикул / URL</th>
-      <th class="col-name">Название</th>
-      <th class="col-size">Габариты, мм (Д×Ш×В)</th>
-      <th class="col-mat">Материалы</th>
-      <th class="col-opt">Опции</th>
-      <th class="col-price">Цена</th>
-    </tr>
-  </thead>`;
+function thead(): string {
+  return `<thead><tr>
+    <th>Артикул</th>
+    <th>Название</th>
+    <th>Габариты, мм</th>
+    <th>Материалы</th>
+    <th>Цвета</th>
+    <th>Цена, BYN</th>
+  </tr></thead>`;
 }
 
-function subSection(title: string, color: string, products: Product[]): string {
+function section(id: string, title: string, accent: string, products: Product[], subtitle?: string): string {
   if (products.length === 0) return "";
-  const rows = products.map((p, i) => productRow(p, i)).join("");
+  const rows = products.map(productRow).join("");
   return `
-  <div class="subsection">
-    <h3>${esc(title)} <span class="count">${products.length}</span></h3>
-    <div class="table-wrap">
+<section class="cat-section" id="${id}" data-section="${id}" style="--accent:${accent}">
+  <div class="section-head">
+    <div class="section-title-row">
+      <h2>${esc(title)}</h2>
+      <span class="section-count">${products.length}</span>
+      ${subtitle ? `<span class="section-sub">${esc(subtitle)}</span>` : ""}
+    </div>
+    <button class="collapse-btn" data-target="${id}-body" aria-expanded="true">▾</button>
+  </div>
+  <div class="section-body" id="${id}-body">
+    <div class="table-scroll">
       <table>
-        ${tableHeader()}
+        ${thead()}
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  </div>
+</section>`;
+}
+
+function subSection(title: string, products: Product[], parentId: string): string {
+  if (products.length === 0) return "";
+  const id = `${parentId}-${title.replace(/\s+/g, "-").toLowerCase()}`;
+  const rows = products.map(productRow).join("");
+  return `
+  <div class="sub-section">
+    <div class="sub-head">
+      <h3>${esc(title)}</h3>
+      <span class="sub-count">${products.length}</span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        ${thead()}
         <tbody>${rows}</tbody>
       </table>
     </div>
@@ -191,84 +219,317 @@ function subSection(title: string, color: string, products: Product[]): string {
 // ── CSS ───────────────────────────────────────────────────────────────────────
 
 const CSS = `
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --font: "Helvetica Neue", Arial, sans-serif;
-    --mono: "Courier New", monospace;
-    --text: #111;
-    --muted: #666;
-    --border: #ddd;
-    --bg-row-even: #fafafa;
-    --bg-row-odd: #fff;
-    --radius: 4px;
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
+  --text: #0f0f0f;
+  --text2: #555;
+  --text3: #999;
+  --border: #e5e5e5;
+  --bg: #f6f6f6;
+  --surface: #ffffff;
+  --radius: 8px;
+  --accent: #3b82f6;
+}
+
+html { font-size: 13px; }
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+  padding: 0 0 64px;
+}
+
+/* ── Top bar ── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 24px;
+}
+.topbar-brand { font-weight: 700; font-size: 13px; letter-spacing: .04em; white-space: nowrap; }
+.topbar-brand span { color: var(--text3); font-weight: 400; margin-left: 6px; font-size: 11px; }
+.search-wrap { flex: 1; max-width: 320px; position: relative; }
+.search-wrap svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text3); pointer-events: none; }
+#search { width: 100%; padding: 7px 10px 7px 32px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; font-family: var(--font); background: var(--bg); outline: none; }
+#search:focus { border-color: #aaa; background: #fff; }
+.filter-row { display: flex; gap: 6px; }
+.filter-btn {
+  padding: 5px 12px; border: 1px solid var(--border); border-radius: 6px;
+  font-size: 11px; font-family: var(--font); cursor: pointer;
+  background: var(--bg); color: var(--text2); transition: all .15s;
+}
+.filter-btn:hover { border-color: #aaa; color: var(--text); }
+.filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+.topbar-actions { margin-left: auto; display: flex; gap: 8px; }
+.icon-btn {
+  padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px;
+  font-size: 11px; font-family: var(--font); cursor: pointer;
+  background: var(--surface); color: var(--text2); display: flex; align-items: center; gap: 5px;
+}
+.icon-btn:hover { background: var(--bg); }
+#no-results { display: none; text-align: center; padding: 48px 24px; color: var(--text3); font-size: 14px; }
+
+/* ── Page header ── */
+.page-header {
+  background: #111;
+  color: #fff;
+  padding: 36px 32px 28px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.page-header h1 { font-size: 28px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+.page-header .meta { font-size: 12px; color: #888; margin-top: 8px; }
+.page-header .meta a { color: #888; }
+.stats { display: flex; gap: 24px; }
+.stat { text-align: right; }
+.stat-num { font-size: 28px; font-weight: 700; line-height: 1; }
+.stat-label { font-size: 11px; color: #888; margin-top: 2px; text-transform: uppercase; letter-spacing: .06em; }
+
+/* ── Layout ── */
+.main { max-width: 1400px; margin: 0 auto; padding: 24px 24px 0; display: flex; flex-direction: column; gap: 16px; }
+
+/* ── Section ── */
+.cat-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+}
+.section-title-row { display: flex; align-items: center; gap: 10px; }
+.section-head h2 { font-size: 16px; font-weight: 600; }
+.section-count {
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.section-sub { font-size: 12px; color: var(--text3); }
+.collapse-btn {
+  background: none; border: 1px solid var(--border); border-radius: 4px;
+  width: 28px; height: 28px; cursor: pointer; font-size: 13px; color: var(--text2);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .2s;
+  flex-shrink: 0;
+}
+.collapse-btn.collapsed { transform: rotate(-90deg); }
+.section-body { }
+.section-body.hidden { display: none; }
+
+/* ── Sub-section ── */
+.sub-section { border-top: 1px solid var(--border); }
+.sub-head {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 20px 8px;
+}
+.sub-head h3 { font-size: 13px; font-weight: 500; color: var(--text2); }
+.sub-count {
+  background: #e5e5e5; color: var(--text2);
+  font-size: 10px; font-weight: 700;
+  padding: 1px 6px; border-radius: 999px;
+}
+
+/* ── Table ── */
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+thead tr { background: #fafafa; border-bottom: 1px solid var(--border); }
+th {
+  text-align: left;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--text3);
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+td { padding: 12px; vertical-align: top; border-bottom: 1px solid #f0f0f0; }
+tr.product-row:last-child td { border-bottom: none; }
+tr.product-row:hover td { background: #fafafa; }
+tr.product-row.hidden { display: none; }
+
+/* ── Column widths ── */
+.cell-id    { width: 160px; }
+.cell-name  { width: 240px; }
+.cell-size  { width: 180px; }
+.cell-mat   { width: 220px; }
+.cell-colors { width: 120px; }
+.cell-price { width: 180px; }
+
+/* ── Cell content ── */
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; flex-shrink: 0; }
+.dot-live { background: #22c55e; }
+.dot-draft { background: #f59e0b; }
+.cell-id { }
+.slug-wrap { margin-top: 2px; }
+code.slug { font-family: var(--mono); font-size: 11px; color: #333; background: #f0f0f0; padding: 1px 5px; border-radius: 3px; }
+.url-link { display: block; font-family: var(--mono); font-size: 10px; color: #0066cc; text-decoration: none; word-break: break-all; margin-top: 3px; }
+.url-link:hover { text-decoration: underline; }
+.cell-name strong { font-size: 13px; font-weight: 600; }
+.summary { font-size: 11px; color: var(--text3); margin-top: 4px; line-height: 1.4; }
+.tag { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 999px; margin-top: 6px; }
+.tag-photo { background: #dbeafe; color: #1d4ed8; }
+.tag-nophoto { background: #fee2e2; color: #b91c1c; }
+
+/* ── Sizes ── */
+.size-line { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #333; font-family: var(--mono); margin-bottom: 3px; }
+.size-line:last-child { margin-bottom: 0; }
+.bed-badge { background: #d1fae5; color: #065f46; font-size: 10px; font-weight: 600; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+
+/* ── Materials ── */
+.inline-list { list-style: none; padding: 0; }
+.inline-list li { font-size: 11px; color: var(--text2); line-height: 1.6; }
+.inline-list li::before { content: "·"; margin-right: 5px; color: var(--text3); }
+
+/* ── Colors ── */
+.swatches { display: flex; flex-wrap: wrap; gap: 5px; }
+.swatch {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 1.5px solid rgba(0,0,0,.12);
+  cursor: default;
+  flex-shrink: 0;
+}
+.muted { font-size: 11px; color: var(--text3); font-style: italic; }
+
+/* ── Price ── */
+.base-price { font-size: 13px; font-weight: 600; color: var(--text); }
+.tiers-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.tiers-table tr { border-top: 1px solid #f0f0f0; }
+.tiers-table tr:first-child { border-top: none; }
+.tier-name { font-size: 10px; color: var(--text2); padding: 3px 6px 3px 0; line-height: 1.4; }
+.tier-price { font-size: 10px; font-weight: 600; color: var(--text); padding: 3px 0; white-space: nowrap; text-align: right; }
+
+/* ── Print ── */
+@media print {
+  .topbar { display: none; }
+  body { background: #fff; padding: 0; }
+  .cat-section { border: 1px solid #ccc; page-break-inside: avoid; margin-bottom: 16px; box-shadow: none; }
+  .section-body.hidden { display: block !important; }
+  td, th { font-size: 10px; padding: 6px 8px; }
+  .collapse-btn { display: none; }
+}
+`;
+
+// ── JS ────────────────────────────────────────────────────────────────────────
+
+const JS = `
+(function() {
+  const search = document.getElementById('search');
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const noResults = document.getElementById('no-results');
+  let activeFilter = 'all';
+  let searchTerm = '';
+
+  function applyFilters() {
+    const rows = document.querySelectorAll('tr.product-row');
+    let visible = 0;
+
+    rows.forEach(row => {
+      const name = row.dataset.name || '';
+      const slug = row.dataset.slug || '';
+      const cat = row.dataset.cat || '';
+      const sub = row.dataset.sub || '';
+
+      const matchSearch = !searchTerm || name.includes(searchTerm) || slug.includes(searchTerm);
+      const matchFilter = activeFilter === 'all'
+        || (activeFilter === 'chairs' && cat === 'chairs')
+        || (activeFilter === 'cabinets' && cat === 'cabinets' && sub !== 'spalnya')
+        || (activeFilter === 'spalnya' && sub === 'spalnya');
+
+      const show = matchSearch && matchFilter;
+      row.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+
+    // hide empty sections
+    document.querySelectorAll('.cat-section').forEach(sec => {
+      const anyVisible = sec.querySelectorAll('tr.product-row:not(.hidden)').length > 0;
+      sec.style.display = anyVisible ? '' : 'none';
+    });
+    document.querySelectorAll('.sub-section').forEach(sub => {
+      const anyVisible = sub.querySelectorAll('tr.product-row:not(.hidden)').length > 0;
+      sub.style.display = anyVisible ? '' : 'none';
+    });
+
+    noResults.style.display = visible === 0 ? '' : 'none';
   }
-  body { font-family: var(--font); font-size: 13px; color: var(--text); background: #f4f4f4; padding: 32px 24px; }
-  .doc-header { background: #111; color: #fff; padding: 32px 36px; border-radius: 8px; margin-bottom: 32px; }
-  .doc-header h1 { font-size: 26px; letter-spacing: .05em; margin-bottom: 8px; }
-  .doc-header .meta { color: #aaa; font-size: 13px; }
-  .doc-header .meta a { color: #aaa; }
-  .toc { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 20px 28px; margin-bottom: 32px; }
-  .toc h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 12px; }
-  .toc ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 24px; }
-  .toc a { color: #0066cc; text-decoration: none; font-weight: 500; }
-  .toc a:hover { text-decoration: underline; }
-  .cat-section { background: #fff; border: 1px solid var(--border); border-top: 4px solid var(--cat-color); border-radius: 8px; margin-bottom: 28px; overflow: hidden; }
-  .cat-section > h2 { font-size: 18px; padding: 20px 24px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
-  .count { background: var(--cat-color); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
-  .subsection { border-top: 1px solid var(--border); }
-  .subsection h3 { font-size: 14px; color: var(--muted); padding: 14px 24px 10px; display: flex; align-items: center; gap: 8px; }
-  .subsection h3 .count { background: var(--muted); }
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; }
-  thead tr { background: #f0f0f0; }
-  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 8px 12px; white-space: nowrap; border-bottom: 1px solid var(--border); }
-  td { padding: 10px 12px; vertical-align: top; border-bottom: 1px solid #eee; font-size: 12px; line-height: 1.5; }
-  tr:last-child td { border-bottom: none; }
-  .even td { background: var(--bg-row-even); }
-  .odd td { background: var(--bg-row-odd); }
-  .col-slug { width: 180px; }
-  .col-name { width: 260px; }
-  .col-size { width: 170px; }
-  .col-mat { width: 220px; }
-  .col-opt { width: 180px; }
-  .col-price { width: 160px; }
-  code { font-family: var(--mono); font-size: 11px; color: #333; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
-  .url { font-family: var(--mono); font-size: 10px; color: #0066cc; text-decoration: none; word-break: break-all; }
-  .url:hover { text-decoration: underline; }
-  .badges { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 4px; }
-  .badge { font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 999px; }
-  .badge.live { background: #dcfce7; color: #166534; }
-  .badge.draft { background: #fef3c7; color: #92400e; }
-  .badge.photo { background: #dbeafe; color: #1e40af; }
-  .badge.no-photo { background: #fee2e2; color: #991b1b; }
-  .name-cell strong { font-size: 13px; }
-  .summary { color: var(--muted); font-size: 11px; margin-top: 4px; line-height: 1.4; }
-  .upd { color: #aaa; font-size: 10px; display: block; margin-top: 4px; }
-  ul { padding-left: 14px; }
-  li { font-size: 11px; color: var(--muted); line-height: 1.5; }
-  .empty { color: #bbb; font-style: italic; font-size: 11px; }
-  .price { color: #111; font-size: 13px; }
-  .tiers { margin-top: 6px; display: flex; flex-direction: column; gap: 2px; }
-  .tier { font-size: 10px; display: flex; justify-content: space-between; gap: 4px; }
-  .tier-label { color: var(--muted); flex: 1; }
-  .tier-price { font-weight: 600; color: #333; white-space: nowrap; }
-  .bed { font-family: var(--mono); font-size: 10px; background: #f0fdf4; color: #166534; padding: 1px 4px; border-radius: 3px; }
-  .size-cell { font-family: var(--mono); font-size: 11px; color: #444; }
-  @media print {
-    body { background: #fff; padding: 0; }
-    .cat-section { border: 1px solid #ccc; page-break-inside: avoid; margin-bottom: 16px; }
-    thead { display: table-header-group; }
-  }
+
+  search.addEventListener('input', e => {
+    searchTerm = e.target.value.toLowerCase().trim();
+    applyFilters();
+  });
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.filter;
+      applyFilters();
+    });
+  });
+
+  document.querySelectorAll('.collapse-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.target;
+      const body = document.getElementById(targetId);
+      if (!body) return;
+      const isHidden = body.classList.toggle('hidden');
+      btn.classList.toggle('collapsed', isHidden);
+      btn.setAttribute('aria-expanded', String(!isHidden));
+    });
+  });
+
+  document.getElementById('btn-print').addEventListener('click', () => window.print());
+  document.getElementById('btn-expand').addEventListener('click', () => {
+    document.querySelectorAll('.section-body').forEach(b => {
+      b.classList.remove('hidden');
+    });
+    document.querySelectorAll('.collapse-btn').forEach(b => {
+      b.classList.remove('collapsed');
+      b.setAttribute('aria-expanded', 'true');
+    });
+  });
+})();
 `;
 
 // ── Main ──────────────────────────────────────────────────────────────────────
+
+const SUB_LABEL: Record<string, string> = {
+  komody:   "Комоды",
+  stoly:    "Столы",
+  stelazhi: "Стеллажи",
+  shkafy:   "Шкафы",
+};
+const SUB_ORDER = ["komody", "stoly", "stelazhi", "shkafy"];
 
 function main() {
   const all = loadProducts();
   const pub = all.filter((p) => p.published !== false);
   const draft = all.filter((p) => p.published === false);
 
-  const chairs = pub.filter((p) => p.category === "chairs");
+  const chairs   = pub.filter((p) => p.category === "chairs");
   const spalnyas = pub.filter((p) => p.category === "cabinets" && p.subcategory === "spalnya");
   const cabinets = pub.filter((p) => p.category === "cabinets" && p.subcategory !== "spalnya");
 
@@ -280,19 +541,26 @@ function main() {
     cabinetsBySub[sub].push(p);
   }
 
-  const cabinetsSection = SUB_ORDER
+  const cabinetsSubSections = SUB_ORDER
     .filter((sub) => (cabinetsBySub[sub] ?? []).length > 0)
-    .map((sub) => subSection(SUB_LABEL[sub], "#6366f1", cabinetsBySub[sub]))
+    .map((sub) => subSection(SUB_LABEL[sub], cabinetsBySub[sub], "cabinets"))
     .join("");
 
-  const tocItems = [
-    `<li><a href="#chairs">Кресла (${chairs.length})</a></li>`,
-    `<li><a href="#cabinets">Корпусная мебель (${cabinets.length})</a></li>`,
-    `<li><a href="#spalnya">Спальня МДФ (${spalnyas.length})</a></li>`,
-    `<li><a href="#drafts">Черновики (${draft.length})</a></li>`,
-  ].join("\n        ");
+  const date = new Date().toLocaleDateString("ru-RU", { day: "2-digit", month: "long", year: "numeric" });
 
-  const date = new Date().toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric" });
+  const cabinetsSection = cabinets.length === 0 ? "" : `
+<section class="cat-section" id="cabinets" data-section="cabinets" style="--accent:#6366f1">
+  <div class="section-head">
+    <div class="section-title-row">
+      <h2>Корпусная мебель</h2>
+      <span class="section-count">${cabinets.length}</span>
+    </div>
+    <button class="collapse-btn" data-target="cabinets-body" aria-expanded="true">▾</button>
+  </div>
+  <div class="section-body" id="cabinets-body">
+    ${cabinetsSubSections}
+  </div>
+</section>`;
 
   const html = `<!DOCTYPE html>
 <html lang="ru">
@@ -304,58 +572,57 @@ function main() {
 </head>
 <body>
 
-<header class="doc-header">
-  <h1>КАТАЛОГ ПРОДУКЦИИ</h1>
-  <p class="meta">
-    Исток-мебель · ООО «Элис» · УНП 500320745 ·
-    <a href="https://istokmebel.by">istokmebel.by</a> ·
-    сформирован ${date}
-  </p>
-</header>
-
-<nav class="toc">
-  <h2>Разделы</h2>
-  <ul>
-        ${tocItems}
-  </ul>
+<nav class="topbar">
+  <div class="topbar-brand">ИСТОК-МЕБЕЛЬ <span>каталог</span></div>
+  <div class="search-wrap">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input id="search" type="search" placeholder="Поиск по названию, артикулу…" autocomplete="off">
+  </div>
+  <div class="filter-row">
+    <button class="filter-btn active" data-filter="all">Все (${pub.length})</button>
+    <button class="filter-btn" data-filter="chairs">Кресла (${chairs.length})</button>
+    <button class="filter-btn" data-filter="cabinets">Корпусная (${cabinets.length})</button>
+    <button class="filter-btn" data-filter="spalnya">Спальня (${spalnyas.length})</button>
+  </div>
+  <div class="topbar-actions">
+    <button class="icon-btn" id="btn-expand">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      Развернуть все
+    </button>
+    <button class="icon-btn" id="btn-print">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+      Печать
+    </button>
+  </div>
 </nav>
 
-<section id="chairs" class="cat-section" style="--cat-color:#0066cc">
-  <h2>Театральные кресла <span class="count">${chairs.length}</span></h2>
-  <div class="table-wrap">
-    <table>
-      ${tableHeader()}
-      <tbody>${chairs.map((p, i) => productRow(p, i)).join("")}</tbody>
-    </table>
+<div class="page-header">
+  <div>
+    <h1>Каталог продукции</h1>
+    <p class="meta">ООО «Элис» · УНП 500320745 · <a href="https://istokmebel.by">istokmebel.by</a> · ${date}</p>
   </div>
-</section>
-
-<section id="cabinets" class="cat-section" style="--cat-color:#6366f1">
-  <h2>Корпусная мебель <span class="count">${cabinets.length}</span></h2>
-  ${cabinetsSection}
-</section>
-
-<section id="spalnya" class="cat-section" style="--cat-color:#0d9488">
-  <h2>Мебель для спальни МДФ <span class="count">${spalnyas.length}</span></h2>
-  <div class="table-wrap">
-    <table>
-      ${tableHeader()}
-      <tbody>${spalnyas.map((p, i) => productRow(p, i)).join("")}</tbody>
-    </table>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">${chairs.length}</div><div class="stat-label">Кресел</div></div>
+    <div class="stat"><div class="stat-num">${cabinets.length}</div><div class="stat-label">Корпусная</div></div>
+    <div class="stat"><div class="stat-num">${spalnyas.length}</div><div class="stat-label">Спальня</div></div>
   </div>
-</section>
+</div>
 
-${draft.length > 0 ? `
-<section id="drafts" class="cat-section" style="--cat-color:#aaa">
-  <h2>Черновики (не опубликованы) <span class="count">${draft.length}</span></h2>
-  <div class="table-wrap">
-    <table>
-      ${tableHeader()}
-      <tbody>${draft.map((p, i) => productRow(p, i)).join("")}</tbody>
-    </table>
-  </div>
-</section>` : ""}
+<main class="main">
 
+${section("chairs", "Театральные кресла", "#2563eb", chairs)}
+
+${cabinetsSection}
+
+${section("spalnya", "Мебель для спальни · SoFI", "#0d9488", spalnyas, "Массив сосны + МДФ, эмаль")}
+
+${draft.length > 0 ? section("drafts", "Черновики", "#9ca3af", draft) : ""}
+
+<div id="no-results">Ничего не найдено по вашему запросу</div>
+
+</main>
+
+<script>${JS}</script>
 </body>
 </html>`;
 
