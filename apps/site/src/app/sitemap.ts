@@ -12,12 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contacts/",
     "/dostavka/",
     "/privacy/",
-    "/krovatki/",
     "/kresla/",
     "/komody/",
     "/stoly/",
     "/stelazhi/",
     "/shkafy/",
+    "/spalnya/",
     "/korpusnaya/",
   ].map((p) => ({ url: `${base}${p}`, changeFrequency: "monthly" as const }));
 
@@ -25,8 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((p) => p.indexable)
     .map((p) => {
       let href: string | null = null;
-      if (p.category === "cribs") href = `/krovatki/${p.slug}/`;
-      else if (p.category === "chairs") href = `/kresla/${p.slug}/`;
+      if (p.category === "chairs") href = `/kresla/${p.slug}/`;
       else if (p.category === "cabinets") {
         const sub = getCabinetSubCategory(p);
         if (sub) href = `/${sub}/${p.slug}/`;

@@ -4,33 +4,12 @@ import styles from "./Logo.module.scss";
 interface Props {
   href?: string;
   size?: "sm" | "md" | "lg";
-  variant?: "default" | "elis";
 }
 
-/**
- * Бренд-wordmark «ИСТОК · МЕБЕЛЬ» — inline SVG, наследует цвет от родителя
- * через `currentColor`. Размер задаётся через `size`.
- *
- * ELIS-раздел использует текстовую версию (отдельный шрифт-стиль), пока нет
- * SVG-wordmark под суббренд.
- */
 export function Logo({
   href = "/",
   size = "md",
-  variant = "default",
 }: Props) {
-  if (variant === "elis") {
-    return (
-      <Link
-        href={href}
-        className={`${styles.logo} ${styles[size]} ${styles.elis}`}
-        aria-label="ELIS Kids Beds — главная"
-      >
-        <span className={styles.word}>ELIS Kids Beds</span>
-      </Link>
-    );
-  }
-
   return (
     <Link
       href={href}

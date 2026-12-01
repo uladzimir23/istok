@@ -25,8 +25,8 @@ export function HeroMagazine() {
           <aside className={styles.column}>
             <p className={styles.lede}>
               «Исток-Мебель» — фабрика полного цикла в Березино. Театральные
-              кресла по госзаказу, корпусная мебель под индивидуальные размеры,
-              розничная линейка детских кроваток ELIS.
+              кресла по госзаказу, корпусная мебель и мебель для спальни
+              под индивидуальные размеры.
             </p>
             <p className={styles.byline}>
               <span>фабрика —</span>
@@ -41,7 +41,7 @@ export function HeroMagazine() {
             <span className={styles.railLabel}>Каталог</span>
             <Link href="/kresla/" className={styles.railLink}>Кресла</Link>
             <Link href="/korpusnaya/" className={styles.railLink}>Корпусная</Link>
-            <Link href="/krovatki/" className={styles.railLink}>Кроватки</Link>
+            <Link href="/spalnya/" className={styles.railLink}>Спальня</Link>
           </div>
 
           <div className={styles.railSection}>

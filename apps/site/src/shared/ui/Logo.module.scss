@@ -17,14 +17,3 @@
 .md.wordmark .wordmarkSvg { block-size: 0.75rem; }
 .lg.wordmark .wordmarkSvg { block-size: 1.2rem; }
 
-// ELIS fallback (textovaya)
-.elis .word {
-  font-weight: var(--primitive-weight-semibold);
-  letter-spacing: 0.02em;
-  font-family: var(--font-accent, inherit);
-  white-space: nowrap;
-}
-
-.sm.elis .word { font-size: var(--text-sm); }
-.md.elis .word { font-size: var(--text-base); }
-.lg.elis .word { font-size: var(--text-2xl); }

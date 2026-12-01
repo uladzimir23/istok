@@ -4,7 +4,7 @@ import styles from "./HeroEditorial.module.scss";
 const DIRECTIONS = [
   { num: "01", title: "Театральные кресла", href: "/kresla/", tag: "B2B / госзаказ" },
   { num: "02", title: "Корпусная мебель", href: "/korpusnaya/", tag: "под индивидуальные размеры" },
-  { num: "03", title: "Кроватки ELIS", href: "/krovatki/", tag: "розничная линейка" },
+  { num: "03", title: "Мебель для спальни", href: "/spalnya/", tag: "МДФ, панельные фасады" },
 ];
 
 export function HeroEditorial() {
@@ -27,8 +27,7 @@ export function HeroEditorial() {
 
         <p className={styles.lede}>
           Производство в Березино. Поставляем оборудование залов под госзаказ,
-          корпусную мебель под индивидуальные размеры и розничную линейку
-          детских кроваток ELIS.
+          корпусную мебель и мебель для спальни под индивидуальные размеры.
         </p>
 
         <div className={styles.cta}>

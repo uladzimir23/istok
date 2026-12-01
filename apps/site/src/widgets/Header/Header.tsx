@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import type { Brand } from "@/entities/product";
 import { Logo } from "@/shared/ui/Logo";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
 import { MainMenu } from "@/widgets/MainMenu";
@@ -12,7 +11,6 @@ import { SocialLink } from "@/widgets/MainMenu/SocialLink";
 import styles from "./Header.module.scss";
 
 interface Props {
-  brand?: Brand;
   chairRows?: ChairMenuRow[];
 }
 
@@ -27,7 +25,7 @@ const NAV = [
   { href: "/contacts/", label: "Контакты" },
 ];
 
-export function Header({ brand = "istok", chairRows }: Props) {
+export function Header({ chairRows }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
@@ -59,7 +57,7 @@ export function Header({ brand = "istok", chairRows }: Props) {
     <header ref={headerRef} className={`${styles.header} ${framed ? styles.scrolled : ""}`}>
       <div className={styles.bar}>
         <div className={styles.brand}>
-          <Logo size="md" variant={brand === "elis" ? "elis" : "default"} />
+          <Logo size="md" />
         </div>
 
         {/* Каталог-pill — основной CTA после лого. Бренд-dot слева, метка,

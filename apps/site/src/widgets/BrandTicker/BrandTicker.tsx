@@ -4,9 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./BrandTicker.module.scss";
 
 interface Props {
-  // Текст бренда; повторяется паттерном. На ELIS-разделе передаём своё.
   text?: string;
-  // px сдвига трека на 1px скролла.
   speed?: number;
 }
 

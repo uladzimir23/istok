@@ -28,8 +28,8 @@ export default function NotFound() {
           <Link href="/korpusnaya/" className={styles.secondary}>
             Корпусная мебель
           </Link>
-          <Link href="/krovatki/" className={styles.secondary}>
-            Детские кроватки
+          <Link href="/spalnya/" className={styles.secondary}>
+            Мебель для спальни
           </Link>
         </div>
       </div>

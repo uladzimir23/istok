@@ -36,13 +36,13 @@ export function HeroCinematic() {
           <br />
           корпусная мебель,
           <br />
-          <span className={styles.titleAccent}>детские кроватки ELIS</span>
+          <span className={styles.titleAccent}>мебель для спальни</span>
         </h1>
 
         <p className={styles.lede}>
           B2B и госзаказы — поставляем оборудование для домов культуры,
           концертных залов, библиотек и образовательных учреждений Беларуси
-          и СНГ. Розничная линейка ELIS-MEBEL Kids Beds.
+          и СНГ. Корпусная мебель под индивидуальные размеры.
         </p>
 
         <div className={styles.cta}>

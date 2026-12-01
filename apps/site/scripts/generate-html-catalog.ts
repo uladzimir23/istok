@@ -78,12 +78,6 @@ function productUrl(p: Product): string {
   return `/${p.slug}/`;
 }
 
-const SECTION_LABEL: Record<string, string> = {
-  chairs: "Театральные кресла",
-  cabinets: "Корпусная мебель",
-  spalnya: "Мебель для спальни МДФ",
-  cribs: "Кроватки ELIS",
-};
 
 const SUB_LABEL: Record<string, string> = {
   komody: "Комоды",
@@ -155,7 +149,7 @@ function productRow(p: Product, idx: number): string {
 
 // ── Section renderer ──────────────────────────────────────────────────────────
 
-function tableHeader(hasBed: boolean): string {
+function tableHeader(): string {
   return `
   <thead>
     <tr>
@@ -169,21 +163,6 @@ function tableHeader(hasBed: boolean): string {
   </thead>`;
 }
 
-function section(title: string, color: string, products: Product[]): string {
-  if (products.length === 0) return "";
-  const rows = products.map((p, i) => productRow(p, i)).join("");
-  return `
-<section class="cat-section" style="--cat-color:${color}">
-  <h2>${esc(title)} <span class="count">${products.length}</span></h2>
-  <div class="table-wrap">
-    <table>
-      ${tableHeader(false)}
-      <tbody>${rows}</tbody>
-    </table>
-  </div>
-</section>`;
-}
-
 function subSection(title: string, color: string, products: Product[]): string {
   if (products.length === 0) return "";
   const rows = products.map((p, i) => productRow(p, i)).join("");
@@ -192,7 +171,7 @@ function subSection(title: string, color: string, products: Product[]): string {
     <h3>${esc(title)} <span class="count">${products.length}</span></h3>
     <div class="table-wrap">
       <table>
-        ${tableHeader(false)}
+        ${tableHeader()}
         <tbody>${rows}</tbody>
       </table>
     </div>
@@ -278,7 +257,6 @@ function main() {
   const chairs = pub.filter((p) => p.category === "chairs");
   const spalnyas = pub.filter((p) => p.category === "cabinets" && p.subcategory === "spalnya");
   const cabinets = pub.filter((p) => p.category === "cabinets" && p.subcategory !== "spalnya");
-  const cribs = all.filter((p) => p.category === "cribs"); // включая неопубликованные
 
   const cabinetsBySub: Record<string, Product[]> = {};
   for (const sub of SUB_ORDER) cabinetsBySub[sub] = [];
@@ -297,7 +275,6 @@ function main() {
     `<li><a href="#chairs">Кресла (${chairs.length})</a></li>`,
     `<li><a href="#cabinets">Корпусная мебель (${cabinets.length})</a></li>`,
     `<li><a href="#spalnya">Спальня МДФ (${spalnyas.length})</a></li>`,
-    `<li><a href="#cribs">Кроватки ELIS (${cribs.length})</a></li>`,
     `<li><a href="#drafts">Черновики (${draft.length})</a></li>`,
   ].join("\n        ");
 
@@ -333,7 +310,7 @@ function main() {
   <h2>Театральные кресла <span class="count">${chairs.length}</span></h2>
   <div class="table-wrap">
     <table>
-      ${tableHeader(false)}
+      ${tableHeader()}
       <tbody>${chairs.map((p, i) => productRow(p, i)).join("")}</tbody>
     </table>
   </div>
@@ -348,21 +325,8 @@ function main() {
   <h2>Мебель для спальни МДФ <span class="count">${spalnyas.length}</span></h2>
   <div class="table-wrap">
     <table>
-      ${tableHeader(false)}
+      ${tableHeader()}
       <tbody>${spalnyas.map((p, i) => productRow(p, i)).join("")}</tbody>
-    </table>
-  </div>
-</section>
-
-<section id="cribs" class="cat-section" style="--cat-color:#e67e22">
-  <h2>Кроватки ELIS <span class="count">${cribs.length}</span></h2>
-  <p style="padding:12px 24px;color:#999;font-size:12px;border-bottom:1px solid #eee">
-    Серия снята с производства. На сайте не публикуются.
-  </p>
-  <div class="table-wrap">
-    <table>
-      ${tableHeader(false)}
-      <tbody>${cribs.map((p, i) => productRow(p, i)).join("")}</tbody>
     </table>
   </div>
 </section>
@@ -372,7 +336,7 @@ ${draft.length > 0 ? `
   <h2>Черновики (не опубликованы) <span class="count">${draft.length}</span></h2>
   <div class="table-wrap">
     <table>
-      ${tableHeader(false)}
+      ${tableHeader()}
       <tbody>${draft.map((p, i) => productRow(p, i)).join("")}</tbody>
     </table>
   </div>
@@ -385,7 +349,7 @@ ${draft.length > 0 ? `
   fs.writeFileSync(OUT_FILE, html, "utf8");
   console.log(`✓ HTML-каталог: ${OUT_FILE}`);
   console.log(`  Всего: ${all.length} (опубликовано ${pub.length}, черновиков ${draft.length})`);
-  console.log(`  Кресла: ${chairs.length}  Корпусная: ${cabinets.length}  Спальня: ${spalnyas.length}  Кроватки: ${cribs.length}`);
+  console.log(`  Кресла: ${chairs.length}  Корпусная: ${cabinets.length}  Спальня: ${spalnyas.length}`);
 }
 
 main();

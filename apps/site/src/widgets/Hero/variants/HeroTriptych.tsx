@@ -20,10 +20,10 @@ const PANELS = [
   },
   {
     num: "03",
-    eyebrow: "ELIS Kids Beds",
-    title: "Детские кроватки",
-    description: "Подростковая линейка. 8 моделей, 3 размера спального места, гипоаллергенная обработка.",
-    href: "/krovatki/",
+    eyebrow: "Мебель для спальни",
+    title: "Спальня из МДФ",
+    description: "Комоды, тумбы, тахты, шкафы. Панельные фасады, современный дизайн.",
+    href: "/spalnya/",
     tint: "accent" as const,
   },
 ];

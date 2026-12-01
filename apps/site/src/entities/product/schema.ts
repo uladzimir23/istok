@@ -1,16 +1,12 @@
 import { z } from "zod";
 
-export const ProductCategory = z.enum([
-  "chairs",
-  "cabinets",
-  "cribs",
-]);
+export const ProductCategory = z.enum(["chairs", "cabinets"]);
 export type ProductCategory = z.infer<typeof ProductCategory>;
 
 export const CabinetSubCategory = z.enum(["komody", "stoly", "stelazhi", "shkafy", "spalnya"]);
 export type CabinetSubCategory = z.infer<typeof CabinetSubCategory>;
 
-export const Brand = z.enum(["istok", "elis"]);
+export const Brand = z.enum(["istok"]);
 export type Brand = z.infer<typeof Brand>;
 
 export const BedDimensions = z.object({
