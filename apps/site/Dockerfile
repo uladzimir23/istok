@@ -28,6 +28,8 @@ RUN npx next build
 FROM nginx:alpine AS runner
 COPY infra/nginx/container.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/apps/site/out /usr/share/nginx/html
+# Файлы скопированные из git могут иметь права 600 — nginx не прочитает.
+RUN find /usr/share/nginx/html -type f -exec chmod 644 {} \;
 EXPOSE 80
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
   CMD wget -qO- http://127.0.0.1/ >/dev/null 2>&1 || exit 1
