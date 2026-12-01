@@ -7,6 +7,9 @@ export const ProductCategory = z.enum([
 ]);
 export type ProductCategory = z.infer<typeof ProductCategory>;
 
+export const CabinetSubCategory = z.enum(["komody", "stoly", "stelazhi", "shkafy", "spalnya"]);
+export type CabinetSubCategory = z.infer<typeof CabinetSubCategory>;
+
 export const Brand = z.enum(["istok", "elis"]);
 export type Brand = z.infer<typeof Brand>;
 
@@ -46,6 +49,7 @@ export type ProductSection = z.infer<typeof ProductSection>;
 export const Product = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   category: ProductCategory,
+  subcategory: CabinetSubCategory.optional(),
   brand: Brand,
   name: z.string().min(1),
   summary: z.string().max(220),

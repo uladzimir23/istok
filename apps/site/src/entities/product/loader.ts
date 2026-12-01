@@ -2,7 +2,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import matter from "gray-matter";
 import { USE_PB } from "@/shared/lib/pocketbase";
-import { Product, type Product as ProductT, type ProductCategory } from "./schema";
+import { Product, type Product as ProductT, type ProductCategory, type CabinetSubCategory } from "./schema";
 
 const PRODUCTS_DIR = path.resolve(process.cwd(), "..", "..", "content", "products");
 const PB_SNAPSHOT = path.resolve(process.cwd(), ".pb", "products.json");
@@ -66,13 +66,11 @@ export function getProductBySlug(
   return loadAll().find((p) => p.category === category && p.slug === slug);
 }
 
-export type CabinetSubCategory = "komody" | "stoly" | "stelazhi" | "shkafy" | "spalnya";
-const CABINET_SUB_PATTERN = /^\/images\/(komody|stoly|stelazhi|shkafy|spalnya)\//;
+export type { CabinetSubCategory };
 
 export function getCabinetSubCategory(p: ProductT): CabinetSubCategory | null {
   if (p.category !== "cabinets") return null;
-  const m = p.hero.src.match(CABINET_SUB_PATTERN);
-  return m ? (m[1] as CabinetSubCategory) : null;
+  return p.subcategory ?? null;
 }
 
 export function getCabinetsBySub(sub: CabinetSubCategory): ProductT[] {

@@ -7,11 +7,13 @@ import type { Brand } from "@/entities/product";
 import { Logo } from "@/shared/ui/Logo";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
 import { MainMenu } from "@/widgets/MainMenu";
+import type { ChairMenuRow } from "@/widgets/MainMenu/MenuPreview";
 import { SocialLink } from "@/widgets/MainMenu/SocialLink";
 import styles from "./Header.module.scss";
 
 interface Props {
   brand?: Brand;
+  chairRows?: ChairMenuRow[];
 }
 
 // Главные разделы в bar-навигации (≥lg). Остальное в бургере.
@@ -25,7 +27,7 @@ const NAV = [
   { href: "/contacts/", label: "Контакты" },
 ];
 
-export function Header({ brand = "istok" }: Props) {
+export function Header({ brand = "istok", chairRows }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
@@ -92,7 +94,7 @@ export function Header({ brand = "istok" }: Props) {
           <Link href="/contacts/" className={styles.cta}>
             Связаться
           </Link>
-          <MainMenu />
+          <MainMenu chairRows={chairRows} />
         </div>
       </div>
     </header>

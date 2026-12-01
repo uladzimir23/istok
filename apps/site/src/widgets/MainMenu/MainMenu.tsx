@@ -4,7 +4,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { MenuPreview } from "./MenuPreview";
+import { MenuPreview, type ChairMenuRow } from "./MenuPreview";
 import { SocialLink } from "./SocialLink";
 import styles from "./MainMenu.module.scss";
 
@@ -64,7 +64,11 @@ const ArrowIcon = () => (
   </svg>
 );
 
-export function MainMenu() {
+interface Props {
+  chairRows?: ChairMenuRow[];
+}
+
+export function MainMenu({ chairRows }: Props) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const reduce = useReducedMotion();
@@ -245,7 +249,7 @@ export function MainMenu() {
                           {String(active + 1).padStart(2, "0")} · {activeLink.label}
                         </span>
                         <p className={styles.previewDesc}>{activeLink.desc}</p>
-                        <MenuPreview index={active} onNavigate={close} />
+                        <MenuPreview index={active} onNavigate={close} chairRows={chairRows} />
                         <Link
                           href={activeLink.href}
                           className={styles.previewCta}

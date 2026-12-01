@@ -3,20 +3,12 @@
 import Link from "next/link";
 import styles from "./MainMenu.module.scss";
 
-type Props = { index: number; onNavigate: () => void };
+export type ChairMenuRow = { name: string; meta?: string; href: string };
 
-const PREVIEW: Array<{ rows: { name: string; meta?: string; href?: string }[] }> = [
-  {
-    rows: [
-      { name: "М1 · Базовое", meta: "от 260 BYN", href: "/kresla/m1/" },
-      { name: "М2 · Конференц", meta: "от 295 BYN", href: "/kresla/m2/" },
-      { name: "М3 · Премиум", meta: "от 340 BYN", href: "/kresla/m3/" },
-      { name: "М3-1 · Топовая", meta: "от 380 BYN", href: "/kresla/m3-1/" },
-      { name: "М3-Г · Гостевая", meta: "от 320 BYN", href: "/kresla/m3-g/" },
-      { name: "ПМ-1 · Полумягкое", meta: "от 215 BYN", href: "/kresla/pm-1/" },
-      { name: "М4 · Новинка", href: "/kresla/m4/" },
-    ],
-  },
+type Props = { index: number; onNavigate: () => void; chairRows?: ChairMenuRow[] };
+
+const STATIC_PREVIEW: Array<{ rows: { name: string; meta?: string; href?: string }[] }> = [
+  { rows: [] }, // chairs — replaced by chairRows prop at runtime
   {
     rows: [
       { name: "Комоды", meta: "2 модели", href: "/komody/" },
@@ -68,8 +60,10 @@ const PREVIEW: Array<{ rows: { name: string; meta?: string; href?: string }[] }>
   },
 ];
 
-export function MenuPreview({ index, onNavigate }: Props) {
-  const block = PREVIEW[index];
+export function MenuPreview({ index, onNavigate, chairRows = [] }: Props) {
+  const block = index === 0
+    ? { rows: chairRows }
+    : STATIC_PREVIEW[index];
   if (!block) return null;
 
   return (

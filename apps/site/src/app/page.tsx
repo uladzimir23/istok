@@ -21,23 +21,6 @@ import {
 import type { Product } from "@/entities/product";
 import { getAllProjects } from "@/entities/project";
 
-const CHAIR_LABELS: Record<string, string> = {
-  m1: "М1", m2: "М2", m3: "М3", "m3-1": "М3-1", "m3-g": "М3-Г", "pm-1": "ПМ-1", m4: "М4",
-};
-const CHAIR_DESCRIPTIONS: Record<string, string> = {
-  m1: "Базовое театральное кресло с откидным сиденьем. Антивандальная обивка.",
-  m2: "Конференц-вариант с подлокотниками. Усиленная конструкция.",
-  m3: "Премиум-сегмент. Деревянные подлокотники, повышенный комфорт.",
-  "m3-1": "Топовая модель. Высокая спинка, мягкое сиденье, расширенные опции.",
-  "m3-g": "Гостевое исполнение М3. Без откидного сиденья.",
-  "pm-1": "Полумягкое для образовательных и общественных пространств.",
-  m4: "Новая модель. Деревянные подлокотники полного обхвата, современный силуэт.",
-};
-const CHAIR_PRICES: Record<string, string> = {
-  m1: "от 260 BYN", m2: "от 295 BYN", m3: "от 340 BYN",
-  "m3-1": "от 380 BYN", "m3-g": "от 320 BYN", "pm-1": "от 215 BYN",
-};
-
 const CABINET_SUB_ORDER: CabinetSubCategory[] = ["komody", "stoly", "stelazhi", "shkafy"];
 const CABINET_SUB_LABEL: Record<CabinetSubCategory, string> = {
   komody: "Комоды",
@@ -51,9 +34,9 @@ function toChairItem(p: Product): CollectionItem {
   return {
     slug: p.slug,
     name: p.name,
-    shortLabel: CHAIR_LABELS[p.slug] ?? p.name,
-    description: CHAIR_DESCRIPTIONS[p.slug] ?? p.summary,
-    priceLabel: CHAIR_PRICES[p.slug],
+    shortLabel: p.name.replace("Кресло ", ""),
+    description: p.summary,
+    priceLabel: p.priceByn ? `от ${p.priceByn} BYN` : undefined,
     hero: p.hero.src,
     thumb: p.hero.src,
     href: `/kresla/${p.slug}/`,
