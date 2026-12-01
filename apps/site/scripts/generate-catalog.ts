@@ -29,9 +29,9 @@ interface Product {
   name: string;
   summary: string;
   category: string;
+  subcategory?: string;
   brand: string;
   published: boolean;
-  hero?: { src: string };
 }
 
 function loadProducts(): Product[] {
@@ -50,8 +50,7 @@ function loadProducts(): Product[] {
   return products.sort((a, b) => a.name.localeCompare(b.name, "ru"));
 }
 
-function subLabel(heroSrc: string): string {
-  const m = heroSrc.match(/\/images\/(komody|stoly|stelazhi|shkafy|spalnya)\//);
+function subLabel(p: Product): string {
   const map: Record<string, string> = {
     komody: "Комоды",
     stoly: "Столы",
@@ -59,7 +58,7 @@ function subLabel(heroSrc: string): string {
     shkafy: "Шкафы",
     spalnya: "Мебель для спальни",
   };
-  return m ? map[m[1]] : "Корпусная мебель";
+  return p.subcategory ? (map[p.subcategory] ?? "Корпусная мебель") : "Корпусная мебель";
 }
 
 function sectionHeading(text: string): Paragraph {
@@ -158,8 +157,7 @@ async function main() {
 
   const cabinetsByGroup: Record<string, Product[]> = {};
   for (const p of cabinets) {
-    const src = p.hero?.src ?? "";
-    const group = subLabel(src);
+    const group = subLabel(p);
     if (!cabinetsByGroup[group]) cabinetsByGroup[group] = [];
     cabinetsByGroup[group].push(p);
   }
