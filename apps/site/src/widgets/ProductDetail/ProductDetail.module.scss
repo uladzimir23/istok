@@ -15,7 +15,6 @@
   }
 }
 
-// Editorial-масштхед: рубрика + крупное имя во всю ширину.
 .masthead {
   padding-block: var(--space-lg) var(--space-xl);
   margin-block-end: var(--space-xl);
@@ -53,13 +52,28 @@
   line-height: var(--primitive-leading-relaxed);
 }
 
+// ── Двухколоночный layout — без margin-inline: auto ──────────────────────────
 .layout {
   display: grid;
   gap: var(--space-2xl);
+  padding-inline: var(--space-lg);
 
   @include respond-to("lg") {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 380px;
+    grid-template-rows: auto;
     align-items: start;
+    padding-inline: 0;
+  }
+}
+
+// ── Левая часть: галерея + характеристики + разделы + коллекция ──────────────
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+
+  @include respond-to("lg") {
+    padding-inline-start: var(--space-lg);
   }
 }
 
@@ -69,88 +83,29 @@
   gap: var(--space-md);
 }
 
-.heroImage,
-.thumb {
+.galleryItem {
   position: relative;
+  aspect-ratio: var(--ratio-landscape);
   background: var(--color-surface-alt);
   overflow: hidden;
-}
-
-.heroImage {
-  aspect-ratio: var(--ratio-landscape);
-}
-
-.thumbs {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: var(--space-sm);
-}
-
-.thumb {
-  aspect-ratio: var(--ratio-square);
-  cursor: pointer;
-  transition: opacity var(--duration-base) var(--ease-out);
-
-  &:hover {
-    opacity: 0.82;
-  }
 }
 
 .image {
   object-fit: cover;
 }
 
-// Информационный рельс — липкий на десктопе.
-.info {
+// ── Характеристики (в левой части) ───────────────────────────────────────────
+.specs {
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
-
-  @include respond-to("lg") {
-    position: sticky;
-    inset-block-start: var(--space-xl);
-  }
+  gap: 0;
 }
 
-.priceRow {
-  display: flex;
-  gap: var(--space-md);
-  align-items: baseline;
-}
-
-.priceValue {
-  font-size: var(--text-3xl);
-  font-weight: var(--primitive-weight-bold);
-}
-
-.priceOnRequest {
-  font-size: var(--text-xl);
-  color: var(--color-foreground-muted);
-}
-
-.cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  block-size: var(--btn-height-lg);
-  padding-inline: var(--btn-padding-x-lg);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  font-weight: var(--primitive-weight-semibold);
-  text-decoration: none;
-  border-radius: var(--btn-radius, 0);
-
-  &:hover {
-    background: var(--color-accent-hover);
-  }
-}
-
-// Фактшит: секции с hairline-разделителем сверху.
 .spec {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
-  padding-block-start: var(--space-lg);
+  padding-block: var(--space-lg);
   border-block-start: 1px solid var(--color-border-hairline);
 }
 
@@ -205,9 +160,57 @@
   }
 }
 
-// Лента «Ещё из коллекции».
+// ── Правая часть: sticky-панель с ценой и CTA ─────────────────────────────────
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+  border-inline-start: 1px solid var(--color-border-hairline);
+
+  @include respond-to("lg") {
+    position: sticky;
+    inset-block-start: var(--space-xl);
+  }
+}
+
+.priceRow {
+  display: flex;
+  gap: var(--space-md);
+  align-items: baseline;
+}
+
+.priceValue {
+  font-size: var(--text-3xl);
+  font-weight: var(--primitive-weight-bold);
+}
+
+.priceOnRequest {
+  font-size: var(--text-xl);
+  color: var(--color-foreground-muted);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  block-size: var(--btn-height-lg);
+  padding-inline: var(--btn-padding-x-lg);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: var(--primitive-weight-semibold);
+  text-decoration: none;
+  border-radius: var(--btn-radius, 0);
+
+  &:hover {
+    background: var(--color-accent-hover);
+  }
+}
+
+// ── Лента «Ещё из коллекции» (в левой части) ─────────────────────────────────
 .related {
-  margin-block-start: var(--space-section);
+  padding-block-start: var(--space-section);
+  border-block-start: 1px solid var(--color-foreground);
 }
 
 .relatedHead {
