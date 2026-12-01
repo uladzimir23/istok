@@ -17,6 +17,8 @@ interface Dim { length: number; width: number; height: number }
 interface BedDim { length: number; width: number }
 interface Size { slug: string; totalDimensions: Dim; bedDimensions?: BedDim }
 interface MediaItem { src: string; alt: string }
+interface ColorItem { name: string; hex: string }
+interface PricingTier { slug: string; label: string; priceByn: number; description?: string }
 
 interface Product {
   slug: string;
@@ -27,10 +29,12 @@ interface Product {
   summary?: string;
   sizes?: Size[];
   materials?: string[];
+  colors?: ColorItem[];
   options?: string[];
   gallery?: MediaItem[];
   hero?: MediaItem;
   priceByn?: number;
+  pricingTiers?: PricingTier[];
   published?: boolean;
   indexable?: boolean;
   updatedAt?: string;
@@ -115,7 +119,13 @@ function productRow(p: Product, idx: number): string {
     ? `<ul>${(p.options ?? []).map((o) => `<li>${esc(o)}</li>`).join("")}</ul>`
     : `<span class="empty">—</span>`;
 
-  const price = p.priceByn
+  const tiers = p.pricingTiers ?? [];
+  const price = tiers.length > 0
+    ? `<strong class="price">от ${p.priceByn} BYN</strong>` +
+      `<div class="tiers">${tiers.map((t) =>
+        `<div class="tier"><span class="tier-label">${esc(t.label)}</span> <span class="tier-price">${t.priceByn} BYN</span></div>`
+      ).join("")}</div>`
+    : p.priceByn
     ? `<strong class="price">от ${p.priceByn} BYN</strong>`
     : `<span class="empty">по запросу</span>`;
 
@@ -221,7 +231,7 @@ const CSS = `
   .col-size { width: 170px; }
   .col-mat { width: 220px; }
   .col-opt { width: 180px; }
-  .col-price { width: 110px; white-space: nowrap; }
+  .col-price { width: 160px; }
   code { font-family: var(--mono); font-size: 11px; color: #333; background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
   .url { font-family: var(--mono); font-size: 10px; color: #0066cc; text-decoration: none; word-break: break-all; }
   .url:hover { text-decoration: underline; }
@@ -238,6 +248,10 @@ const CSS = `
   li { font-size: 11px; color: var(--muted); line-height: 1.5; }
   .empty { color: #bbb; font-style: italic; font-size: 11px; }
   .price { color: #111; font-size: 13px; }
+  .tiers { margin-top: 6px; display: flex; flex-direction: column; gap: 2px; }
+  .tier { font-size: 10px; display: flex; justify-content: space-between; gap: 4px; }
+  .tier-label { color: var(--muted); flex: 1; }
+  .tier-price { font-weight: 600; color: #333; white-space: nowrap; }
   .bed { font-family: var(--mono); font-size: 10px; background: #f0fdf4; color: #166534; padding: 1px 4px; border-radius: 3px; }
   .size-cell { font-family: var(--mono); font-size: 11px; color: #444; }
   @media print {

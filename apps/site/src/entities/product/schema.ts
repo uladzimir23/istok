@@ -42,6 +42,14 @@ export const ProductSection = z.object({
 });
 export type ProductSection = z.infer<typeof ProductSection>;
 
+export const PricingTier = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  label: z.string().min(1),
+  priceByn: z.number().int().positive(),
+  description: z.string().optional(),
+});
+export type PricingTier = z.infer<typeof PricingTier>;
+
 export const Product = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   category: ProductCategory,
@@ -60,6 +68,7 @@ export const Product = z.object({
   gallery: z.array(MediaItem).min(1),
   hero: MediaItem,
   priceByn: z.number().int().positive().optional(),
+  pricingTiers: z.array(PricingTier).default([]),
   published: z.boolean().default(true),
   indexable: z.boolean().default(true),
   updatedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
