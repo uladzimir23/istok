@@ -423,12 +423,20 @@ code.slug { font-family: var(--mono); font-size: 11px; color: #333; background: 
 
 /* ── Print ── */
 @media print {
-  .topbar { display: none; }
+  @page { size: A3 landscape; margin: 12mm; }
   body { background: #fff; padding: 0; }
-  .cat-section { border: 1px solid #ccc; page-break-inside: avoid; margin-bottom: 16px; box-shadow: none; }
+  .topbar { display: none; }
+  .page-header { padding: 20px 24px; }
+  .cat-section { border: 1px solid #ccc; page-break-inside: avoid; margin-bottom: 16px; box-shadow: none; break-inside: avoid; }
   .section-body.hidden { display: block !important; }
-  td, th { font-size: 10px; padding: 6px 8px; }
   .collapse-btn { display: none; }
+  td, th { font-size: 10px; padding: 5px 8px; }
+  .col-slug { width: 140px; }
+  .col-name { width: 200px; }
+  .col-size { width: 130px; }
+  .col-mat { width: 170px; }
+  .col-colors { width: 90px; }
+  .col-price { width: 140px; }
 }
 `;
 
