@@ -1,0 +1,51 @@
+# Локальный стек для проверки production-образов на маке (Docker Desktop).
+# Использует локально собранные образы — не GHCR.
+#
+# ── Собрать образы ────────────────────────────────────────────────────────────
+#   docker build -f apps/site/Dockerfile       -t istok-site:local .
+#   docker build -f services/pocketbase/Dockerfile -t istok-pb:local services/pocketbase/
+#
+# ── Запустить стек ────────────────────────────────────────────────────────────
+#   docker compose -f docker-compose.local.yml up -d
+#
+# ── Остановить и удалить ──────────────────────────────────────────────────────
+#   docker compose -f docker-compose.local.yml down
+#
+# ── Порты ─────────────────────────────────────────────────────────────────────
+#   http://localhost:3010       — сайт (static export → nginx)
+#   http://localhost:8092/_/    — PocketBase dashboard
+
+services:
+  site:
+    image: istok-site:local
+    container_name: istok-local-site
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3010:80"
+    depends_on:
+      pb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+  pb:
+    image: istok-pb:local
+    container_name: istok-local-pb
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8092:8090"
+    volumes:
+      - istok_local_pb_data:/pb/pb_data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8090/api/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+volumes:
+  istok_local_pb_data:
