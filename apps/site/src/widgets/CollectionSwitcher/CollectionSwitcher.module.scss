@@ -74,6 +74,7 @@
 
 .head {
   display: grid;
+  grid-auto-flow: column;
   gap: var(--space-lg);
   align-items: end;
   padding-inline: var(--space-xl);
@@ -325,7 +326,6 @@
   gap: var(--space-lg);
   padding-block: var(--space-lg);
   animation: infoIn 500ms cubic-bezier(0.22, 1, 0.36, 1);
-  order: 2;
 }
 
 @keyframes infoIn {
@@ -441,7 +441,6 @@
   background: var(--color-surface-alt);
   overflow: hidden;
   isolation: isolate;
-  order: 1;
 
   // Fallback на мобиле, если aspect-ratio всё-таки не сработает
   // (страховка от известного iOS Safari бага в grid-контексте).

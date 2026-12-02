@@ -220,6 +220,35 @@ export function CollectionSwitcher(props: Props) {
       </div>
 
       <div className={styles.showcase}>
+        <div className={styles.media}>
+          {/* Frosted-glass: то же фото слегка blur'ом за основным
+              (как в галереях moreminsk). */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            key={`glass-${active.slug}`}
+            src={asset(active.hero)}
+            alt=""
+            aria-hidden="true"
+            className={styles.mediaGlass}
+            loading="lazy"
+            decoding="async"
+          />
+          {/* Внутренний padding-frame — не на самом <img>, потому что
+              iOS Safari схлопывает <img fill> с padding+object-fit
+              в 0 (баг наблюдался на iOS 17+). */}
+          <div className={styles.photoFrame}>
+            <Image
+              key={active.slug}
+              src={asset(active.hero)}
+              alt={active.name}
+              fill
+              sizes="(max-width: 960px) 100vw, 50vw"
+              className={styles.photo}
+              priority
+            />
+          </div>
+        </div>
+
         <div className={styles.info} key={`info-${active.slug}`}>
           <span className={styles.indexLabel}>
             {isGrouped && (
@@ -250,35 +279,6 @@ export function CollectionSwitcher(props: Props) {
             Карточка модели
             <ArrowIcon variant="chevron" direction="right" size="0.85em" />
           </Link>
-        </div>
-
-        <div className={styles.media}>
-          {/* Frosted-glass: то же фото слегка blur'ом за основным
-              (как в галереях moreminsk). */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            key={`glass-${active.slug}`}
-            src={asset(active.hero)}
-            alt=""
-            aria-hidden="true"
-            className={styles.mediaGlass}
-            loading="lazy"
-            decoding="async"
-          />
-          {/* Внутренний padding-frame — не на самом <img>, потому что
-              iOS Safari схлопывает <img fill> с padding+object-fit
-              в 0 (баг наблюдался на iOS 17+). */}
-          <div className={styles.photoFrame}>
-            <Image
-              key={active.slug}
-              src={asset(active.hero)}
-              alt={active.name}
-              fill
-              sizes="(max-width: 960px) 100vw, 50vw"
-              className={styles.photo}
-              priority
-            />
-          </div>
         </div>
       </div>
     </section>

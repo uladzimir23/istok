@@ -27,14 +27,14 @@ export function CategoryListing({
 }: Props) {
   if (products.length === 0) {
     return (
-      <div className={`container ${styles.empty}`}>
+      <div className={styles.empty}>
         <p>{emptyText}</p>
       </div>
     );
   }
 
   return (
-    <section className={`container ${styles.wrap}`}>
+    <section className={styles.wrap}>
       <header className={styles.head}>
         <span className={styles.kicker}>{kicker}</span>
         <span className={styles.count}>

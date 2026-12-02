@@ -39,38 +39,63 @@ export function ProductDetail({
 
   return (
     <article className={styles.page}>
-      <div className="container">
-        <Link href={categoryHref} className={styles.back}>
-          ← {categoryLabel}
-        </Link>
-        <header className={styles.masthead}>
-          {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
-          <h1 className={styles.name}>{product.name}</h1>
-          <p className={styles.summary}>{product.summary}</p>
-        </header>
-      </div>
-
-      {/* Двухколоночный layout — без container (без margin-inline: auto) */}
+      {/* 1fr / 1fr: левая = галерея, правая = вся информация */}
       <div className={styles.layout}>
 
-        {/* ЛЕВАЯ ЧАСТЬ: галерея + характеристики + разделы + коллекция */}
+        {/* ЛЕВАЯ: только галерея с frosted-glass */}
         <div className={styles.left}>
           <div className={styles.gallery}>
             {product.gallery.map((media, i) => (
               <div key={`${media.src}-${i}`} className={styles.galleryItem}>
-                <Image
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
                   src={asset(media.src)}
-                  alt={media.alt}
-                  fill
-                  sizes="(max-width: 960px) 100vw, 60vw"
-                  priority={i === 0}
-                  className={styles.image}
+                  alt=""
+                  aria-hidden="true"
+                  className={styles.galleryGlass}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  decoding="async"
                 />
+                <div className={styles.galleryFrame}>
+                  <Image
+                    src={asset(media.src)}
+                    alt={media.alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    priority={i === 0}
+                    className={styles.image}
+                  />
+                </div>
               </div>
             ))}
           </div>
+        </div>
 
-          {hasSpecs && (
+        {/* ПРАВАЯ: назад + мастхед + цена + CTA + характеристики */}
+        <aside className={styles.info}>
+          <Link href={categoryHref} className={styles.back}>
+            ← {categoryLabel}
+          </Link>
+
+          {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
+          <h1 className={styles.name}>{product.name}</h1>
+          <p className={styles.summary}>{product.summary}</p>
+
+          <hr className={styles.divider} />
+
+          <div className={styles.priceRow}>
+            {product.priceByn ? (
+              <span className={styles.priceValue}>от {product.priceByn} BYN</span>
+            ) : (
+              <span className={styles.priceOnRequest}>Цена по запросу</span>
+            )}
+          </div>
+
+          <Link href="/contacts/" className={styles.cta}>
+            Запросить «{product.name}»
+          </Link>
+
+          {hasSpecs ? (
             <div className={styles.specs}>
               {realSizes.length > 0 && (
                 <section className={styles.spec}>
@@ -126,57 +151,8 @@ export function ProductDetail({
                   </ul>
                 </section>
               )}
-
-              {!hasSpecs && (
-                <p className={styles.specNote}>
-                  Характеристики уточняются. Пришлите запрос — менеджер вышлет
-                  габариты, материалы и цену по этой модели.
-                </p>
-              )}
             </div>
-          )}
-
-          {product.sections.length > 0 && (
-            <ProductSections sections={product.sections} />
-          )}
-
-          {related.length > 0 && (
-            <div className={styles.related}>
-              <header className={styles.relatedHead}>
-                <span className={styles.kicker}>Ещё из коллекции</span>
-                <Link href={categoryHref} className={styles.relatedAll}>
-                  Все модели →
-                </Link>
-              </header>
-              <div className={styles.relatedGrid}>
-                {related.slice(0, 3).map((r, i) => (
-                  <ProductCard
-                    key={r.product.slug}
-                    product={r.product}
-                    href={r.href}
-                    index={i}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* ПРАВАЯ ЧАСТЬ: фиксированная панель с ценой и CTA */}
-        <aside className={styles.info}>
-          <div className={styles.priceRow}>
-            {product.priceByn ? (
-              <span className={styles.priceValue}>от {product.priceByn} BYN</span>
-            ) : (
-              <span className={styles.priceOnRequest}>Цена по запросу</span>
-            )}
-          </div>
-
-          <Link href="/contacts/" className={styles.cta}>
-            Запросить «{product.name}»
-          </Link>
-
-          {!hasSpecs && (
+          ) : (
             <p className={styles.specNote}>
               Характеристики уточняются. Пришлите запрос — менеджер вышлет
               габариты, материалы и цену по этой модели.
@@ -184,6 +160,32 @@ export function ProductDetail({
           )}
         </aside>
       </div>
+
+      {/* Полная ширина: аккордеон-секции и «Ещё из коллекции» */}
+      {product.sections.length > 0 && (
+        <ProductSections sections={product.sections} />
+      )}
+
+      {related.length > 0 && (
+        <div className={styles.related}>
+          <header className={styles.relatedHead}>
+            <span className={styles.kicker}>Ещё из коллекции</span>
+            <Link href={categoryHref} className={styles.relatedAll}>
+              Все модели →
+            </Link>
+          </header>
+          <div className={styles.relatedGrid}>
+            {related.slice(0, 3).map((r, i) => (
+              <ProductCard
+                key={r.product.slug}
+                product={r.product}
+                href={r.href}
+                index={i}
+              />
+            ))}
+          </div>
+        </div>
+      )}
     </article>
   );
 }
