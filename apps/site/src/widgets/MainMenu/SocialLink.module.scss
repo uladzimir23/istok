@@ -34,6 +34,6 @@
 // Viber uses a 24×24 viewBox with thin-stroke paths — visually lighter,
 // needs a larger render size to match Telegram's optical weight.
 .link[data-platform="viber"] svg {
-  inline-size: 1.6rem;
-  block-size: 1.6rem;
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
 }

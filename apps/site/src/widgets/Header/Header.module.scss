@@ -83,8 +83,8 @@
   }
 }
 
-// Каждая ссылка — mono uppercase с тонкой прямой accent-полосой
-// под ней. Полоса растёт ИЗ ЦЕНТРА (clip-path inset слева-справа → 0).
+// Каждая ссылка — mono uppercase с тонкими accent-полосами сверху и снизу.
+// Обе растут ИЗ ЦЕНТРА одновременно на hover.
 .link {
   position: relative;
   color: var(--hdr-fg-muted);
@@ -94,13 +94,27 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  padding-block: 0.25rem;
+  padding-block: 0.25rem 0.1rem;
   transition: color 0.2s ease;
 
+  // Верхняя полоса
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -0.1rem;
+    inset-inline-start: 50%;
+    inline-size: 0;
+    block-size: 2px;
+    background: var(--color-accent);
+    transform: translateX(-50%);
+    transition: inline-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  // Нижняя полоса
   &::after {
     content: "";
     position: absolute;
-    inset-block-end: -0.25rem;
+    inset-block-end: -0.1rem;
     inset-inline-start: 50%;
     inline-size: 0;
     block-size: 2px;
@@ -115,6 +129,8 @@
     outline: none;
   }
 
+  &:hover::before,
+  &:focus-visible::before,
   &:hover::after,
   &:focus-visible::after {
     inline-size: 100%;
@@ -267,6 +283,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .link::before,
   .link::after,
   .catalogBtn::before,
   .catalogArrow { transition: none !important; }
