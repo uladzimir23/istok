@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/entities/product";
 import { ProductCard } from "@/widgets/ProductCard";
@@ -53,17 +52,18 @@ export function ProductDetail({
                   alt=""
                   aria-hidden="true"
                   className={styles.galleryGlass}
-                  loading={i === 0 ? "eager" : "lazy"}
+                  loading="lazy"
                   decoding="async"
                 />
                 <div className={styles.galleryFrame}>
-                  <Image
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
                     src={asset(media.src)}
                     alt={media.alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    priority={i === 0}
                     className={styles.image}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    fetchPriority={i === 0 ? "high" : "auto"}
+                    decoding="async"
                   />
                 </div>
               </div>
