@@ -23,11 +23,17 @@
 .icon {
   display: inline-flex;
 
-  // Glyphs sit in a 205 viewBox with padding → render larger so they read at
-  // the same optical size as the other ~1.25rem icon controls.
+  // Telegram glyph sits in a 205 viewBox — rendered larger to match optical size.
   svg {
     inline-size: 1.9rem;
     block-size: 1.9rem;
     display: block;
   }
+}
+
+// Viber uses a 24×24 viewBox with thin-stroke paths — visually lighter,
+// needs a larger render size to match Telegram's optical weight.
+.link[data-platform="viber"] svg {
+  inline-size: 2.4rem;
+  block-size: 2.4rem;
 }

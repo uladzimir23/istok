@@ -45,6 +45,7 @@ export function SocialLink({ platform, className }: { platform: Platform; classN
       rel="noreferrer"
       aria-label={d.label}
       title={d.label}
+      data-platform={platform}
     >
       <span className={styles.icon}>{d.icon}</span>
     </a>
