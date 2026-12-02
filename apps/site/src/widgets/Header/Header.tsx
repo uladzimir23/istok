@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Logo } from "@/shared/ui/Logo";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
 import { MainMenu } from "@/widgets/MainMenu";
@@ -122,16 +123,22 @@ export function Header({ chairRows }: Props) {
       </div>
 
       {activeNav && (
-        <>
-          <div className={styles.megaOverlay} aria-hidden="true" />
-          <SubHeader
-            section={activeNav}
-            chairRows={chairRows}
-            onMouseEnter={cancelClose}
-            onMouseLeave={scheduleClose}
-          />
-        </>
+        <SubHeader
+          section={activeNav}
+          chairRows={chairRows}
+          onMouseEnter={cancelClose}
+          onMouseLeave={scheduleClose}
+        />
       )}
+
+      {/* Overlay вынесен за header через portal — иначе position:fixed
+          внутри header с backdrop-filter меняет containing block на header,
+          и inset:0 накрывает только bar, а не всю страницу. */}
+      {activeNav && typeof document !== "undefined" &&
+        createPortal(
+          <div className={styles.megaOverlay} aria-hidden="true" />,
+          document.body,
+        )}
     </header>
   );
 }

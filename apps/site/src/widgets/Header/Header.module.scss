@@ -288,7 +288,7 @@
 .megaOverlay {
   position: fixed;
   inset: 0;
-  z-index: 10;
+  z-index: 998; // ниже header (999) — портирован на body, между контентом и хедером
   background: rgb(0 0 0 / 0.08);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
