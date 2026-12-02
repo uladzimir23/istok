@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "@/shared/ui/Logo";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
 import { MainMenu } from "@/widgets/MainMenu";
 import type { ChairMenuRow } from "@/widgets/MainMenu/MenuPreview";
 import { SocialLink } from "@/widgets/MainMenu/SocialLink";
+import { SubHeader } from "./SubHeader";
 import styles from "./Header.module.scss";
 
 interface Props {
@@ -27,7 +28,9 @@ const NAV = [
 
 export function Header({ chairRows }: Props) {
   const [scrolled, setScrolled] = useState(false);
+  const [activeNav, setActiveNav] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pathname = usePathname();
   const isHome = pathname === "/";
 
@@ -51,6 +54,23 @@ export function Header({ chairRows }: Props) {
     return () => ro.disconnect();
   }, []);
 
+  const cancelClose = useCallback(() => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  }, []);
+
+  const scheduleClose = useCallback(() => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => setActiveNav(null), 200);
+  }, [cancelClose]);
+
+  const handleNavEnter = useCallback((href: string) => {
+    cancelClose();
+    setActiveNav(href);
+  }, [cancelClose]);
+
   const framed = scrolled || !isHome;
 
   return (
@@ -73,9 +93,14 @@ export function Header({ chairRows }: Props) {
           />
         </Link>
 
-        <nav className={styles.nav} aria-label="Разделы">
+        <nav className={styles.nav} aria-label="Разделы" onMouseLeave={scheduleClose}>
           {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className={styles.link}>
+            <Link
+              key={item.href}
+              href={item.href}
+              className={styles.link}
+              onMouseEnter={() => handleNavEnter(item.href)}
+            >
               {item.label}
             </Link>
           ))}
@@ -95,6 +120,18 @@ export function Header({ chairRows }: Props) {
           <MainMenu chairRows={chairRows} />
         </div>
       </div>
+
+      {activeNav && (
+        <>
+          <div className={styles.megaOverlay} aria-hidden="true" />
+          <SubHeader
+            section={activeNav}
+            chairRows={chairRows}
+            onMouseEnter={cancelClose}
+            onMouseLeave={scheduleClose}
+          />
+        </>
+      )}
     </header>
   );
 }

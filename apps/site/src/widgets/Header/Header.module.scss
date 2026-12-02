@@ -282,9 +282,29 @@
   transform: translate(0.2rem, -0.2rem);
 }
 
+// ── Mega-menu overlay ────────────────────────────────────────────────────────
+// Лёгкий блюр-оверлей за панелью SubHeader. position: absolute (не fixed!),
+// чтобы не создавать новый stacking context вне <header>.
+.megaOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgb(0 0 0 / 0.08);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  pointer-events: none;
+  animation: fadeIn 180ms ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .link::before,
   .link::after,
   .catalogBtn::before,
   .catalogArrow { transition: none !important; }
+  .megaOverlay { animation: none !important; }
 }
