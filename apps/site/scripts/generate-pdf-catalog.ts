@@ -6,6 +6,7 @@
  */
 import * as path from "node:path";
 import * as fs from "node:fs";
+import { spawn } from "node:child_process";
 
 const OUTPUT_DIR = path.resolve(process.cwd(), "scripts", "output");
 const HTML = path.join(OUTPUT_DIR, "Каталог_Исток-мебель.html");
@@ -22,7 +23,7 @@ function findChrome(): string {
   for (const p of CHROME_PATHS) {
     if (fs.existsSync(p)) return p;
   }
-  throw new Error("Chrome/Chromium not found. Install Chrome or set CHROME_PATH env.");
+  throw new Error("Chrome/Chromium not found. Set CHROME_PATH env or install Chrome.");
 }
 
 if (!fs.existsSync(HTML)) {
@@ -34,8 +35,7 @@ if (!fs.existsSync(HTML)) {
 const chrome = process.env.CHROME_PATH ?? findChrome();
 
 // A3 landscape: 420mm × 297mm = 16.535" × 11.693"
-const proc = Bun.spawn([
-  chrome,
+const args = [
   "--headless=new",
   "--no-sandbox",
   "--disable-gpu",
@@ -47,18 +47,20 @@ const proc = Bun.spawn([
   "--paper-height=11.693",
   "--virtual-time-budget=5000",
   `file://${HTML}`,
-], {
-  stderr: "pipe",
-  stdout: "pipe",
+];
+
+await new Promise<void>((resolve, reject) => {
+  const proc = spawn(chrome, args, { stdio: ["ignore", "ignore", "pipe"] });
+  const errChunks: Buffer[] = [];
+  proc.stderr?.on("data", (chunk: Buffer) => errChunks.push(chunk));
+  proc.on("close", (code) => {
+    if (code !== 0) {
+      reject(new Error(`Chrome exit ${code}: ${Buffer.concat(errChunks).toString().slice(0, 300)}`));
+    } else {
+      resolve();
+    }
+  });
 });
-
-const exitCode = await proc.exited;
-
-if (exitCode !== 0) {
-  const errText = await new Response(proc.stderr).text();
-  console.error("Chrome завершился с ошибкой:", errText);
-  process.exit(1);
-}
 
 const stat = fs.statSync(PDF);
 console.log(`✓ PDF: ${PDF}`);

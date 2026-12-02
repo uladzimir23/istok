@@ -202,7 +202,7 @@ function subSection(title: string, products: Product[], parentId: string): strin
   const id = `${parentId}-${title.replace(/\s+/g, "-").toLowerCase()}`;
   const rows = products.map(productRow).join("");
   return `
-  <div class="sub-section">
+  <div class="sub-section" id="${id}">
     <div class="sub-head">
       <h3>${esc(title)}</h3>
       <span class="sub-count">${products.length}</span>

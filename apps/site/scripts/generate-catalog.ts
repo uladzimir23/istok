@@ -376,8 +376,8 @@ function productTable(rows: TableRow[]): Table {
       bottom: borderLight,
       left: borderLight,
       right: borderLight,
-      insideH: borderNone,
-      insideV: borderNone,
+      insideHorizontal: borderNone,
+      insideVertical: borderNone,
     },
     rows,
   });
@@ -413,13 +413,6 @@ function sectionHeading(text: string, sub?: string): Paragraph[] {
   return items;
 }
 
-function subHeading(text: string): Paragraph {
-  return new Paragraph({
-    text,
-    heading: HeadingLevel.HEADING_2,
-    spacing: { before: 320, after: 120 },
-  });
-}
 
 function gap(): Paragraph {
   return new Paragraph({ children: [new TextRun({ text: "" })], spacing: { before: 160, after: 0 } });
@@ -472,7 +465,7 @@ async function main() {
       borders: {
         top: { style: BorderStyle.NONE }, bottom: { style: BorderStyle.NONE },
         left: { style: BorderStyle.NONE }, right: { style: BorderStyle.NONE },
-        insideH: { style: BorderStyle.NONE }, insideV: { style: BorderStyle.NONE },
+        insideHorizontal: { style: BorderStyle.NONE }, insideVertical: { style: BorderStyle.NONE },
       },
       rows: [
         new TableRow({ children: [
