@@ -41,37 +41,7 @@ export function ProductDetail({
       {/* 1fr / 1fr: левая = галерея, правая = вся информация */}
       <div className={styles.layout}>
 
-        {/* ЛЕВАЯ: только галерея с frosted-glass */}
-        <div className={styles.left}>
-          <div className={styles.gallery}>
-            {product.gallery.map((media, i) => (
-              <div key={`${media.src}-${i}`} className={styles.galleryItem}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={asset(media.src)}
-                  alt=""
-                  aria-hidden="true"
-                  className={styles.galleryGlass}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className={styles.galleryFrame}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={asset(media.src)}
-                    alt={media.alt}
-                    className={styles.image}
-                    loading={i === 0 ? "eager" : "lazy"}
-                    fetchPriority={i === 0 ? "high" : "auto"}
-                    decoding="async"
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ПРАВАЯ: назад + мастхед + цена + CTA + характеристики */}
+        {/* ЛЕВАЯ (широкая): полноценный aside с мастхедом, ценой и спеками */}
         <aside className={styles.info}>
           <Link href={categoryHref} className={styles.back}>
             ← {categoryLabel}
@@ -159,6 +129,37 @@ export function ProductDetail({
             </p>
           )}
         </aside>
+
+        {/* ПРАВАЯ (узкая): мини-галерея */}
+        <div className={styles.left}>
+          <div className={styles.gallery}>
+            {product.gallery.map((media, i) => (
+              <div key={`${media.src}-${i}`} className={styles.galleryItem}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={asset(media.src)}
+                  alt=""
+                  aria-hidden="true"
+                  className={styles.galleryGlass}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className={styles.galleryFrame}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={asset(media.src)}
+                    alt={media.alt}
+                    className={styles.image}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    fetchPriority={i === 0 ? "high" : "auto"}
+                    decoding="async"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
       </div>
 
       {/* Полная ширина: аккордеон-секции и «Ещё из коллекции» */}

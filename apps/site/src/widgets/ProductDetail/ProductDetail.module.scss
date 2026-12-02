@@ -4,19 +4,24 @@
   padding-block-end: var(--space-section);
 }
 
-// ── 1fr / 1fr layout — full viewport width ────────────────────────────────────
+// ── 9fr / 2fr layout: aside слева (широко), мини-галерея справа (узко) ───────
 .layout {
   display: grid;
   align-items: start;
 
   @include respond-to("md") {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 9fr 2fr;
   }
 }
 
-// ── Левая: только галерея ─────────────────────────────────────────────────────
+// ── Правая (узкая): мини-галерея ─────────────────────────────────────────────
 .left {
-  // gallery fills the column
+  border-inline-start: 1px solid var(--color-border-hairline);
+
+  @include respond-to("md") {
+    position: sticky;
+    inset-block-start: 0;
+  }
 }
 
 .gallery {
@@ -44,11 +49,11 @@
   z-index: 0;
 }
 
-// Padding-frame: обычный flow-контейнер, высота = padding + фото
+// Padding-frame: компактный для мини-галереи
 .galleryFrame {
   position: relative;
   z-index: 1;
-  padding: var(--space-2xl);
+  padding: var(--space-md);
 }
 
 .image {
@@ -57,21 +62,17 @@
   block-size: auto;
 }
 
-// ── Правая: вся информация ────────────────────────────────────────────────────
+// ── Левая (широкая): полноценный aside ───────────────────────────────────────
 .info {
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
   padding: var(--space-xl) var(--space-xl) var(--space-2xl);
-  border-block-start: 1px solid var(--color-border-hairline);
+  border-block-end: 1px solid var(--color-border-hairline);
 
   @include respond-to("md") {
-    border-block-start: none;
-    border-inline-start: 1px solid var(--color-border-hairline);
-    position: sticky;
-    inset-block-start: 0;
-    max-block-size: 100dvh;
-    overflow-y: auto;
+    border-block-end: none;
+    border-inline-end: 1px solid var(--color-border-hairline);
   }
 }
 
