@@ -72,7 +72,8 @@ order: 0
 
 ### ADR-номера в работе
 
-- `ADR-011` — Custom Admin SPA over PocketBase (proposed)
+- `ADR-011` — Custom Admin SPA over PocketBase (proposed, superseded by ADR-014)
+- `ADR-014` — Telegram Bot + TWA as Admin Interface (proposed)
 
 ## Текущий приоритет
 
