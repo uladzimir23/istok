@@ -11,12 +11,16 @@
     min-block-size: 100dvh; // mobile Safari: follows dynamic viewport
   }
 
-  // ADR-004 (Appbar + BottomNav) был отменён — вместо него LandingHeader +
-  // бургер, без bottom-nav. Тут раньше стоял `:where(main) { padding-block-
-  // start: var(--appbar-height); padding-block-end: var(--bottomnav-height) }`
-  // — создавал отступ снизу у inner-страниц под несуществующий BottomNav.
-  // Снято. Если когда-нибудь вернётся mobile-app-навигация — оффсеты делаем
-  // локально в конкретном layout, не глобально через :where(main).
+  // Глобальный отступ от fixed-хедера: все страницы получают padding-block-start
+  // равный высоте хедера, чтобы контент не уходил под него.
+  // scroll-padding-block-start синхронизирует якорные ссылки с тем же отступом.
+  :where(html) {
+    scroll-padding-block-start: var(--navbar-height);
+  }
+
+  :where(main) {
+    padding-block-start: var(--navbar-height);
+  }
 
   // ── Skip link (a11y: keyboard-only users jump past navigation) ───────────
   .skip-link {
