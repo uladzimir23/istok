@@ -2,9 +2,15 @@
 title: ADR-011 — Custom Admin SPA over PocketBase
 description: Кастомная клиентская SPA-админка (Vite + React + PocketBase SDK) для нетехнического редактора фабрики — удобный CRUD каталога поверх PB API без серверного рантайма.
 order: 11
-status: proposed
+status: superseded
 date: 2026-06-27
+superseded_by: ADR-014
 ---
+
+> **Superseded by [[ADR-014 Telegram Bot TWA Admin]]** (2026-12-02).
+> `apps/admin/` остаётся в репо, но адаптируется под TWA вместо standalone SPA.
+
+
 
 # ADR-011 — Custom Admin SPA over PocketBase
 
