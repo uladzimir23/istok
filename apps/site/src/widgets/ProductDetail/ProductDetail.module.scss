@@ -4,23 +4,25 @@
   padding-block-end: var(--space-section);
 }
 
-// ── 9fr / 2fr layout: aside слева (широко), мини-галерея справа (узко) ───────
+// ── 1fr / 1fr: галерея слева, aside справа ───────────────────────────────────
 .layout {
   display: grid;
   align-items: start;
 
   @include respond-to("md") {
-    grid-template-columns: 9fr 2fr;
+    grid-template-columns: 1fr 1fr;
   }
 }
 
-// ── Правая (узкая): мини-галерея ─────────────────────────────────────────────
+// ── Левая: полноразмерная галерея ────────────────────────────────────────────
 .left {
-  border-inline-start: 1px solid var(--color-border-hairline);
+  border-block-end: 1px solid var(--color-border-hairline);
 
   @include respond-to("md") {
     position: sticky;
     inset-block-start: 0;
+    border-block-end: none;
+    border-inline-end: 1px solid var(--color-border-hairline);
   }
 }
 
@@ -37,7 +39,7 @@
   border-block-end: 1px solid var(--color-border-hairline);
 }
 
-// Frosted-glass фон — покрывает весь контейнер (высота адаптивная)
+// Frosted-glass фон (адаптивная высота)
 .galleryGlass {
   position: absolute;
   inset: 0;
@@ -49,11 +51,10 @@
   z-index: 0;
 }
 
-// Padding-frame: компактный для мини-галереи
 .galleryFrame {
   position: relative;
   z-index: 1;
-  padding: var(--space-md);
+  padding: var(--space-2xl);
 }
 
 .image {
@@ -62,8 +63,19 @@
   block-size: auto;
 }
 
-// ── Левая (широкая): полноценный aside ───────────────────────────────────────
+// ── Правая: aside = infoMain + infoMini ──────────────────────────────────────
 .info {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+
+  @include respond-to("md") {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+// Основной контент aside
+.infoMain {
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
@@ -76,6 +88,49 @@
   }
 }
 
+// Мини-галерея — узкий стрип справа внутри aside
+.infoMini {
+  display: none;
+
+  @include respond-to("md") {
+    display: flex;
+    flex-direction: column;
+    inline-size: 7rem;
+  }
+}
+
+.infoMiniItem {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--color-surface-alt);
+  border-block-end: 1px solid var(--color-border-hairline);
+}
+
+.infoMiniGlass {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: blur(20px) brightness(1.06) saturate(1.05);
+  opacity: 0.65;
+  z-index: 0;
+}
+
+.infoMiniFrame {
+  position: relative;
+  z-index: 1;
+  padding: var(--space-sm);
+}
+
+.infoMiniImg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+// ── Типографика и элементы aside ─────────────────────────────────────────────
 .back {
   display: inline-block;
   font-size: var(--text-sm);
@@ -157,7 +212,7 @@
   }
 }
 
-// ── Характеристики (внутри правой панели) ─────────────────────────────────────
+// ── Характеристики ────────────────────────────────────────────────────────────
 .specs {
   display: flex;
   flex-direction: column;
