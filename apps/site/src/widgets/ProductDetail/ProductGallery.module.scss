@@ -1,0 +1,68 @@
+@use "packages/design-system/mixins" as *;
+
+.wrap {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  align-items: start;
+  block-size: 100%;
+}
+
+.thumbs {
+  display: none;
+
+  @include respond-to("md") {
+    display: flex;
+    flex-direction: column;
+    border-inline-end: 1px solid var(--color-border-hairline);
+  }
+}
+
+.thumb {
+  display: block;
+  padding: var(--space-sm);
+  background: var(--color-surface-alt);
+  border: none;
+  border-block-end: 1px solid var(--color-border-hairline);
+  cursor: pointer;
+  transition: background 160ms ease;
+  outline: none;
+
+  &:hover {
+    background: var(--color-surface);
+  }
+
+  &:last-child {
+    border-block-end: none;
+  }
+}
+
+.thumbActive {
+  background: var(--color-surface);
+  box-shadow: inset 2px 0 0 var(--color-accent);
+}
+
+.thumbImg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.main {
+  background: var(--color-surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 100%;
+  min-block-size: 320px;
+}
+
+.mainImg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: contain;
+  max-block-size: 500px;
+  padding: var(--space-2xl);
+}

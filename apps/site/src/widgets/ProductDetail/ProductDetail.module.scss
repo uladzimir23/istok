@@ -4,133 +4,39 @@
   padding-block-end: var(--space-section);
 }
 
-// ── 1fr / 3rem / 1fr: галерея | мини-галерея | aside ────────────────────────
+// 2-column: gallery (1fr) | info (minmax(320px, 440px))
 .layout {
   display: grid;
   align-items: start;
+  grid-template-columns: 1fr;
 
-  @include respond-to("md") {
-    grid-template-columns: 1fr 3rem 1fr;
+  @include respond-to("lg") {
+    grid-template-columns: 1fr minmax(320px, 440px);
+    align-items: stretch;
   }
 }
 
-// ── Левая: полноразмерная галерея ────────────────────────────────────────────
-.left {
+.galleryCol {
   border-block-end: 1px solid var(--color-border-hairline);
 
-  @include respond-to("md") {
-    position: sticky;
-    inset-block-start: 0;
+  @include respond-to("lg") {
     border-block-end: none;
     border-inline-end: 1px solid var(--color-border-hairline);
   }
 }
 
-.gallery {
-  display: flex;
-  flex-direction: column;
-}
-
-.galleryItem {
-  position: relative;
-  background: var(--color-surface-alt);
-  overflow: hidden;
-  isolation: isolate;
-  border-block-end: 1px solid var(--color-border-hairline);
-}
-
-// Frosted-glass фон (адаптивная высота)
-.galleryGlass {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  filter: blur(var(--blur-frame, 40px)) brightness(1.06) saturate(1.05);
-  opacity: 0.65;
-  z-index: 0;
-}
-
-.galleryFrame {
-  position: relative;
-  z-index: 1;
-  padding: var(--space-2xl);
-}
-
-.image {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-}
-
-// ── Правая: aside = infoMain + infoMini ──────────────────────────────────────
 .info {
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: start;
-
-  @include respond-to("md") {
-    grid-template-columns: 1fr auto;
-  }
-}
-
-// Основной контент aside (infoMain остался как запасной класс, не используется)
-.infoMain {
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
-  padding: var(--space-xl) var(--space-xl) var(--space-2xl);
+  padding: var(--space-xl) clamp(1.25rem, 4vw, var(--space-2xl)) var(--space-2xl);
 }
 
-// Мини-галерея — средняя колонка layout между галереей и aside
-.infoMini {
-  display: none;
-
-  @include respond-to("md") {
-    display: flex;
-    flex-direction: column;
-    border-inline: 1px solid var(--color-border-hairline);
-  }
-}
-
-.infoMiniItem {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--color-surface-alt);
-  border-block-end: 1px solid var(--color-border-hairline);
-}
-
-.infoMiniGlass {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  filter: blur(20px) brightness(1.06) saturate(1.05);
-  opacity: 0.65;
-  z-index: 0;
-}
-
-.infoMiniFrame {
-  position: relative;
-  z-index: 1;
-  padding: var(--space-sm);
-}
-
-.infoMiniImg {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-}
-
-// ── Типографика и элементы aside ─────────────────────────────────────────────
 .back {
   display: inline-block;
   font-size: var(--text-sm);
   color: var(--color-foreground-muted);
   text-decoration: none;
-  margin-block-end: var(--space-sm);
 
   &:hover {
     color: var(--color-foreground);
@@ -138,12 +44,12 @@
 }
 
 .eyebrow {
-  text-transform: uppercase;
-  letter-spacing: var(--primitive-tracking-wide);
+  margin: 0;
   font-size: var(--text-xs);
   font-weight: var(--primitive-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--primitive-tracking-wide);
   color: var(--color-accent-text);
-  margin: 0;
 }
 
 .name {
@@ -167,113 +73,104 @@
   line-height: var(--primitive-leading-relaxed);
 }
 
-.divider {
-  border: none;
-  border-block-start: 1px solid var(--color-border-hairline);
+// Inline specs row
+.specsRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  border: 1px solid var(--color-border-hairline);
   margin-block: var(--space-sm);
 }
 
-.priceRow {
+.specItem {
   display: flex;
-  gap: var(--space-md);
-  align-items: baseline;
-}
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  border-inline-end: 1px solid var(--color-border-hairline);
 
-.priceValue {
-  font-size: var(--text-3xl);
-  font-weight: var(--primitive-weight-bold);
-}
-
-.priceOnRequest {
-  font-size: var(--text-xl);
-  color: var(--color-foreground-muted);
-}
-
-.cta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  block-size: var(--btn-height-lg);
-  padding-inline: var(--btn-padding-x-lg);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  font-weight: var(--primitive-weight-semibold);
-  text-decoration: none;
-  border-radius: var(--btn-radius, 0);
-
-  &:hover {
-    background: var(--color-accent-hover);
+  &:last-child {
+    border-inline-end: none;
   }
 }
 
-// ── Характеристики ────────────────────────────────────────────────────────────
-.specs {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  margin-block-start: var(--space-sm);
-}
-
-.spec {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-  padding-block: var(--space-md);
-  border-block-start: 1px solid var(--color-border-hairline);
-}
-
-.specTitle {
-  margin: 0;
+.specLabel {
   font-size: var(--text-xs);
+  font-weight: var(--primitive-weight-semibold);
   text-transform: uppercase;
   letter-spacing: var(--primitive-tracking-wide);
   color: var(--color-foreground-muted);
-  font-weight: var(--primitive-weight-semibold);
+  line-height: 1.3;
 }
 
-.specNote {
-  margin: 0;
-  padding: var(--space-md);
-  border: 1px solid var(--color-border-hairline);
-  background: var(--color-surface-alt);
-  color: var(--color-foreground-muted);
+.specSub {
+  font-weight: var(--primitive-weight-normal);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.specValue {
   font-size: var(--text-sm);
+  font-weight: var(--primitive-weight-semibold);
+  color: var(--color-foreground);
   line-height: var(--primitive-leading-relaxed);
 }
 
-.list {
-  margin: 0;
-  padding-inline-start: var(--space-md);
+// CTA buttons
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-sm);
+}
+
+.ctaPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-inline-size: 180px;
+  block-size: var(--btn-height-lg);
+  padding-inline: var(--btn-padding-x-lg);
+  background: var(--color-foreground);
+  color: var(--color-background);
+  font-weight: var(--primitive-weight-semibold);
+  font-size: var(--text-sm);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: background 220ms ease, color 220ms ease;
+
+  &:hover {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+}
+
+.ctaSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-inline-size: 160px;
+  block-size: var(--btn-height-lg);
+  padding-inline: var(--btn-padding-x-lg);
+  background: transparent;
   color: var(--color-foreground);
+  border: 1px solid var(--color-border-hairline);
+  font-weight: var(--primitive-weight-semibold);
   font-size: var(--text-sm);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: border-color 220ms ease, background 220ms ease;
 
-  li {
-    margin-block-end: var(--space-xs);
+  &:hover {
+    border-color: var(--color-foreground);
+    background: var(--color-surface-alt);
   }
 }
 
-.sizesTable {
-  inline-size: 100%;
-  border-collapse: collapse;
-  font-size: var(--text-sm);
-
-  th,
-  td {
-    text-align: start;
-    padding: var(--space-sm) var(--space-sm) var(--space-sm) 0;
-    border-block-end: 1px solid var(--color-border-hairline);
-  }
-
-  th {
-    color: var(--color-foreground-muted);
-    font-weight: var(--primitive-weight-semibold);
-    text-transform: uppercase;
-    letter-spacing: var(--primitive-tracking-wide);
-    font-size: var(--text-xs);
-  }
-}
-
-// ── «Ещё из коллекции» — полная ширина под layout ─────────────────────────────
+// Related products
 .related {
   padding-block-start: var(--space-section);
   border-block-start: 1px solid var(--color-foreground);
