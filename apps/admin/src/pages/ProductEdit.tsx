@@ -130,14 +130,13 @@ export function ProductEdit() {
           <select className={styles.input} {...register("category")}>
             <option value="chairs">Кресла</option>
             <option value="cabinets">Корпусная</option>
-            <option value="cribs">Кроватки</option>
+            <option value="spalnya">Спальня</option>
           </select>
         </label>
         <label className={styles.field}>
           Бренд
           <select className={styles.input} {...register("brand")}>
             <option value="istok">Исток</option>
-            <option value="elis">ELIS</option>
           </select>
         </label>
       </div>
@@ -195,7 +194,7 @@ export function ProductEdit() {
 
       <div className={styles.field}>
         Размеры
-        <SizesEditor value={sizes} onChange={setSizes} withBed={category === "cribs"} />
+        <SizesEditor value={sizes} onChange={setSizes} withBed={category === "spalnya"} />
       </div>
 
       <div className={styles.field}>

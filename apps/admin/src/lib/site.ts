@@ -6,12 +6,12 @@ const SITE = import.meta.env.VITE_SITE_URL ?? "http://localhost:3000";
 const SUB = /\/images\/(komody|stoly|stelazhi|shkafy)\//;
 
 export function productUrl(
-  category: "chairs" | "cabinets" | "cribs",
+  category: "chairs" | "cabinets" | "spalnya",
   slug: string,
   heroSrc: string,
 ): string | null {
   if (category === "chairs") return `${SITE}/kresla/${slug}/`;
-  if (category === "cribs") return `${SITE}/krovatki/${slug}/`;
+  if (category === "spalnya") return `${SITE}/spalnya/${slug}/`;
   if (category === "cabinets") {
     const m = heroSrc.match(SUB);
     return m ? `${SITE}/${m[1]}/${slug}/` : null;

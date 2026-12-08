@@ -48,8 +48,8 @@ const COLLECTIONS = [
     type: "base",
     fields: [
       T("slug", { required: true }),
-      SELECT("category", ["chairs", "cabinets", "cribs"]),
-      SELECT("brand", ["istok", "elis"]),
+      SELECT("category", ["chairs", "cabinets", "spalnya"]),
+      SELECT("brand", ["istok"]),
       T("name", { required: true }),
       T("summary"),
       JSON_("sizes", true),

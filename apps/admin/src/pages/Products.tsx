@@ -5,7 +5,7 @@ import { createDraftProduct } from "../lib/crud";
 import { CATEGORY_LABEL, type ProductRecord } from "../lib/types";
 import styles from "./Products.module.scss";
 
-const ORDER: ProductRecord["category"][] = ["chairs", "cabinets", "cribs"];
+const ORDER: ProductRecord["category"][] = ["chairs", "cabinets", "spalnya"];
 
 export function Products() {
   const nav = useNavigate();
@@ -70,7 +70,7 @@ export function Products() {
           <option value="all">Все категории</option>
           <option value="chairs">Кресла</option>
           <option value="cabinets">Корпусная</option>
-          <option value="cribs">Кроватки</option>
+          <option value="spalnya">Спальня</option>
         </select>
         <label className={styles.toggle}>
           <input

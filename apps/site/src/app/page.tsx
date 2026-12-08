@@ -15,7 +15,6 @@ import { CTABand } from "@/widgets/CTABand";
 import {
   getProductsByCategory,
   getCabinetSubCategory,
-  getCabinetsBySub,
   type CabinetSubCategory,
 } from "@/entities/product";
 import type { Product } from "@/entities/product";
@@ -27,7 +26,6 @@ const CABINET_SUB_LABEL: Record<CabinetSubCategory, string> = {
   stoly: "Столы",
   stelazhi: "Стеллажи",
   shkafy: "Шкафы",
-  spalnya: "Мебель для спальни",
 };
 
 function toChairItem(p: Product): CollectionItem {
@@ -71,7 +69,7 @@ function toCabinetItem(p: Product, sub: CabinetSubCategory, indexInSub: number):
 
 function buildCabinetGroups(products: Product[]): CollectionGroup[] {
   const buckets: Record<CabinetSubCategory, Product[]> = {
-    komody: [], stoly: [], stelazhi: [], shkafy: [], spalnya: [],
+    komody: [], stoly: [], stelazhi: [], shkafy: [],
   };
   for (const p of products) {
     const sub = getCabinetSubCategory(p);
@@ -86,7 +84,7 @@ function buildCabinetGroups(products: Product[]): CollectionGroup[] {
 
 export default function Home() {
   const chairs = getProductsByCategory("chairs").map(toChairItem);
-  const spalnya = getCabinetsBySub("spalnya").map(toSpalnyaItem);
+  const spalnya = getProductsByCategory("spalnya").map(toSpalnyaItem);
   const cabinetGroups = buildCabinetGroups(getProductsByCategory("cabinets"));
 
   return (

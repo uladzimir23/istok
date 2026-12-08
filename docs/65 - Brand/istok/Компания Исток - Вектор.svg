@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_Слой_2" data-name="Слой 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 692 480.75">
+  <defs>
+    <style>
+      .cls-1 {
+        font-family: PalatinoLinotype-Roman, 'Palatino Linotype';
+        font-size: 72px;
+      }
+    </style>
+  </defs>
+  <g id="_Слой_4" data-name="Слой 4">
+    <g>
+      <path d="M207,192.33v-23.38l-76.33-29.38c-17.5,8.92-32.55,18.92-44.67,29.76l121.01,23Z"/>
+      <path d="M132.71,329.99c21.49,10.73,46.55,19.87,74.29,26.96v-56.67l-74.29,29.7Z"/>
+      <path d="M207,292.68v-23.21l-125.32,25.74c11.41,11.05,25.84,21.29,42.76,30.47l82.56-33.01Z"/>
+      <path d="M140,133.77c20.33-10.73,40.75-15.9,67-23v50.71l-67-27.71Z"/>
+      <path d="M483.03,193.56v-23.38l76.33-29.38c17.5,8.92,32.55,18.92,44.67,29.76l-121.01,23Z"/>
+      <path d="M557.32,331.23c-21.49,10.73-46.55,19.87-74.29,26.96v-56.67l74.29,29.7Z"/>
+      <path d="M483.03,293.91v-23.21l125.32,25.74c-11.41,11.05-25.84,21.29-42.76,30.47l-82.56-33.01Z"/>
+      <path d="M550.03,135c-20.33-10.73-40.75-15.9-67-23v50.71l67-27.71Z"/>
+      <path d="M172.91,234.68H52.01c.12,19.35,8.61,37.78,23.84,54.52l125.75-25.83-28.69-28.69Z"/>
+      <path d="M516.21,228.85h121.49c-1.86-18.62-11.47-36.28-27.34-52.3l-123.05,23.39,28.9,28.9Z"/>
+      <path d="M200.14,198.21l-120.46-22.9c-15.87,16.01-25.48,33.68-27.34,52.3h118.41l29.4-29.4Z"/>
+      <path d="M513.44,235.91l-28.06,28.06,128.81,26.46c15.23-16.74,23.72-35.17,23.84-54.52h-124.58Z"/>
+      <g>
+        <path d="M224,105.77v257h242V105.77h-242ZM457,354.77h-224V113.77h224v241Z"/>
+        <rect x="224" y="137.77" width="242" height="8"/>
+        <rect x="224" y="167.77" width="242" height="8"/>
+        <rect x="224" y="199.77" width="242" height="8"/>
+        <rect x="224" y="229.77" width="242" height="8"/>
+        <rect x="224" y="259.77" width="242" height="8"/>
+        <rect x="224" y="289.77" width="242" height="8"/>
+        <rect x="224" y="322.77" width="242" height="8"/>
+        <polygon points="343 394.77 380 359.74 382 235.74 305 358.74 343 394.77"/>
+        <polygon points="190.33 231.77 224 199.77 224 263.77 190.33 231.77"/>
+        <polyline points="466 264.06 499.67 232.06 466 200.06"/>
+        <polygon points="347 71.55 310 106.58 308 230.58 385 107.58 347 71.55"/>
+        <text class="cls-1" transform="translate(87.4 127.9) rotate(-29.17)"><tspan x="0" y="0">К</tspan></text>
+        <text class="cls-1" transform="translate(143.02 98.13) rotate(-18.87)"><tspan x="0" y="0">О</tspan></text>
+        <text class="cls-1" transform="translate(207.38 76.8) rotate(-10.18)"><tspan x="0" y="0">М</tspan></text>
+        <text class="cls-1" transform="translate(285.8 63.88) rotate(-2.75)"><tspan x="0" y="0">П</tspan></text>
+        <text class="cls-1" transform="translate(355.89 61.22) rotate(3.69)"><tspan x="0" y="0">А</tspan></text>
+        <text class="cls-1" transform="translate(423.21 66.06) rotate(10.68)"><tspan x="0" y="0">Н</tspan></text>
+        <text class="cls-1" transform="translate(492.98 79.86) rotate(19.18)"><tspan x="0" y="0">И</tspan></text>
+        <text class="cls-1" transform="translate(559.5 104.23) rotate(29.53)"><tspan x="0" y="0">Я</tspan></text>
+        <text class="cls-1" transform="translate(187.26 438.41) rotate(13.17)"><tspan x="0" y="0">И</tspan></text>
+        <text class="cls-1" transform="translate(260.49 454.17) rotate(5.8)"><tspan x="0" y="0">С</tspan></text>
+        <text class="cls-1" transform="translate(325.55 459.97) rotate(-.54)"><tspan x="0" y="0">Т</tspan></text>
+        <text class="cls-1" transform="translate(383.57 459.29) rotate(-6.36)"><tspan x="0" y="0">О</tspan></text>
+        <text class="cls-1" transform="translate(454.46 450.39) rotate(-13.68)"><tspan x="0" y="0">К</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>

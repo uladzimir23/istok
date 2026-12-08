@@ -16,7 +16,7 @@ export default function KatalogPage() {
   const stoly = getCabinetsBySub("stoly");
   const stelazhi = getCabinetsBySub("stelazhi");
   const shkafy = getCabinetsBySub("shkafy");
-  const spalnya = getCabinetsBySub("spalnya");
+  const spalnya = getProductsByCategory("spalnya");
 
   return (
     <PageShell crumbs={[{ label: "Каталог" }]}>

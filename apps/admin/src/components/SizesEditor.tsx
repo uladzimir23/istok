@@ -10,7 +10,7 @@ export function SizesEditor({
 }: {
   value: Size[];
   onChange: (v: Size[]) => void;
-  withBed: boolean; // спальное место — для кроваток
+  withBed: boolean; // спальное место (тахты, диваны)
 }) {
   const set = (i: number, patch: Partial<Size>) =>
     onChange(value.map((s, idx) => (idx === i ? { ...s, ...patch } : s)));

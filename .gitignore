@@ -46,12 +46,12 @@ apps/site/out/
 pb_data/
 
 # Raw input (большие исходники клиента, не для git)
-# Перенести в docs/95 - Attachments/ под латинскими именами, когда дойдут руки
-/Мебель/
-/Мебель из ндф/
-/M4/
-/Фотографии кроваток 2/
-/Компания Исток - Вектор.svg
+/raw-assets/
+
+# Артефакты, генерируемые скриптами (неправильная cwd)
+/.pb/
+/public/
+/test-results/
 
 # Generated script output
 apps/site/scripts/output/

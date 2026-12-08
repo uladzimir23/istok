@@ -11,8 +11,8 @@ export type Size = {
 export interface ProductRecord {
   id: string;
   slug: string;
-  category: "chairs" | "cabinets" | "cribs";
-  brand: "istok" | "elis";
+  category: "chairs" | "cabinets" | "spalnya";
+  brand: "istok";
   name: string;
   summary: string;
   priceByn: number;
@@ -28,14 +28,14 @@ export interface ProductRecord {
 export const CATEGORY_LABEL: Record<ProductRecord["category"], string> = {
   chairs: "Кресла",
   cabinets: "Корпусная",
-  cribs: "Кроватки",
+  spalnya: "Спальня",
 };
 
 // Редактируемый в MVP сабсет (фото/размеры — позже). Валидация формы.
 export const ProductEdit = z.object({
   name: z.string().min(1, "Укажите название"),
-  category: z.enum(["chairs", "cabinets", "cribs"]),
-  brand: z.enum(["istok", "elis"]),
+  category: z.enum(["chairs", "cabinets", "spalnya"]),
+  brand: z.enum(["istok"]),
   summary: z.string().max(220, "Не длиннее 220 символов"),
   priceByn: z.number().int().min(0, "Не меньше 0"),
   published: z.boolean(),

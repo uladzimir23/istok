@@ -1,9 +1,9 @@
 import { z } from "zod";
 
-export const ProductCategory = z.enum(["chairs", "cabinets"]);
+export const ProductCategory = z.enum(["chairs", "cabinets", "spalnya"]);
 export type ProductCategory = z.infer<typeof ProductCategory>;
 
-export const CabinetSubCategory = z.enum(["komody", "stoly", "stelazhi", "shkafy", "spalnya"]);
+export const CabinetSubCategory = z.enum(["komody", "stoly", "stelazhi", "shkafy"]);
 export type CabinetSubCategory = z.infer<typeof CabinetSubCategory>;
 
 export const Brand = z.enum(["istok"]);
