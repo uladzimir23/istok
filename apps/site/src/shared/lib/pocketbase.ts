@@ -14,6 +14,3 @@ export function getBuildPB(): PocketBase {
   return pb;
 }
 
-// Флаг источника данных: при USE_PB=1 loader'ы читают PB, иначе — MDX (fallback).
-// Позволяет переключаться, пока миграция MDX→PB не финализирована.
-export const USE_PB = process.env.USE_PB === "1";

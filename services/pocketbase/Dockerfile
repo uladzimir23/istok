@@ -13,10 +13,12 @@ RUN wget -q "https://github.com/pocketbase/pocketbase/releases/download/v${PB_VE
   && unzip /tmp/pb.zip -d /pb \
   && rm /tmp/pb.zip
 COPY pb_migrations /pb/pb_migrations
+COPY pb_hooks /pb/pb_hooks
 EXPOSE 8090
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
   CMD wget -qO- http://127.0.0.1:8090/api/health >/dev/null 2>&1 || exit 1
 CMD ["/pb/pocketbase", "serve", \
      "--http=0.0.0.0:8090", \
      "--dir=/pb/pb_data", \
-     "--migrationsDir=/pb/pb_migrations"]
+     "--migrationsDir=/pb/pb_migrations", \
+     "--hooksDir=/pb/pb_hooks"]

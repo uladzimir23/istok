@@ -15,8 +15,8 @@ on:
     paths:
       - "apps/**"
       - "packages/**"
-      - "content/**"
       - "infra/**"
+      - "services/**"
       - ".dockerignore"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
@@ -40,13 +40,12 @@ jobs:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
 
-      - name: web — lint + typecheck + validate content
+      - name: web — lint + typecheck
         working-directory: apps/site
         run: |
           bun install --frozen-lockfile
           bun run lint
           bun run typecheck
-          bun run validate:content
 
       - name: admin — typecheck
         working-directory: apps/admin
@@ -84,6 +83,9 @@ jobs:
           context: .
           file: apps/site/Dockerfile
           push: true
+          build-args: |
+            PB_URL=https://admin.istokmebel.by
+            NEXT_PUBLIC_PB_URL=https://admin.istokmebel.by
           tags: |
             ${{ env.IMAGE }}:latest
             ${{ env.IMAGE }}:${{ steps.meta.outputs.sha }}

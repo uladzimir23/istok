@@ -57,6 +57,8 @@ const COLLECTIONS = [
       JSON_("materials"),
       JSON_("colors"),
       JSON_("options"),
+      JSON_("sections"),
+      JSON_("pricingTiers"),
       JSON_("gallery", true),
       JSON_("hero", true),
       NUM("priceByn"),

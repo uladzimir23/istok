@@ -57,6 +57,8 @@ services:
     restart: unless-stopped
     ports:
       - "127.0.0.1:8093:8090"  # host-nginx: admin.istokmebel.by /api/ /_/ → сюда
+    env_file:
+      - /opt/istok/.env.pb     # TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID — не в git
     volumes:
       - istok_pb_data:/pb/pb_data
     healthcheck:
