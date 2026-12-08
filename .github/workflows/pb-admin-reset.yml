@@ -1,0 +1,29 @@
+name: PB admin reset (one-time)
+
+on:
+  workflow_dispatch:
+    inputs:
+      email:
+        description: "Superuser email"
+        required: true
+        default: "istok-mebel@mail.ru"
+      password:
+        description: "New password"
+        required: true
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    steps:
+      - name: SSH → pb superuser upsert
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2
+        with:
+          host: 89.169.54.11
+          username: deploy
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          script: |
+            cd /opt/istok
+            PB_CONTAINER=$(docker compose ps -q pb 2>/dev/null || docker ps --filter name=istok-pb --format '{{.Names}}' | head -1)
+            echo "PB container: $PB_CONTAINER"
+            docker ps | grep -i pb
+            docker exec $PB_CONTAINER /pb/pocketbase superuser upsert "${{ inputs.email }}" "${{ inputs.password }}"
