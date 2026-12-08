@@ -15,30 +15,26 @@ jobs:
   reset:
     runs-on: ubuntu-latest
     steps:
-      - name: SSH → restart PB if needed + superuser upsert
+      - name: SSH → restart PB + superuser upsert
         uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2
         with:
           host: 89.169.54.11
           username: deploy
           key: ${{ secrets.DEPLOY_SSH_KEY }}
           script: |
-            set -e
             cd /opt/istok
 
-            echo "=== docker compose ps ==="
-            docker compose ps
+            echo "=== PB logs (last 30 lines) ==="
+            docker logs --tail=30 istok-pb 2>&1 || true
 
-            echo "=== Restart PB if not running ==="
-            docker compose up -d pb
+            echo "=== Restart istok-pb ==="
+            docker compose restart istok-pb
+            sleep 8
 
-            echo "=== Wait for PB to start ==="
-            sleep 5
-
-            echo "=== PB container name ==="
-            PB_CONTAINER=$(docker compose ps -q pb)
-            echo "Container ID: $PB_CONTAINER"
+            echo "=== Status after restart ==="
+            docker compose ps istok-pb
 
             echo "=== Upsert superuser ==="
-            docker exec $PB_CONTAINER /pb/pocketbase superuser upsert "${{ inputs.email }}" "${{ inputs.password }}"
+            docker exec istok-pb /pb/pocketbase superuser upsert "${{ inputs.email }}" "${{ inputs.password }}"
 
             echo "=== Done ==="
