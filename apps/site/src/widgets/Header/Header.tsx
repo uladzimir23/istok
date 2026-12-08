@@ -2,14 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/shared/ui/Logo";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
 import { MainMenu } from "@/widgets/MainMenu";
 import type { ChairMenuRow } from "@/widgets/MainMenu/MenuPreview";
 import { SocialLink } from "@/widgets/MainMenu/SocialLink";
-import { SubHeader } from "./SubHeader";
 import styles from "./Header.module.scss";
 
 interface Props {
@@ -29,9 +27,7 @@ const NAV = [
 
 export function Header({ chairRows }: Props) {
   const [scrolled, setScrolled] = useState(false);
-  const [activeNav, setActiveNav] = useState<string | null>(null);
   const headerRef = useRef<HTMLElement>(null);
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pathname = usePathname();
   const isHome = pathname === "/";
 
@@ -42,8 +38,6 @@ export function Header({ chairRows }: Props) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Publish the real header height as --landing-header-h so sticky
-  // sub-bars/overlays can pin flush under it.
   useEffect(() => {
     const el = headerRef.current;
     if (!el) return;
@@ -54,23 +48,6 @@ export function Header({ chairRows }: Props) {
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-
-  const cancelClose = useCallback(() => {
-    if (closeTimer.current) {
-      clearTimeout(closeTimer.current);
-      closeTimer.current = null;
-    }
-  }, []);
-
-  const scheduleClose = useCallback(() => {
-    cancelClose();
-    closeTimer.current = setTimeout(() => setActiveNav(null), 200);
-  }, [cancelClose]);
-
-  const handleNavEnter = useCallback((href: string) => {
-    cancelClose();
-    setActiveNav(href);
-  }, [cancelClose]);
 
   const framed = scrolled || !isHome;
 
@@ -94,13 +71,12 @@ export function Header({ chairRows }: Props) {
           />
         </Link>
 
-        <nav className={styles.nav} aria-label="Разделы" onMouseLeave={scheduleClose}>
+        <nav className={styles.nav} aria-label="Разделы">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={styles.link}
-              onMouseEnter={() => handleNavEnter(item.href)}
             >
               {item.label}
             </Link>
@@ -122,23 +98,6 @@ export function Header({ chairRows }: Props) {
         </div>
       </div>
 
-      {activeNav && (
-        <SubHeader
-          section={activeNav}
-          chairRows={chairRows}
-          onMouseEnter={cancelClose}
-          onMouseLeave={scheduleClose}
-        />
-      )}
-
-      {/* Overlay вынесен за header через portal — иначе position:fixed
-          внутри header с backdrop-filter меняет containing block на header,
-          и inset:0 накрывает только bar, а не всю страницу. */}
-      {activeNav && typeof document !== "undefined" &&
-        createPortal(
-          <div className={styles.megaOverlay} aria-hidden="true" />,
-          document.body,
-        )}
     </header>
   );
 }

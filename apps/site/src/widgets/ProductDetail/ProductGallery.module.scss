@@ -2,9 +2,16 @@
 
 .wrap {
   display: grid;
-  grid-template-columns: 4.5rem 1fr;
+  grid-template-columns: 1fr;
   align-items: start;
   block-size: 100%;
+}
+
+// Два столбца только когда есть миниатюры (несколько фото) И экран md+
+.wrapMulti {
+  @include respond-to("md") {
+    grid-template-columns: 4.5rem 1fr;
+  }
 }
 
 .thumbs {

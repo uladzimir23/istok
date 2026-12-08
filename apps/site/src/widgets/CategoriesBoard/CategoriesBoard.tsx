@@ -40,7 +40,7 @@ const CARDS: Card[] = [
     title: "Мебель для спальни",
     meta: "Комоды · тумбы · тахты · шкафы",
     href: "/spalnya/",
-    photo: "/images/spalnya/komod/01.jpg",
+    photo: "/images/categories/spalnya.jpg",
     text: "dark",
   },
   {

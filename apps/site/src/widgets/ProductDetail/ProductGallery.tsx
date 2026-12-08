@@ -12,9 +12,11 @@ interface Props {
 export function ProductGallery({ items }: Props) {
   const [active, setActive] = useState(0);
 
+  const hasMultiple = items.length > 1;
+
   return (
-    <div className={styles.wrap}>
-      {items.length > 1 && (
+    <div className={`${styles.wrap}${hasMultiple ? ` ${styles.wrapMulti}` : ""}`}>
+      {hasMultiple && (
         <div className={styles.thumbs}>
           {items.map((item, i) => (
             <button

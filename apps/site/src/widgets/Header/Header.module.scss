@@ -83,8 +83,6 @@
   }
 }
 
-// Каждая ссылка — mono uppercase с тонкими accent-полосами сверху и снизу.
-// Обе растут ИЗ ЦЕНТРА одновременно на hover.
 .link {
   position: relative;
   color: var(--hdr-fg-muted);
@@ -94,23 +92,9 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  padding-block: 0.25rem 0.1rem;
+  padding-block-end: 0.1rem;
   transition: color 0.2s ease;
 
-  // Верхняя полоса
-  &::before {
-    content: "";
-    position: absolute;
-    inset-block-start: -0.1rem;
-    inset-inline-start: 50%;
-    inline-size: 0;
-    block-size: 2px;
-    background: var(--color-accent);
-    transform: translateX(-50%);
-    transition: inline-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  // Нижняя полоса
   &::after {
     content: "";
     position: absolute;
@@ -129,8 +113,6 @@
     outline: none;
   }
 
-  &:hover::before,
-  &:focus-visible::before,
   &:hover::after,
   &:focus-visible::after {
     inline-size: 100%;
@@ -282,29 +264,7 @@
   transform: translate(0.2rem, -0.2rem);
 }
 
-// ── Mega-menu overlay ────────────────────────────────────────────────────────
-// Лёгкий блюр-оверлей за панелью SubHeader. position: absolute (не fixed!),
-// чтобы не создавать новый stacking context вне <header>.
-.megaOverlay {
-  position: fixed;
-  inset: 0;
-  z-index: 998; // ниже header (999) — портирован на body, между контентом и хедером
-  background: rgb(0 0 0 / 0.08);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  pointer-events: none;
-  animation: fadeIn 180ms ease both;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .link::before,
-  .link::after,
   .catalogBtn::before,
   .catalogArrow { transition: none !important; }
-  .megaOverlay { animation: none !important; }
 }
