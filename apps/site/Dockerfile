@@ -16,6 +16,8 @@ WORKDIR /app/apps/site
 COPY apps/site/ /app/apps/site/
 COPY --from=deps /app/apps/site/node_modules ./node_modules
 ARG PB_URL=http://127.0.0.1:8090
+# Гарантируем наличие папки даже если у товаров нет фото (COPY --from= не терпит absent source)
+RUN mkdir -p public/images/pb
 RUN PB_URL=$PB_URL bun scripts/pb/export.ts
 
 # ─── Stage 3: build (Node — Next.js native napi modules не работают на Bun) ──
