@@ -14,5 +14,8 @@
     "build:admin": "bun --cwd apps/admin run build",
     "lint": "bun --cwd apps/site run lint",
     "typecheck": "bun --cwd apps/site run typecheck && bun --cwd apps/admin run typecheck"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1"
   }
 }

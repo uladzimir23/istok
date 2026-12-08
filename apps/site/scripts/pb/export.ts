@@ -67,6 +67,12 @@ async function main() {
         obj.hero = { src: downloaded[0], alt: obj.name };
         obj.gallery = downloaded.map((src) => ({ src, alt: obj.name }));
       }
+    } else {
+      // Нет PB-фото — legacy-пути из MDX больше не существуют в статике,
+      // ставим плейсхолдер чтобы страница рендерилась без 404.
+      const placeholder = "/images/no-photo.svg";
+      obj.hero = { src: placeholder, alt: obj.name as string };
+      obj.gallery = [{ src: placeholder, alt: obj.name as string }];
     }
     products.push(Product.parse(obj));
   }

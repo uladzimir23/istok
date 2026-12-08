@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <rect width="400" height="400" fill="#f5f4f2"/>
+  <rect x="140" y="140" width="120" height="90" rx="4" stroke="#c8c3bb" stroke-width="2"/>
+  <circle cx="167" cy="166" r="10" stroke="#c8c3bb" stroke-width="2"/>
+  <path d="M140 210 L175 185 L200 200 L225 178 L260 210" stroke="#c8c3bb" stroke-width="2" stroke-linejoin="round"/>
+  <text x="200" y="268" text-anchor="middle" fill="#b0a99e" font-family="system-ui, sans-serif" font-size="13">Фото отсутствует</text>
+</svg>
