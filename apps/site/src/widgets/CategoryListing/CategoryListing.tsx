@@ -6,11 +6,9 @@ interface Props {
   products: Product[];
   baseHref: string;
   emptyText?: string;
-  /** Надрубрика над сеткой (лукбук-масштхед). */
   kicker?: string;
 }
 
-// Склонение «модель» под число (1 модель / 2 модели / 5 моделей).
 function pluralModels(n: number): string {
   const mod10 = n % 10;
   const mod100 = n % 100;
@@ -33,10 +31,26 @@ export function CategoryListing({
     );
   }
 
+  const ambientSrc = products[0].hero.src;
+  const hasAmbient = !ambientSrc.endsWith(".svg");
+
   return (
-    <section className={styles.wrap}>
+    <section className={styles.section}>
+      {hasAmbient && (
+        <div className={styles.ambient} aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className={styles.ambientImg} src={ambientSrc} alt="" />
+          <div className={styles.ambientOverlay} />
+        </div>
+      )}
+
       <header className={styles.head}>
-        <span className={styles.kicker}>{kicker}</span>
+        <div className={styles.headInner}>
+          <p className={styles.eyebrow}>
+            <span className={styles.dot} />
+            {kicker}
+          </p>
+        </div>
         <span className={styles.count}>
           {products.length} {pluralModels(products.length)}
         </span>

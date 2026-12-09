@@ -2,7 +2,6 @@ import { PageShell } from "@/shared/ui/PageShell";
 import { PageHero } from "@/shared/ui/PageHero";
 import { CategoryListing } from "@/widgets/CategoryListing";
 import { getCabinetsBySub } from "@/entities/product";
-import styles from "./korpusnaya.module.scss";
 
 export const metadata = {
   title: "Корпусная мебель",
@@ -24,25 +23,10 @@ export default function KorpusnayaPage() {
         description="Производство в Березино. Под индивидуальные размеры."
       />
 
-      <div className={styles.group}>
-        <h2 className={`container ${styles.groupTitle}`}>Комоды</h2>
-        <CategoryListing products={komody} baseHref="/komody/" kicker="Комоды" />
-      </div>
-
-      <div className={styles.group}>
-        <h2 className={`container ${styles.groupTitle}`}>Столы</h2>
-        <CategoryListing products={stoly} baseHref="/stoly/" kicker="Столы" />
-      </div>
-
-      <div className={styles.group}>
-        <h2 className={`container ${styles.groupTitle}`}>Стеллажи</h2>
-        <CategoryListing products={stelazhi} baseHref="/stelazhi/" kicker="Стеллажи" />
-      </div>
-
-      <div className={styles.group}>
-        <h2 className={`container ${styles.groupTitle}`}>Шкафы</h2>
-        <CategoryListing products={shkafy} baseHref="/shkafy/" kicker="Шкафы" />
-      </div>
+      <CategoryListing products={komody} baseHref="/komody/" kicker="Комоды" />
+      <CategoryListing products={stoly} baseHref="/stoly/" kicker="Столы" />
+      <CategoryListing products={stelazhi} baseHref="/stelazhi/" kicker="Стеллажи" />
+      <CategoryListing products={shkafy} baseHref="/shkafy/" kicker="Шкафы" />
     </PageShell>
   );
 }
