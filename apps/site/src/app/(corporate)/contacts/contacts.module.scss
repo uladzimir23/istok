@@ -1,0 +1,142 @@
+@use "packages/design-system/mixins" as *;
+
+.wrap {
+  padding-block: var(--space-section);
+  padding-inline: var(--space-xl);
+  display: grid;
+  gap: var(--space-3xl);
+  align-items: start;
+
+  @include respond-to("lg") {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+// ── Info column ───────────────────────────────────────────────────────────────
+
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.infoBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding-block: var(--space-xl);
+  border-block-start: 1px solid var(--color-border-hairline);
+
+  &:last-child {
+    border-block-end: 1px solid var(--color-border-hairline);
+  }
+}
+
+.infoLabel {
+  font-size: var(--text-xs);
+  font-weight: var(--primitive-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--color-foreground-muted);
+}
+
+.infoAddress {
+  font-size: var(--text-base);
+  color: var(--color-foreground);
+  line-height: var(--primitive-leading-relaxed);
+}
+
+.phones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.phoneRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+}
+
+.phoneLink {
+  font-size: var(--text-xl);
+  font-weight: var(--primitive-weight-bold);
+  color: var(--color-foreground);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  transition: color 220ms ease;
+
+  &:hover { color: var(--color-accent-text); }
+}
+
+.phoneTag {
+  font-size: var(--text-xs);
+  font-weight: var(--primitive-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-foreground-muted);
+}
+
+.emailLink {
+  font-size: var(--text-lg);
+  font-weight: var(--primitive-weight-medium);
+  color: var(--color-foreground);
+  text-decoration: none;
+  transition: color 220ms ease;
+
+  &:hover { color: var(--color-accent-text); }
+}
+
+.messengers {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.messengerBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  block-size: 2.5rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--color-border-strong);
+  background: transparent;
+  color: var(--color-foreground);
+  font-size: var(--text-sm);
+  font-weight: var(--primitive-weight-semibold);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: background 220ms ease, color 220ms ease, border-color 220ms ease;
+
+  &:hover {
+    background: var(--color-foreground);
+    color: var(--color-background);
+    border-color: var(--color-foreground);
+  }
+}
+
+// ── Form column ───────────────────────────────────────────────────────────────
+
+.formCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  border: 1px solid var(--color-border-hairline);
+  padding: var(--space-2xl);
+}
+
+.formTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: var(--primitive-weight-bold);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.formSub {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-foreground-muted);
+}

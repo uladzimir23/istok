@@ -3,22 +3,16 @@ import { Header } from "@/widgets/Header";
 import { BrandTicker } from "@/widgets/BrandTicker";
 import { StickyCrumbs, type Crumb } from "@/widgets/StickyCrumbs";
 import { ScrollProgress } from "@/shared/ui/ScrollProgress";
-import { getProductsByCategory } from "@/entities/product";
 import type { ChairMenuRow } from "@/widgets/MainMenu/MenuPreview";
 import styles from "./PageShell.module.scss";
 
 interface Props {
   children: React.ReactNode;
   crumbs?: Crumb[];
+  chairRows?: ChairMenuRow[];
 }
 
-export function PageShell({ children, crumbs }: Props) {
-  const chairRows: ChairMenuRow[] = getProductsByCategory("chairs").map((p) => ({
-    name: p.name.replace("Кресло ", ""),
-    meta: p.priceByn ? `от ${p.priceByn} BYN` : undefined,
-    href: `/kresla/${p.slug}/`,
-  }));
-
+export function PageShell({ children, crumbs, chairRows = [] }: Props) {
   return (
     <div className={`istok-theme ${styles.shell}`}>
       <ScrollProgress />

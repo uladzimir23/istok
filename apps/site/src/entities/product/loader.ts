@@ -1,3 +1,4 @@
+import "server-only";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { Product, type Product as ProductT, type ProductCategory, type CabinetSubCategory } from "./schema";
