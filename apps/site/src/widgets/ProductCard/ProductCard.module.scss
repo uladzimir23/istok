@@ -81,6 +81,71 @@
   transform: translateY(0);
 }
 
+// ── Hover gallery (CardSlider) ───────────────────────────────────────────
+.slideNav {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  background: rgb(0 0 0 / 0.42);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    background var(--duration-base) var(--ease-out);
+
+  &:hover { background: rgb(0 0 0 / 0.68); }
+
+  @media (hover: none) { display: none; }
+}
+
+.slidePrev { inset-inline-start: var(--space-sm); }
+.slideNext { inset-inline-end: var(--space-sm); }
+
+.card:hover .slideNav { opacity: 1; }
+
+.slideDots {
+  position: absolute;
+  inset-block-end: var(--space-sm);
+  inset-inline: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: 0.3rem;
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+
+  @media (hover: none) { display: none; }
+}
+
+.card:hover .slideDots { opacity: 1; }
+
+.slideDot {
+  inline-size: 5px;
+  block-size: 5px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.45);
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.slideDotActive { background: #fff; }
+
+// fade-in при смене слайда (key-remount на photoFrame)
+@keyframes cardSlideFadeIn {
+  from { opacity: 0.35; }
+  to   { opacity: 1; }
+}
+
+.photoFrame { animation: cardSlideFadeIn 0.2s var(--ease-out); }
+
 .caption {
   display: flex;
   flex-direction: column;

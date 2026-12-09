@@ -1,7 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/entities/product";
-import { asset } from "@/shared/lib/assetPath";
+import { CardSlider } from "./CardSlider";
 import styles from "./ProductCard.module.scss";
 
 interface Props {
@@ -36,24 +35,7 @@ export function ProductCard({ product, href, index }: Props) {
   return (
     <Link href={href} className={styles.card}>
       <div className={styles.imageBox}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={asset(product.hero.src)}
-          alt=""
-          aria-hidden="true"
-          className={styles.imageGlass}
-          loading="lazy"
-          decoding="async"
-        />
-        <div className={styles.photoFrame}>
-          <Image
-            src={asset(product.hero.src)}
-            alt={product.hero.alt}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            className={styles.image}
-          />
-        </div>
+        <CardSlider gallery={product.gallery} name={product.name} />
         <span className={styles.cta} aria-hidden="true">
           Запросить →
         </span>
