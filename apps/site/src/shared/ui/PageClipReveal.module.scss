@@ -1,0 +1,63 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--color-surface);
+  // iris closed — zero-radius circle at center
+  clip-path: circle(0% at 50% 50%);
+  will-change: clip-path;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+// Iris opens: circle expands from center to cover full screen
+.closing {
+  pointer-events: all;
+  clip-path: circle(150% at 50% 50%);
+  transition: clip-path 400ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+// Fully covering — snap, no transition
+.open {
+  pointer-events: all;
+  clip-path: circle(150% at 50% 50%);
+  transition: none;
+
+  .brand { opacity: 1; }
+}
+
+// Iris closes: circle contracts back to center point
+.opening {
+  clip-path: circle(0% at 50% 50%);
+  transition: clip-path 500ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  color: var(--color-foreground);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.wordmark {
+  inline-size: min(52vw, 320px);
+  block-size: auto;
+}
+
+.tagline {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.34em;
+  color: var(--color-foreground-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .closing,
+  .opening {
+    transition: none;
+  }
+}
