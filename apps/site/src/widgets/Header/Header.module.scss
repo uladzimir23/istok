@@ -52,7 +52,7 @@
 }
 
 .bar {
-  padding: 1.125rem clamp(1.25rem, 1vw, 5rem);
+  padding: 1.125rem var(--space-xl);
   display: flex;
   align-items: center;
   justify-content: flex-start;
