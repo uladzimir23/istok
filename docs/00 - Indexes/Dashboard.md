@@ -74,6 +74,7 @@ order: 0
 
 - `ADR-011` — Custom Admin SPA over PocketBase (proposed, superseded by ADR-014)
 - `ADR-014` — Telegram Bot + TWA as Admin Interface (proposed)
+- `ADR-015` — Full FSD Layer Stack (accepted)
 
 ## Текущий приоритет
 
