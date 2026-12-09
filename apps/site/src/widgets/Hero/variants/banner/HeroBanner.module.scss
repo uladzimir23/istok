@@ -1,8 +1,6 @@
 .hero {
   background: var(--color-surface);
-  // Нейтрализует глобальный padding-block-start на <main>: этот hero должен
-  // уходить за прозрачный fixed-хедер, а не начинаться под ним.
-  margin-block-start: calc(-1 * var(--navbar-height));
+  // main без глобального padding — видео-херо стартует от top:0 под fixed-navbar.
 }
 
 .bottom {

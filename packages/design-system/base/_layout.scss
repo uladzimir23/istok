@@ -19,7 +19,7 @@
   }
 
   :where(main) {
-    padding-block-start: var(--navbar-height);
+    // padding-block-start задаётся per-component (PageHeader, HeroPageBanner и т.д.)
   }
 
   // ── Skip link (a11y: keyboard-only users jump past navigation) ───────────

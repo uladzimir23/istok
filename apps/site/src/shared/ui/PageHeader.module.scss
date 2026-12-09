@@ -1,7 +1,7 @@
 @use "packages/design-system/mixins" as *;
 
 .header {
-  padding-block: var(--space-section) var(--space-2xl);
+  padding-block: calc(var(--navbar-height) + var(--space-section)) var(--space-2xl);
   padding-inline: var(--space-xl);
 }
 
