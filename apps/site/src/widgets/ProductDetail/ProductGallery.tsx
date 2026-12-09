@@ -39,6 +39,7 @@ export function ProductGallery({ items }: Props) {
   const [lightbox, setLightbox] = useState(false);
   const [mounted, setMounted] = useState(false);
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { setMounted(true); }, []);
 
   const prev = useCallback(() =>
