@@ -1,9 +1,6 @@
 import { useState } from "react";
+import { triggerRebuild, hasRebuildUrl } from "../lib/rebuild";
 import styles from "./PublishButton.module.scss";
-
-// rebuild-webhook URL (ADR-010/011). На проде — эндпоинт, дёргающий
-// repository_dispatch → пересборку статики. Локально не задан.
-const REBUILD_URL = import.meta.env.VITE_REBUILD_URL as string | undefined;
 
 type State = "idle" | "busy" | "ok" | "err";
 
@@ -11,14 +8,9 @@ export function PublishButton() {
   const [state, setState] = useState<State>("idle");
 
   async function publish() {
-    if (!REBUILD_URL) return;
     setState("busy");
-    try {
-      const res = await fetch(REBUILD_URL, { method: "POST" });
-      setState(res.ok ? "ok" : "err");
-    } catch {
-      setState("err");
-    }
+    const ok = await triggerRebuild();
+    setState(ok ? "ok" : "err");
     setTimeout(() => setState("idle"), 4000);
   }
 
@@ -36,9 +28,9 @@ export function PublishButton() {
       type="button"
       className={styles.btn}
       onClick={publish}
-      disabled={!REBUILD_URL || state === "busy"}
+      disabled={!hasRebuildUrl() || state === "busy"}
       title={
-        REBUILD_URL
+        hasRebuildUrl()
           ? "Пересобрать сайт с текущими данными PB"
           : "Локально: bun pb:export && USE_PB=1 bun run build. На сервере — задайте VITE_REBUILD_URL."
       }

@@ -4,13 +4,13 @@ import styles from "./PhotoUploader.module.scss";
 
 const PB_URL = import.meta.env.VITE_PB_URL ?? "http://127.0.0.1:8090";
 
-// Загрузка фото товара в PB file-поле `photos` (ADR-011 #4). Первое фото —
-// обложка (export берёт его как hero). Картинки бандлятся в статику на билде.
 export function PhotoUploader({
-  productId,
+  collection = "products",
+  recordId,
   initial,
 }: {
-  productId: string;
+  collection?: string;
+  recordId: string;
   initial: string[];
 }) {
   const [photos, setPhotos] = useState<string[]>(initial);
@@ -18,7 +18,7 @@ export function PhotoUploader({
   const inputRef = useRef<HTMLInputElement>(null);
 
   const thumb = (f: string) =>
-    `${PB_URL}/api/files/products/${productId}/${f}?thumb=320x320`;
+    `${PB_URL}/api/files/${collection}/${recordId}/${f}?thumb=320x320`;
 
   async function onFiles(files: FileList | null) {
     if (!files?.length) return;
@@ -27,8 +27,8 @@ export function PhotoUploader({
     for (const f of Array.from(files)) fd.append("photos+", f);
     try {
       const rec = await pb
-        .collection("products")
-        .update<{ photos: string[] }>(productId, fd);
+        .collection(collection)
+        .update<{ photos: string[] }>(recordId, fd);
       setPhotos(rec.photos);
     } finally {
       setBusy(false);
@@ -40,8 +40,8 @@ export function PhotoUploader({
     setBusy(true);
     try {
       const rec = await pb
-        .collection("products")
-        .update<{ photos: string[] }>(productId, { "photos-": f });
+        .collection(collection)
+        .update<{ photos: string[] }>(recordId, { "photos-": f });
       setPhotos(rec.photos);
     } finally {
       setBusy(false);

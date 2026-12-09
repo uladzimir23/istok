@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { pb } from "../lib/pb";
 import { removeRecord } from "../lib/crud";
 import { productUrl } from "../lib/site";
+import { triggerRebuild, hasRebuildUrl } from "../lib/rebuild";
 import { useUnsavedGuard } from "../hooks/useUnsavedGuard";
 import { SizesEditor } from "../components/SizesEditor";
 import { ColorsEditor } from "../components/ColorsEditor";
@@ -34,7 +35,7 @@ export function ProductEdit() {
   const [optText, setOptText] = useState("");
   const [sizes, setSizes] = useState<Size[]>([]);
   const [colors, setColors] = useState<Color[]>([]);
-  const [saved, setSaved] = useState(false);
+  const [savedMsg, setSavedMsg] = useState("");
   const [error, setError] = useState("");
 
   const {
@@ -90,8 +91,13 @@ export function ProductEdit() {
         sizes,
         colors,
       });
-      setSaved(true);
-      setTimeout(() => setSaved(false), 2500);
+      if (v.published && hasRebuildUrl()) {
+        setSavedMsg("✓ Сохранено · пересборка запущена…");
+        await triggerRebuild();
+      } else {
+        setSavedMsg("✓ Сохранено");
+      }
+      setTimeout(() => setSavedMsg(""), 3500);
     } catch {
       setError("Ошибка сохранения");
     }
@@ -188,7 +194,7 @@ export function ProductEdit() {
 
       <div className={styles.field}>
         Фото
-        <PhotoUploader productId={rec.id} initial={rec.photos ?? []} />
+        <PhotoUploader recordId={rec.id} initial={rec.photos ?? []} />
         <AiRenderButton productId={rec.id} name={rec.name} />
       </div>
 
@@ -212,7 +218,7 @@ export function ProductEdit() {
         <button className={styles.save} type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Сохранение…" : "Сохранить"}
         </button>
-        {saved && <span className={styles.ok}>✓ Сохранено</span>}
+        {savedMsg && <span className={styles.ok}>{savedMsg}</span>}
         <button
           type="button"
           className={styles.delete}

@@ -5,7 +5,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { pb } from "../lib/pb";
 import { removeRecord } from "../lib/crud";
 import { projectsUrl } from "../lib/site";
+import { triggerRebuild, hasRebuildUrl } from "../lib/rebuild";
 import { useUnsavedGuard } from "../hooks/useUnsavedGuard";
+import { PhotoUploader } from "../components/PhotoUploader";
 import {
   ProjectEdit as Schema,
   type ProjectEditValues,
@@ -17,7 +19,7 @@ export function ProjectEdit() {
   const { id } = useParams();
   const nav = useNavigate();
   const [rec, setRec] = useState<ProjectRecord | null>(null);
-  const [saved, setSaved] = useState(false);
+  const [savedMsg, setSavedMsg] = useState("");
   const [error, setError] = useState("");
 
   const {
@@ -55,8 +57,13 @@ export function ProjectEdit() {
     setError("");
     try {
       await pb.collection("projects").update(rec.id, v);
-      setSaved(true);
-      setTimeout(() => setSaved(false), 2500);
+      if (v.published && hasRebuildUrl()) {
+        setSavedMsg("✓ Сохранено · пересборка запущена…");
+        await triggerRebuild();
+      } else {
+        setSavedMsg("✓ Сохранено");
+      }
+      setTimeout(() => setSavedMsg(""), 3500);
     } catch {
       setError("Ошибка сохранения");
     }
@@ -128,9 +135,14 @@ export function ProjectEdit() {
         </label>
       </div>
 
-      <p className={styles.note}>
-        Фото проекта редактируется позже (путь в каталоге сайта).
-      </p>
+      <div className={styles.field}>
+        Фото проекта
+        <PhotoUploader
+          collection="projects"
+          recordId={rec.id}
+          initial={rec.photos ?? []}
+        />
+      </div>
 
       {error && <p className={styles.error}>{error}</p>}
 
@@ -138,7 +150,7 @@ export function ProjectEdit() {
         <button className={styles.save} type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Сохранение…" : "Сохранить"}
         </button>
-        {saved && <span className={styles.ok}>✓ Сохранено</span>}
+        {savedMsg && <span className={styles.ok}>{savedMsg}</span>}
         <button
           type="button"
           className={styles.delete}

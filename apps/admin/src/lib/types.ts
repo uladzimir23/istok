@@ -56,6 +56,7 @@ export interface ProjectRecord {
   summary: string;
   published: boolean;
   hero: { src: string; alt: string };
+  photos: string[];
 }
 
 // ── Заявки (инбокс, ADR-011 #10) ──────────────────────────────────────────
