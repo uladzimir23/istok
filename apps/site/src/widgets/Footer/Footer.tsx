@@ -1,8 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
+import { Logo } from "@/shared/ui/Logo";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
 import { SITE } from "@/shared/lib/seo";
-import { asset } from "@/shared/lib/assetPath";
 import styles from "./Footer.module.scss";
 
 const CATALOG = [
@@ -21,18 +20,9 @@ const COMPANY = [
 
 export function Footer() {
   return (
-    <footer className={styles.footer} aria-labelledby="footer-h2">
+    <footer className={styles.footer} aria-label="Подвал">
       <div className={styles.head}>
-        <Image
-          src={asset("/brand/mark-light-on-dark.svg")}
-          alt=""
-          width={48}
-          height={48}
-          className={styles.mark}
-        />
-        <h2 id="footer-h2" className={styles.title}>
-          Свяжемся
-        </h2>
+        <Logo size="lg" />
         <Link href="/contacts/" className={styles.cta}>
           Запросить расчёт
           <ArrowIcon variant="chevron" direction="right" size="0.85em" />

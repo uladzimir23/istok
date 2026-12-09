@@ -18,30 +18,13 @@
 
 // ── Head ────────────────────────────────────────────────────────────────
 .head {
-  display: grid;
-  gap: var(--space-md);
-  align-items: end;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
   padding-block-end: var(--space-lg);
   border-block-end: 1px solid rgb(255 255 255 / 0.15);
-
-  @include respond-to("md") {
-    grid-template-columns: auto 1fr auto;
-    gap: var(--space-xl);
-  }
-}
-
-.mark {
-  inline-size: 48px;
-  block-size: auto;
-}
-
-.title {
-  margin: 0;
-  font-size: clamp(2.5rem, 1.2rem + 5vw, 5rem);
-  font-weight: var(--primitive-weight-bold);
-  letter-spacing: -0.025em;
-  line-height: 0.95;
-  text-transform: uppercase;
 }
 
 // CTA — outline-rectangle, slide-in accent-fill из левого края + chevron-nudge.
