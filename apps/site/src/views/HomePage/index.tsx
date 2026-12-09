@@ -1,5 +1,5 @@
 import { PageShellServer as PageShell } from "@/shared/ui/PageShellServer";
-import { HeroBanner } from "@/widgets/Hero";
+import { HeroDevSwitcher } from "@/widgets/Hero";
 import { CategoriesBoard } from "@/widgets/CategoriesBoard";
 import { AboutStrip } from "@/widgets/AboutStrip";
 import {
@@ -89,7 +89,7 @@ export default function Home() {
 
   return (
     <PageShell>
-      <HeroBanner />
+      <HeroDevSwitcher />
       <CategoriesBoard />
       <AboutStrip />
       <ProductionProcess />

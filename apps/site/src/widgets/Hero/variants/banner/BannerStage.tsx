@@ -1,3 +1,4 @@
+"use client";
 import { asset } from "@/shared/lib/assetPath";
 import styles from "./BannerStage.module.scss";
 

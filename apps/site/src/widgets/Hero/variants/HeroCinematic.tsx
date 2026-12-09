@@ -1,3 +1,4 @@
+"use client";
 import Link from "next/link";
 import { asset } from "@/shared/lib/assetPath";
 import styles from "./HeroCinematic.module.scss";
