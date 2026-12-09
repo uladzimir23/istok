@@ -13,7 +13,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2xl);
-  margin-block-start: var(--space-section);
 }
 
 // ── Head ────────────────────────────────────────────────────────────────
@@ -85,11 +84,10 @@
 // ── Grid (5 columns desktop, auto-fit min 200px mobile) ─────────────────
 .grid {
   display: grid;
-  gap: var(--space-2xl);
-  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
   @include respond-to("sm") {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-xl);
   }
 
