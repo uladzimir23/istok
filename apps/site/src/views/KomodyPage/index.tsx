@@ -16,7 +16,7 @@ export default function KomodyPage() {
   const products = getCabinetsBySub("komody");
   return (
     <PageShell crumbs={[{ label: "Корпусная", href: "/korpusnaya/" }, { label: "Комоды" }]}>
-      <PageHeader eyebrow={cat.eyebrow} title={cat.title} description={cat.description} />
+      <PageHeader eyebrow={cat.eyebrow} title={cat.title} description={cat.description} cta={{ label: "Запросить", href: "/contacts/" }} pdf="/documents/catalogs/komody.pdf" />
       <CategoryListing products={products} baseHref={`/${SLUG}/`} />
     </PageShell>
   );

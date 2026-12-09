@@ -27,6 +27,8 @@ export default function KorpusnayaPage() {
         eyebrow="Корпусная мебель"
         title="Комоды, столы, стеллажи, шкафы"
         description="Производство в Березино. Под индивидуальные размеры."
+        cta={{ label: "Запросить", href: "/contacts/" }}
+        pdf="/documents/catalogs/korpusnaya.pdf"
         tabs={tabs}
         tabsEyebrow="Подкатегория"
       />

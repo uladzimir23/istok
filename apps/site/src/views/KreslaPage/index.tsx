@@ -17,7 +17,7 @@ export default function KreslaPage() {
   const products = getProductsByCategory("chairs");
   return (
     <PageShell crumbs={[{ label: "Кресла" }]}>
-      <PageHeader eyebrow={cat.eyebrow} title={cat.title} description={cat.description} cta={{ label: "Запросить каталог", href: "/contacts/" }} />
+      <PageHeader eyebrow={cat.eyebrow} title={cat.title} description={cat.description} cta={{ label: "Запросить", href: "/contacts/" }} pdf="/documents/catalogs/kresla.pdf" />
       <CategoryListing products={products} baseHref={`/${SLUG}/`} />
     </PageShell>
   );

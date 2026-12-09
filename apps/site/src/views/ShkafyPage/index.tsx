@@ -16,7 +16,7 @@ export default function ShkafyPage() {
   const products = getCabinetsBySub("shkafy");
   return (
     <PageShell crumbs={[{ label: "Корпусная", href: "/korpusnaya/" }, { label: "Шкафы" }]}>
-      <PageHeader eyebrow={cat.eyebrow} title={cat.title} description={cat.description} />
+      <PageHeader eyebrow={cat.eyebrow} title={cat.title} description={cat.description} cta={{ label: "Запросить", href: "/contacts/" }} pdf="/documents/catalogs/shkafy.pdf" />
       <CategoryListing products={products} baseHref={`/${SLUG}/`} />
     </PageShell>
   );

@@ -16,7 +16,7 @@ export default function StolyPage() {
   const products = getCabinetsBySub("stoly");
   return (
     <PageShell crumbs={[{ label: "Корпусная", href: "/korpusnaya/" }, { label: "Столы" }]}>
-      <PageHeader eyebrow={cat.eyebrow} title={cat.title} description={cat.description} />
+      <PageHeader eyebrow={cat.eyebrow} title={cat.title} description={cat.description} cta={{ label: "Запросить", href: "/contacts/" }} pdf="/documents/catalogs/stoly.pdf" />
       <CategoryListing products={products} baseHref={`/${SLUG}/`} />
     </PageShell>
   );

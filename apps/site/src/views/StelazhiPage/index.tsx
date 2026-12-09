@@ -16,7 +16,7 @@ export default function StelazhiPage() {
   const products = getCabinetsBySub("stelazhi");
   return (
     <PageShell crumbs={[{ label: "Корпусная", href: "/korpusnaya/" }, { label: "Стеллажи" }]}>
-      <PageHeader eyebrow={cat.eyebrow} title={cat.title} description={cat.description} />
+      <PageHeader eyebrow={cat.eyebrow} title={cat.title} description={cat.description} cta={{ label: "Запросить", href: "/contacts/" }} pdf="/documents/catalogs/stelazhi.pdf" />
       <CategoryListing products={products} baseHref={`/${SLUG}/`} />
     </PageShell>
   );

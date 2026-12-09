@@ -16,7 +16,7 @@ export default function SpalnyaPage() {
   const products = getProductsByCategory("spalnya");
   return (
     <PageShell crumbs={[{ label: "Мебель для спальни" }]}>
-      <PageHeader eyebrow={cat.eyebrow} title={cat.title} description={cat.description} />
+      <PageHeader eyebrow={cat.eyebrow} title={cat.title} description={cat.description} cta={{ label: "Запросить", href: "/contacts/" }} pdf="/documents/catalogs/spalnya.pdf" />
       <CategoryListing products={products} baseHref={`/${SLUG}/`} />
     </PageShell>
   );
