@@ -173,7 +173,6 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-block-start: 1px solid rgb(255 255 255 / 0.18);
 
   @include respond-to("md") {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -186,35 +185,8 @@
   gap: 0.3rem;
   padding: var(--space-lg) 0;
   padding-inline-end: var(--space-xl);
-  border-inline-end: 1px solid rgb(255 255 255 / 0.12);
-  position: relative;
   opacity: 0;
   animation: fadeIn 600ms ease-out forwards;
-
-  // 2-col mobile: last in each row has no right border
-  &:nth-child(2n) { border-inline-end: 0; }
-
-  @include respond-to("md") {
-    &:nth-child(2n) { border-inline-end: 1px solid rgb(255 255 255 / 0.12); }
-    &:last-child   { border-inline-end: 0; }
-  }
-
-  // Accent top bar on hover (mirrors AboutStrip's ::before)
-  &::before {
-    content: "";
-    position: absolute;
-    inset-block-start: -1px;
-    inset-inline-start: 0;
-    inline-size: 0;
-    block-size: 2px;
-    background: var(--color-accent);
-    transition: inline-size 400ms var(--ease-out);
-  }
-
-  &:hover {
-    &::before { inline-size: 100%; }
-    .statValue { color: var(--color-accent); }
-  }
 }
 
 .statValue {
