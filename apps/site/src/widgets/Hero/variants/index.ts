@@ -1,4 +1,5 @@
 export { HeroMagBanner } from "./HeroMagBanner";
+export { HeroPageBanner } from "./HeroPageBanner";
 export { HeroCinematic } from "./HeroCinematic";
 export { HeroSplit } from "./HeroSplit";
 export { HeroEditorial } from "./HeroEditorial";

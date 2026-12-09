@@ -19,24 +19,34 @@ export function HeroMagBanner() {
       <BannerStage ratio="fullscreen" scrim="heavy">
         <div className={styles.inner}>
 
-          <header className={styles.masthead} aria-hidden="true">
-            <span>VOL. 18 — 2026</span>
-            <span className={styles.sep}>·</span>
-            <span>МИНСК · БЕРЕЗИНО</span>
-            <span className={styles.sep}>·</span>
-            <span>EST. 2008</span>
-          </header>
-
           <div className={styles.content}>
-            <h1 id="hmb-h1" className={styles.title}>
-              <span className={styles.titleLine}>МЕБЕЛЬ</span>
-              <span className={styles.titleLine}>
-                ДЛЯ&nbsp;<em className={styles.italic}>залов</em>
-              </span>
-              <span className={styles.titleLine}>
-                И&nbsp;<em className={styles.italic}>домов</em>
-              </span>
-            </h1>
+            <div className={styles.left}>
+              <h1 id="hmb-h1" className={styles.title}>
+                <span className={styles.titleLine}>МЕБЕЛЬ</span>
+                <span className={styles.titleLine}>
+                  ДЛЯ&nbsp;<em className={styles.italic}>залов</em>
+                </span>
+                <span className={styles.titleLine}>
+                  И&nbsp;<em className={styles.italic}>домов</em>
+                </span>
+              </h1>
+              <div className={styles.footBtns}>
+                <Link href="/katalog/" className={styles.cta}>
+                  Перейти в каталог
+                  <ArrowIcon variant="chevron" direction="right" size="0.85em" />
+                </Link>
+                <a
+                  href="/documents/catalogs/catalog.pdf"
+                  className={styles.pdfBtn}
+                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <DownloadIcon />
+                  Каталог PDF
+                </a>
+              </div>
+            </div>
 
             <aside className={styles.column}>
               <p className={styles.lede}>
@@ -52,22 +62,6 @@ export function HeroMagBanner() {
           </div>
 
           <div className={styles.foot}>
-            <div className={styles.footBtns}>
-              <Link href="/katalog/" className={styles.cta}>
-                Перейти в каталог
-                <ArrowIcon variant="chevron" direction="right" size="0.85em" />
-              </Link>
-              <a
-                href="/documents/catalogs/catalog.pdf"
-                className={styles.pdfBtn}
-                download
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <DownloadIcon />
-                Каталог PDF
-              </a>
-            </div>
             <span className={styles.scrollCue} aria-hidden="true">
               <ArrowIcon variant="chevron" direction="down" size="0.8em" />
               scroll

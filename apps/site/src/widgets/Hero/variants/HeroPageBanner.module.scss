@@ -1,0 +1,156 @@
+@use "packages/design-system/mixins" as *;
+
+.hero {
+  background: var(--color-surface);
+  margin-block-start: calc(-1 * var(--navbar-height));
+}
+
+// Aligns to bottom of BannerStage overlay (display:grid single-cell)
+.inner {
+  align-self: end;
+  display: grid;
+  align-items: end;
+  gap: var(--space-2xl);
+  padding: var(--space-xl);
+  color: var(--on-image, #fff);
+
+  @include respond-to("md") {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+// ── Left column: eyebrow + title + lede ──────────────────────────────────────
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: var(--text-xs);
+  font-weight: var(--primitive-weight-semibold);
+  color: rgb(255 255 255 / 0.55);
+  opacity: 0;
+  animation: fadeIn 600ms 150ms ease-out forwards;
+}
+
+.dot {
+  display: block;
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-accent);
+  animation: dotPulse 2.4s 1s ease-in-out infinite;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 1rem + 5vw, 6rem);
+  font-weight: var(--primitive-weight-bold);
+  letter-spacing: -0.025em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: 0;
+  animation: slideUp 900ms 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.lede {
+  margin: 0;
+  max-inline-size: 50ch;
+  font-size: var(--text-base);
+  color: rgb(255 255 255 / 0.68);
+  line-height: 1.65;
+  opacity: 0;
+  animation: fadeIn 700ms 600ms ease-out forwards;
+}
+
+// ── Right column: buttons ─────────────────────────────────────────────────────
+
+.right {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeIn 700ms 700ms ease-out forwards;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  block-size: 2.75rem;
+  padding-inline: 1.25rem;
+  background: #fff;
+  color: #000;
+  text-decoration: none;
+  font-weight: var(--primitive-weight-semibold);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  transition: background 220ms var(--ease-out), color 220ms var(--ease-out);
+
+  &:hover {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    svg { transform: translateX(3px); }
+  }
+}
+
+.pdfBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  block-size: 2.75rem;
+  padding-inline: 1.25rem;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  background: transparent;
+  color: #fff;
+  text-decoration: none;
+  font-weight: var(--primitive-weight-semibold);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  transition: background 220ms var(--ease-out), border-color 220ms var(--ease-out);
+
+  svg { transition: transform 220ms var(--ease-out); }
+
+  &:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    svg { transform: translateY(2px); }
+  }
+}
+
+// ── Keyframes ─────────────────────────────────────────────────────────────────
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(1rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes dotPulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--color-accent) 50%, transparent); }
+  50%       { box-shadow: 0 0 0 0.4rem color-mix(in oklch, var(--color-accent) 0%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow, .title, .lede, .right { opacity: 1 !important; animation: none !important; transform: none !important; }
+  .dot { animation: none; }
+}
