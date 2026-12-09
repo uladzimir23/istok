@@ -2,7 +2,15 @@
 import Link from "next/link";
 import { asset } from "@/shared/lib/assetPath";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
+import { CountUp } from "@/shared/ui/CountUp";
 import styles from "./HeroPageBanner.module.scss";
+
+const STATS = [
+  { value: 25,          label: "лет производства", note: "с 2001 года" },
+  { raw:   "≈⅓",       label: "залов РБ",          note: "по госзаказу на кресла" },
+  { raw:   "СНГ + ЕС", label: "география",         note: "поставки за пределы РБ" },
+  { value: 26,          label: "моделей в каталоге",note: "кресла · корпусная · спальня" },
+] as const;
 
 function DownloadIcon() {
   return (
@@ -69,6 +77,23 @@ export function HeroPageBanner() {
           </Link>
         </div>
       </div>
+
+      <ul className={styles.stats} aria-label="Факты о фабрике">
+        {STATS.map((s, i) => (
+          <li key={i} className={styles.statItem} style={{ animationDelay: `${700 + i * 100}ms` }}>
+            <span className={styles.statValue}>
+              {"value" in s ? (
+                <CountUp to={s.value} duration={1100} />
+              ) : (
+                s.raw
+              )}
+            </span>
+            <span className={styles.statLabel}>{s.label}</span>
+            <span className={styles.statNote}>{s.note}</span>
+          </li>
+        ))}
+      </ul>
+
     </section>
   );
 }
