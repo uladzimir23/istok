@@ -16,6 +16,9 @@
   (Next.js 16, App Router, TS strict, FSD-lite), все категории (кресла, кроватки,
   корпусная → комоды/столы/стеллажи/шкафы) + карточки товаров (SSG), дизайн-система
   Исток/ELIS, ~18 виджетов, 26 MDX-товаров с Zod-валидацией, SEO. `bun run build` проходит.
+- **FSD-lite → Full FSD (ADR-015, 2026-12-09).** Добавлены слои `views/` и `features/`;
+  `app/` реорганизован через route groups `(corporate)/` и `(catalog)/`; FSD `pages`-слой
+  назван `views/` (Next.js резервирует `src/pages/` для Pages Router).
 - **Хостинг живёт на сервере агентства (ADR-009).** Static export раздаётся
   `nginx:alpine` в Docker-образе; деплой `push → GHCR → ssh → compose` на `89.169.54.11`,
   порт 3008 (3007 занят другим стеком). Host-nginx проксирует apex `istokmebel.by` +
@@ -93,7 +96,7 @@
 
 | Слой | Решение | Источник |
 | --- | --- | --- |
-| Frontend | **Next.js 16** (App Router, TypeScript strict, FSD-lite) | [[ADR-002]] |
+| Frontend | **Next.js 16** (App Router, TypeScript strict, Full FSD — ADR-015) | [[ADR-002]], [[ADR-015]] |
 | Стили | **SCSS modules + cascade layers + token-система** (паттерн moreminsk) | [[ADR-004]] |
 | Контент Phase 1 | **Content-as-code** — MDX/TS в `content/` + Zod-валидация на билде | [[ADR-005]] |
 | Backend Phase 1 | **Нет.** Заявки → внешний endpoint `NEXT_PUBLIC_LEAD_ENDPOINT` → Telegram + email (Resend) | [[ADR-005]], [[ADR-008]] |
@@ -113,7 +116,7 @@
 istok/
 ├── apps/
 │   ├── site/                        # Next.js 16 сайт (ADR-002)
-│   │   ├── src/{app,widgets,features,entities,shared}/   # FSD-lite
+│   │   ├── src/{app,views,widgets,features,entities,shared}/  # Full FSD (ADR-015); views=FSD pages
 │   │   ├── src/app/not-found.tsx    # 404 (кастомная страница)
 │   │   ├── scripts/{validate-content,pb/*}.ts
 │   │   ├── next.config.ts           # output:"export", loadPaths="../.."
