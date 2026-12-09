@@ -5,13 +5,14 @@
   margin-block-start: calc(-1 * var(--navbar-height));
 }
 
-// Aligns to bottom of BannerStage overlay (display:grid single-cell)
+// Mirrors PageHeader position: starts right below the navbar
 .inner {
-  align-self: end;
+  align-self: start;
   display: grid;
   align-items: end;
   gap: var(--space-2xl);
   padding: var(--space-xl);
+  padding-block-start: calc(var(--navbar-height) + var(--space-section));
   color: var(--on-image, #fff);
 
   @include respond-to("md") {
