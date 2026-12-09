@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { BannerStage } from "./banner/BannerStage";
+import { asset } from "@/shared/lib/assetPath";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
 import styles from "./HeroPageBanner.module.scss";
 
@@ -16,41 +16,59 @@ function DownloadIcon() {
 export function HeroPageBanner() {
   return (
     <section className={styles.hero} aria-labelledby="hpb-h1">
-      <BannerStage ratio="fullscreen" scrim="heavy">
-        <div className={styles.inner}>
-          <div className={styles.left}>
-            <p className={styles.eyebrow}>
-              <span className={styles.dot} aria-hidden="true" />
-              Исток-Мебель · производство в Березино с 2008
-            </p>
-            <h1 id="hpb-h1" className={styles.title}>
-              Мебель для залов,<br />
-              офисов и домов
-            </h1>
-            <p className={styles.lede}>
-              Театральные кресла по госзаказу, корпусная мебель
-              и мебель для спальни под индивидуальные размеры.
-            </p>
-          </div>
+      {/* Video fills behind, like BannerStage but height is content-driven */}
+      <video
+        className={styles.video}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        poster={asset("/videos/hero/theater-poster.jpg")}
+        aria-hidden="true"
+      >
+        <source
+          src={asset("/videos/hero/theater-mobile.mp4")}
+          media="(max-width: 720px)"
+          type="video/mp4"
+        />
+        <source src={asset("/videos/hero/theater-desktop.mp4")} type="video/mp4" />
+      </video>
+      <div className={styles.scrim} aria-hidden="true" />
 
-          <div className={styles.right}>
-            <a
-              href="/documents/catalogs/catalog.pdf"
-              className={styles.pdfBtn}
-              download
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <DownloadIcon />
-              Каталог PDF
-            </a>
-            <Link href="/contacts/" className={styles.cta}>
-              Запросить
-              <ArrowIcon variant="chevron" direction="right" size="0.85em" />
-            </Link>
-          </div>
+      <div className={styles.inner}>
+        <div className={styles.left}>
+          <p className={styles.eyebrow}>
+            <span className={styles.dot} aria-hidden="true" />
+            Исток-Мебель · производство в Березино с 2008
+          </p>
+          <h1 id="hpb-h1" className={styles.title}>
+            Мебель для залов,<br />
+            офисов и домов
+          </h1>
+          <p className={styles.lede}>
+            Театральные кресла по госзаказу, корпусная мебель
+            и мебель для спальни под индивидуальные размеры.
+          </p>
         </div>
-      </BannerStage>
+
+        <div className={styles.right}>
+          <a
+            href="/documents/catalogs/catalog.pdf"
+            className={styles.pdfBtn}
+            download
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <DownloadIcon />
+            Каталог PDF
+          </a>
+          <Link href="/contacts/" className={styles.cta}>
+            Запросить
+            <ArrowIcon variant="chevron" direction="right" size="0.85em" />
+          </Link>
+        </div>
+      </div>
     </section>
   );
 }
