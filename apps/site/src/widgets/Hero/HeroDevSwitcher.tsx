@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { HeroBanner } from "./variants/banner";
+import { HeroMagBanner } from "./variants/HeroMagBanner";
 import { HeroCinematic } from "./variants/HeroCinematic";
 import { HeroSplit } from "./variants/HeroSplit";
 import { HeroEditorial } from "./variants/HeroEditorial";
@@ -12,6 +13,7 @@ import styles from "./HeroDevSwitcher.module.scss";
 
 type Variant =
   | "banner"
+  | "magbanner"
   | "cinematic"
   | "split"
   | "editorial"
@@ -22,6 +24,7 @@ type Variant =
 
 const VARIANTS: Variant[] = [
   "banner",
+  "magbanner",
   "cinematic",
   "split",
   "editorial",
@@ -33,6 +36,7 @@ const VARIANTS: Variant[] = [
 
 const HEROES: Record<Variant, React.ComponentType> = {
   banner: HeroBanner,
+  magbanner: HeroMagBanner,
   cinematic: HeroCinematic,
   split: HeroSplit,
   editorial: HeroEditorial,
