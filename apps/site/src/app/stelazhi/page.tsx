@@ -1,5 +1,5 @@
 import { PageShell } from "@/shared/ui/PageShell";
-import { PageHero } from "@/shared/ui/PageHero";
+import { PageHeader } from "@/shared/ui/PageHeader";
 import { CategoryListing } from "@/widgets/CategoryListing";
 import { getCategory } from "@/entities/category";
 import { getCabinetsBySub } from "@/entities/product";
@@ -16,7 +16,7 @@ export default function StelazhiPage() {
   const products = getCabinetsBySub("stelazhi");
   return (
     <PageShell crumbs={[{ label: "Корпусная", href: "/korpusnaya/" }, { label: "Стеллажи" }]}>
-      <PageHero image="/images/categories/cabinets.jpg" eyebrow={cat.eyebrow} title={cat.title} description={cat.description} />
+      <PageHeader eyebrow={cat.eyebrow} title={cat.title} description={cat.description} />
       <CategoryListing products={products} baseHref={`/${SLUG}/`} />
     </PageShell>
   );

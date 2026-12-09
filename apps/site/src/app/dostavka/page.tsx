@@ -1,5 +1,5 @@
 import { PageShell } from "@/shared/ui/PageShell";
-import { PageHero } from "@/shared/ui/PageHero";
+import { PageHeader } from "@/shared/ui/PageHeader";
 import { Prose } from "@/shared/ui/Prose";
 
 export const metadata = {
@@ -10,7 +10,7 @@ export const metadata = {
 export default function DostavkaPage() {
   return (
     <PageShell crumbs={[{ label: "Доставка и оплата" }]}>
-      <PageHero
+      <PageHeader
         eyebrow="Логистика"
         title="Доставка и оплата"
         description="Возим по всей Беларуси и в страны СНГ. Сборка / монтаж по согласованию."

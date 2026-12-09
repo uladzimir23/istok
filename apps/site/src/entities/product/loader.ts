@@ -3,6 +3,15 @@ import * as path from "node:path";
 import { Product, type Product as ProductT, type ProductCategory, type CabinetSubCategory } from "./schema";
 
 const PB_SNAPSHOT = path.resolve(process.cwd(), ".pb", "products.json");
+const PUBLIC_DIR = path.resolve(process.cwd(), "public");
+const NO_PHOTO = "/images/no-photo.svg";
+
+function resolveHeroSrc(src: string): string {
+  if (!src) return NO_PHOTO;
+  if (src.endsWith(".svg")) return src;
+  const abs = path.join(PUBLIC_DIR, src);
+  return fs.existsSync(abs) ? src : NO_PHOTO;
+}
 
 let cache: ProductT[] | null = null;
 
@@ -12,7 +21,12 @@ function loadAll(): ProductT[] {
   cache = arr
     .map((d) => Product.parse(d))
     .filter((p) => p.published)
-    .sort((a, b) => a.name.localeCompare(b.name, "ru"));
+    .sort((a, b) => a.name.localeCompare(b.name, "ru"))
+    .map((p) => {
+      const resolvedSrc = resolveHeroSrc(p.hero.src);
+      if (resolvedSrc === p.hero.src) return p;
+      return { ...p, hero: { ...p.hero, src: resolvedSrc } };
+    });
   return cache;
 }
 

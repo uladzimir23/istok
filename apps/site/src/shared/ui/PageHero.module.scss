@@ -2,10 +2,10 @@
   position: relative;
   min-block-size: 50dvh;
   display: flex;
-  align-items: center;
-  overflow: hidden;
+  flex-direction: column;
+  justify-content: center;
+  overflow: clip; /* clip вместо hidden — не блокирует position: sticky у детей */
   background: var(--color-surface);
-  border-block-end: 1px solid var(--color-border-hairline);
 }
 
 // ── Фон-фото на всю высоту + скрим под текст ──────────────────────────────
@@ -22,7 +22,6 @@
 .scrim {
   position: absolute;
   inset: 0;
-  // Затемнение слева (под левый текст) → прозрачно справа; + лёгкий низ.
   background:
     linear-gradient(
       90deg,
@@ -37,6 +36,20 @@
   position: relative;
   z-index: 2;
   inline-size: 100%;
+  padding-inline: var(--space-xl);
+  padding-block: var(--space-section);
+}
+
+.tabsBar {
+  position: sticky;
+  /* Outside the hero's overflow:clip — sticky now works correctly */
+  top: var(--navbar-height, 3.5rem);
+  z-index: 149;
+  background: color-mix(in oklch, var(--color-background) 88%, transparent);
+  backdrop-filter: blur(0.75rem);
+  border-block-end: 1px solid var(--color-border-hairline);
+  padding-inline: var(--space-xl);
+  padding-block: var(--space-sm);
 }
 
 .eyebrow {
@@ -67,13 +80,7 @@
 
 // ── Поверх фото — светлый текст ───────────────────────────────────────────
 .hasImage {
-  .eyebrow {
-    color: var(--on-image-strong);
-  }
-  .title {
-    color: var(--on-image);
-  }
-  .description {
-    color: var(--on-image-muted);
-  }
+  .eyebrow { color: var(--on-image-strong); }
+  .title   { color: var(--on-image); }
+  .description { color: var(--on-image-muted); }
 }

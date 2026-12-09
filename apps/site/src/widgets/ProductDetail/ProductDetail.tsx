@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { Product } from "@/entities/product";
-import { ProductCard } from "@/widgets/ProductCard";
 import { ProductGallery } from "./ProductGallery";
 import { ProductTabs } from "./ProductTabs";
+import { RelatedScroller } from "./RelatedScroller";
 import styles from "./ProductDetail.module.scss";
 
 interface RelatedItem {
@@ -75,12 +75,37 @@ export function ProductDetail({
         </div>
 
         <aside className={styles.info}>
-          <Link href={categoryHref} className={styles.back}>
-            ← {categoryLabel}
-          </Link>
-
           {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
           <h1 className={styles.name}>{product.name}</h1>
+
+          {/* Price */}
+          {(product.priceByn || product.pricingTiers.length > 0) && (
+            <div className={styles.priceBlock}>
+              {product.pricingTiers.length > 0 ? (
+                <div className={styles.tiers}>
+                  {product.pricingTiers.map((tier) => (
+                    <div key={tier.slug} className={styles.tier}>
+                      <span className={styles.tierLabel}>{tier.label}</span>
+                      <span className={styles.tierPrice}>
+                        {tier.priceByn.toLocaleString("ru-RU")} BYN
+                      </span>
+                      {tier.description && (
+                        <span className={styles.tierDesc}>{tier.description}</span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <>
+                  <span className={styles.priceFrom}>от</span>
+                  <span className={styles.price}>
+                    {product.priceByn!.toLocaleString("ru-RU")} BYN
+                  </span>
+                </>
+              )}
+            </div>
+          )}
+
           <p className={styles.summary}>{product.summary}</p>
 
           {topSpecs.length > 0 && (
@@ -99,12 +124,17 @@ export function ProductDetail({
             </div>
           )}
 
+          {/* Delivery badge */}
+          <p className={styles.deliveryNote}>
+            Индивидуальное производство · Срок — по согласованию
+          </p>
+
           <div className={styles.actions}>
             <Link href="/contacts/" className={styles.ctaPrimary}>
               Запросить стоимость →
             </Link>
             <Link href="/contacts/" className={styles.ctaSecondary}>
-              ↓ Запросить каталог
+              Запросить каталог
             </Link>
           </div>
         </aside>
@@ -122,24 +152,12 @@ export function ProductDetail({
 
       {/* Related products */}
       {related.length > 0 && (
-        <div className={styles.related}>
-          <header className={styles.relatedHead}>
-            <span className={styles.kicker}>Ещё из коллекции</span>
-            <Link href={categoryHref} className={styles.relatedAll}>
-              Все модели →
-            </Link>
-          </header>
-          <div className={styles.relatedGrid}>
-            {related.slice(0, 3).map((r, i) => (
-              <ProductCard
-                key={r.product.slug}
-                product={r.product}
-                href={r.href}
-                index={i}
-              />
-            ))}
-          </div>
-        </div>
+        <RelatedScroller
+          items={related}
+          categoryHref={categoryHref}
+          categoryLabel={categoryLabel}
+          ambientSrc={related[0].product.hero.src}
+        />
       )}
     </article>
   );

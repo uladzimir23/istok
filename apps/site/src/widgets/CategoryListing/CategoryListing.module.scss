@@ -1,7 +1,6 @@
 @use "packages/design-system/mixins" as *;
 
 .section {
-  background: var(--color-surface);
   padding-block: var(--space-section);
   display: flex;
   flex-direction: column;
@@ -9,6 +8,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  scroll-margin-top: 5rem;
 }
 
 // Ambient backdrop — размытое первое фото товара как фон секции
@@ -37,9 +37,9 @@
   background:
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--color-surface) 88%, transparent) 0%,
-      color-mix(in srgb, var(--color-surface) 76%, transparent) 45%,
-      color-mix(in srgb, var(--color-surface) 94%, transparent) 100%
+      color-mix(in srgb, var(--color-background) 88%, transparent) 0%,
+      color-mix(in srgb, var(--color-background) 72%, transparent) 45%,
+      color-mix(in srgb, var(--color-background) 94%, transparent) 100%
     ),
     radial-gradient(
       ellipse 70% 50% at 50% 100%,
@@ -80,6 +80,15 @@
   color: var(--color-foreground-muted);
 }
 
+.title {
+  margin: 0;
+  font-size: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+  font-weight: var(--primitive-weight-bold);
+  letter-spacing: -0.025em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
 .dot {
   inline-size: 0.45rem;
   block-size: 0.45rem;
@@ -106,8 +115,7 @@
 // Hairline-сетка карточек
 .grid {
   display: grid;
-  gap: 1px;
-  background: var(--color-border-hairline);
+  gap: var(--space-sm);
   padding-inline: var(--space-xl);
 
   @include respond-to("sm") {

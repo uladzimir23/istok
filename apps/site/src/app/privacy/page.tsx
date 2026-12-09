@@ -1,5 +1,5 @@
 import { PageShell } from "@/shared/ui/PageShell";
-import { PageHero } from "@/shared/ui/PageHero";
+import { PageHeader } from "@/shared/ui/PageHeader";
 import { Prose } from "@/shared/ui/Prose";
 
 export const metadata = {
@@ -10,7 +10,7 @@ export const metadata = {
 export default function PrivacyPage() {
   return (
     <PageShell crumbs={[{ label: "Политика конфиденциальности" }]}>
-      <PageHero
+      <PageHeader
         eyebrow="Юридическое"
         title="Политика конфиденциальности"
       />

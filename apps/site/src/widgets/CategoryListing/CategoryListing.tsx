@@ -7,6 +7,7 @@ interface Props {
   baseHref: string;
   emptyText?: string;
   kicker?: string;
+  id?: string;
 }
 
 function pluralModels(n: number): string {
@@ -22,6 +23,7 @@ export function CategoryListing({
   baseHref,
   emptyText = "Скоро здесь появятся товары — каталог в работе.",
   kicker = "Модельный ряд",
+  id,
 }: Props) {
   if (products.length === 0) {
     return (
@@ -35,7 +37,7 @@ export function CategoryListing({
   const hasAmbient = !ambientSrc.endsWith(".svg");
 
   return (
-    <section className={styles.section}>
+    <section id={id} className={styles.section}>
       {hasAmbient && (
         <div className={styles.ambient} aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -48,8 +50,9 @@ export function CategoryListing({
         <div className={styles.headInner}>
           <p className={styles.eyebrow}>
             <span className={styles.dot} />
-            {kicker}
+            Модельный ряд
           </p>
+          <h2 className={styles.title}>{kicker}</h2>
         </div>
         <span className={styles.count}>
           {products.length} {pluralModels(products.length)}

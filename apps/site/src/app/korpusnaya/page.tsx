@@ -1,5 +1,5 @@
 import { PageShell } from "@/shared/ui/PageShell";
-import { PageHero } from "@/shared/ui/PageHero";
+import { PageHeader } from "@/shared/ui/PageHeader";
 import { CategoryListing } from "@/widgets/CategoryListing";
 import { getCabinetsBySub } from "@/entities/product";
 
@@ -14,19 +14,27 @@ export default function KorpusnayaPage() {
   const stelazhi = getCabinetsBySub("stelazhi");
   const shkafy = getCabinetsBySub("shkafy");
 
+  const tabs = [
+    { id: "komody",   label: "Комоды",   count: komody.length },
+    { id: "stoly",    label: "Столы",    count: stoly.length },
+    { id: "stelazhi", label: "Стеллажи", count: stelazhi.length },
+    { id: "shkafy",   label: "Шкафы",   count: shkafy.length },
+  ];
+
   return (
     <PageShell crumbs={[{ label: "Корпусная" }]}>
-      <PageHero
-        image="/images/categories/korpusnaya-hero.webp"
+      <PageHeader
         eyebrow="Корпусная мебель"
         title="Комоды, столы, стеллажи, шкафы"
         description="Производство в Березино. Под индивидуальные размеры."
+        tabs={tabs}
+        tabsEyebrow="Подкатегория"
       />
 
-      <CategoryListing products={komody} baseHref="/komody/" kicker="Комоды" />
-      <CategoryListing products={stoly} baseHref="/stoly/" kicker="Столы" />
-      <CategoryListing products={stelazhi} baseHref="/stelazhi/" kicker="Стеллажи" />
-      <CategoryListing products={shkafy} baseHref="/shkafy/" kicker="Шкафы" />
+      <CategoryListing products={komody}   baseHref="/komody/"   kicker="Комоды"    id="komody" />
+      <CategoryListing products={stoly}    baseHref="/stoly/"    kicker="Столы"     id="stoly" />
+      <CategoryListing products={stelazhi} baseHref="/stelazhi/" kicker="Стеллажи"  id="stelazhi" />
+      <CategoryListing products={shkafy}   baseHref="/shkafy/"   kicker="Шкафы"    id="shkafy" />
     </PageShell>
   );
 }
