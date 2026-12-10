@@ -1,7 +1,7 @@
 .bar {
   position: fixed;
   inset-inline: 0;
-  inset-block-start: var(--crumbs-top, 4.5rem);
+  inset-block-start: var(--crumbs-top, 3.5rem);
   // Под хедером (z выше), над контентом, под фуллскрин-меню (300).
   z-index: 150;
 

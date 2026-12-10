@@ -20,7 +20,7 @@ export function StickyCrumbs({ items }: { items: Crumb[] }) {
     const hdr = document.querySelector("header");
     const bar = barRef.current;
     const root = document.documentElement;
-    const headerH = () => hdr?.offsetHeight ?? 72;
+    const headerH = () => hdr?.offsetHeight ?? 56;
 
     const setTop = () => bar?.style.setProperty("--crumbs-top", `${headerH()}px`);
     setTop();
