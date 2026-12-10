@@ -138,7 +138,7 @@
 // Sticky tabs bar — sibling of header, outside any overflow context
 .tabsBar {
   position: sticky;
-  top: calc(var(--navbar-height, 3.5rem) + var(--space-lg));
+  top: var(--navbar-height, 3.5rem);
   z-index: 149;
   background: color-mix(in oklch, var(--color-background) 88%, transparent);
   backdrop-filter: blur(0.75rem);

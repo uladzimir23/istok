@@ -1,5 +1,5 @@
 import { PageShellServer as PageShell } from "@/shared/ui/PageShellServer";
-import { PageHeader } from "@/shared/ui/PageHeader";
+import { HeroAurora } from "@/widgets/Hero/variants/HeroAurora";
 import { TriptychShowcase } from "@/widgets/TriptychShowcase";
 import { CategoryListing } from "@/widgets/CategoryListing";
 import { SectionDivider } from "@/widgets/SectionDivider";
@@ -18,7 +18,7 @@ export default function SpalnyaPage() {
   const products = getProductsByCategory("spalnya");
   return (
     <PageShell crumbs={[{ label: "Мебель для спальни" }]}>
-      <PageHeader
+      <HeroAurora
         eyebrow={cat.eyebrow}
         title={cat.title}
         description={cat.description}

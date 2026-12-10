@@ -1,5 +1,5 @@
 import { PageShellServer as PageShell } from "@/shared/ui/PageShellServer";
-import { PageHeader } from "@/shared/ui/PageHeader";
+import { HeroAurora } from "@/widgets/Hero/variants/HeroAurora";
 import { CategoryListing } from "@/widgets/CategoryListing";
 import { TriptychShowcase } from "@/widgets/TriptychShowcase";
 import { ProductionProcess } from "@/widgets/ProductionProcess";
@@ -20,7 +20,7 @@ export default function KreslaPage() {
   const products = getProductsByCategory("chairs");
   return (
     <PageShell crumbs={[{ label: "Кресла" }]}>
-      <PageHeader eyebrow={cat.eyebrow} title={cat.title} description={cat.description} cta={{ label: "Запросить", href: "/contacts/" }} pdf="/documents/catalogs/kresla.pdf" />
+      <HeroAurora eyebrow={cat.eyebrow} title={cat.title} description={cat.description} cta={{ label: "Запросить", href: "/contacts/" }} pdf="/documents/catalogs/kresla.pdf" />
       <TriptychShowcase
         eyebrow="Материалы и отделка"
         description="Широкий выбор обивочных материалов, цветов и вариантов подлокотников. Подберём решение под ваш проект и бюджет."
