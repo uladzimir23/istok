@@ -152,6 +152,7 @@ export function CollectionSwitcher(props: Props) {
   const [mediaIndex, setMediaIndex] = useState(0);
 
   // Reset both indices when active product changes
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { setLightboxIndex(0); setMediaIndex(0); }, [active.slug]);
 
   // Portal mount guard
