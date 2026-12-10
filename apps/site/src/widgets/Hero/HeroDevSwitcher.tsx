@@ -61,10 +61,11 @@ export function HeroDevSwitcher() {
   const [active, setActive] = useState<Variant>(DEFAULT);
   const [mounted, setMounted] = useState(false);
 
-  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
     const stored = localStorage.getItem(LS_KEY);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (isVariant(stored)) setActive(stored);
   }, []);
 
