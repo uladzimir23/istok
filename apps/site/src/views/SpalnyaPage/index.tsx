@@ -1,4 +1,4 @@
-import { PageShellServer as PageShell } from "@/shared/ui/PageShellServer";
+import { PageShellServer as PageShell } from "@/shared/ui/PageShell";
 import { HeroAurora } from "@/widgets/Hero/variants/HeroAurora";
 import { TriptychShowcase } from "@/widgets/TriptychShowcase";
 import { CategoryListing } from "@/widgets/CategoryListing";

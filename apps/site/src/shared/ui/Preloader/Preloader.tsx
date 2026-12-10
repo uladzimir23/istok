@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useState } from "react";
-import { PageStrips, type StripsPhase } from "./PageStrips";
+import { PageStrips, type StripsPhase } from "@/shared/ui/PageStrips";
 
 // Полосы закрываются → hold → полосы открываются → done
 const CLOSE_MS = 380; // все полосы на экране

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PageShellServer as PageShell } from "@/shared/ui/PageShellServer";
+import { PageShellServer as PageShell } from "@/shared/ui/PageShell";
 import { HeroAurora } from "@/widgets/Hero/variants/HeroAurora";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
 import { CTABand } from "@/widgets/CTABand";

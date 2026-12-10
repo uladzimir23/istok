@@ -2,17 +2,19 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { PageStrips, type StripsPhase } from "./PageStrips";
+import { Wordmark } from "@/shared/ui/Logo";
+import styles from "./PageClipReveal.module.scss";
 
-// closing: полосы перекрывают экран → router.push → opening: полосы уходят
-const CLOSE_MS = 380; // когда достаточно полос перекрыло экран
-const OPEN_MS  = 500; // когда последняя полоса ушла
+type Phase = "idle" | "closing" | "open" | "opening";
 
-export function PageCurtain() {
+const CLOSE_MS = 400;
+const OPEN_MS  = 500;
+
+export function PageClipReveal() {
   const router   = useRouter();
   const pathname = usePathname();
 
-  const [phase, setPhase] = useState<StripsPhase>("idle");
+  const [phase, setPhase] = useState<Phase>("idle");
   const prevPathname = useRef(pathname);
   const navPending   = useRef(false);
   const timerRef     = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -64,5 +66,15 @@ export function PageCurtain() {
 
   useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
 
-  return <PageStrips phase={phase} />;
+  return (
+    <div
+      className={`${styles.overlay} ${phase !== "idle" ? styles[phase] : ""}`}
+      aria-hidden="true"
+    >
+      <div className={styles.brand}>
+        <Wordmark className={styles.wordmark} />
+        <span className={styles.tagline}>мебельная фабрика</span>
+      </div>
+    </div>
+  );
 }

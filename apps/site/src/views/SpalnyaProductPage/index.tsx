@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { PageShellServer as PageShell } from "@/shared/ui/PageShellServer";
+import { PageShellServer as PageShell } from "@/shared/ui/PageShell";
 import { ProductDetail } from "@/widgets/ProductDetail";
 import { getProductBySlug, getProductsByCategory } from "@/entities/product";
 

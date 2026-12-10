@@ -1,4 +1,4 @@
-import { PageShellServer as PageShell } from "@/shared/ui/PageShellServer";
+import { PageShellServer as PageShell } from "@/shared/ui/PageShell";
 import { PageHeader } from "@/shared/ui/PageHeader";
 import { CategoryListing } from "@/widgets/CategoryListing";
 import { SectionDivider } from "@/widgets/SectionDivider";

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PageShellServer as PageShell } from "@/shared/ui/PageShellServer";
+import { PageShellServer as PageShell } from "@/shared/ui/PageShell";
 import { PageHeader } from "@/shared/ui/PageHeader";
 import { GovClients } from "@/widgets/GovClients";
 import { Certificates } from "@/widgets/Certificates";

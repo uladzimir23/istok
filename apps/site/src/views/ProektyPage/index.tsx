@@ -1,4 +1,4 @@
-import { PageShellServer as PageShell } from "@/shared/ui/PageShellServer";
+import { PageShellServer as PageShell } from "@/shared/ui/PageShell";
 import { ProjectsGrid } from "@/widgets/ProjectsGrid";
 import { CTABand } from "@/widgets/CTABand";
 import { SectionDivider } from "@/widgets/SectionDivider";
