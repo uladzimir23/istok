@@ -1,6 +1,7 @@
 @use "packages/design-system/mixins" as *;
 
 .wrap {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
@@ -14,15 +15,20 @@
   color: var(--color-foreground-muted);
 }
 
+// Mobile: single row scroll; desktop lg+: wraps naturally
 .tabs {
-  display: inline-flex;
-  flex-wrap: wrap;
+  display: flex;
+  flex-wrap: nowrap;
   gap: 0 var(--space-xl);
-  align-self: flex-start;
   border-block-end: 1px solid var(--color-border-hairline);
   overflow-x: auto;
   scrollbar-width: none;
   &::-webkit-scrollbar { display: none; }
+
+  @include respond-to("lg") {
+    flex-wrap: wrap;
+    align-self: flex-start;
+  }
 }
 
 .tab {
@@ -75,4 +81,50 @@
   .tabCount { color: var(--color-accent); }
 
   &::after { inline-size: 100% !important; }
+}
+
+// ── Scroll arrows (mobile only, hidden at lg+) ────────────────────────────────
+.arrow {
+  position: absolute;
+  top: 0;
+  bottom: 1px; // sits above the bottom border
+  display: flex;
+  align-items: center;
+  border: none;
+  padding: 0;
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--color-foreground-muted);
+  transition: color 200ms var(--ease-out);
+  pointer-events: auto;
+  z-index: 1;
+
+  &:hover { color: var(--color-foreground); }
+
+  @include respond-to("lg") {
+    display: none;
+  }
+}
+
+.arrowLeft {
+  left: 0;
+  padding-inline-end: var(--space-2xl);
+  background: linear-gradient(
+    to right,
+    var(--color-background) 0%,
+    var(--color-background) 40%,
+    transparent 100%
+  );
+}
+
+.arrowRight {
+  right: 0;
+  padding-inline-start: var(--space-2xl);
+  background: linear-gradient(
+    to left,
+    var(--color-background) 0%,
+    var(--color-background) 40%,
+    transparent 100%
+  );
 }

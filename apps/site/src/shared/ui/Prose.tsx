@@ -12,10 +12,8 @@ interface Props {
 // отступ страницы) + ограничивает ширину строки до ~65ch для читаемости.
 export function Prose({ children, size = "lg" }: Props) {
   return (
-    <div className="container">
-      <article className={clsx(styles.prose, size === "base" && styles.sizeBase)}>
-        {children}
-      </article>
-    </div>
+    <article className={clsx(styles.prose, size === "base" && styles.sizeBase)}>
+      {children}
+    </article>
   );
 }

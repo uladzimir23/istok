@@ -1,0 +1,206 @@
+@use "packages/design-system/mixins" as *;
+
+// Aurora keyframe — global scope (not scoped by CSS modules)
+:global {
+  @keyframes aurora {
+    from { background-position: 50% 50%, 50% 50%; }
+    to   { background-position: 350% 50%, 350% 50%; }
+  }
+}
+
+$white-gradient: repeating-linear-gradient(
+  100deg,
+  #fff 0%, #fff 7%,
+  transparent 10%, transparent 12%,
+  #fff 16%
+);
+$aurora-gradient: repeating-linear-gradient(
+  100deg,
+  #3b82f6 10%,
+  #a5b4fc 15%,
+  #93c5fd 20%,
+  #ddd6fe 25%,
+  #60a5fa 30%
+);
+
+// ── Shell ─────────────────────────────────────────────────────────────────────
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--color-surface);
+  padding-block: calc(var(--navbar-height) + var(--space-section)) var(--space-2xl);
+  padding-inline: var(--space-xl);
+}
+
+// ── Aurora animated background layer ─────────────────────────────────────────
+.aurora {
+  pointer-events: none;
+  position: absolute;
+  inset: -10px;
+  z-index: 0;
+  opacity: 0.5;
+  will-change: transform;
+  background-image: #{$white-gradient}, #{$aurora-gradient};
+  background-size: 300%, 200%;
+  background-position: 50% 50%, 50% 50%;
+  filter: blur(10px) invert(1);
+  animation: aurora 60s linear infinite;
+  mask-image: radial-gradient(ellipse at 100% 0%, black 10%, transparent 70%);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: #{$white-gradient}, #{$aurora-gradient};
+    background-size: 200%, 100%;
+    animation: aurora 60s linear infinite;
+    background-attachment: fixed;
+    mix-blend-mode: difference;
+  }
+}
+
+// ── Content grid ──────────────────────────────────────────────────────────────
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-items: end;
+  gap: var(--space-2xl);
+
+  @include respond-to("md") {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+// ── Left column ───────────────────────────────────────────────────────────────
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: var(--text-xs);
+  font-weight: var(--primitive-weight-semibold);
+  color: var(--color-foreground-muted);
+}
+
+.dot {
+  display: block;
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-accent);
+  animation: dotPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--color-accent) 50%, transparent); }
+  50%       { box-shadow: 0 0 0 0.5rem color-mix(in oklch, var(--color-accent) 0%, transparent); }
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 1rem + 4vw, 5rem);
+  font-weight: var(--primitive-weight-bold);
+  letter-spacing: -0.025em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-foreground);
+}
+
+.lede {
+  margin: 0;
+  max-inline-size: 56ch;
+  font-size: var(--text-base);
+  color: var(--color-foreground-muted);
+  line-height: var(--primitive-leading-relaxed);
+}
+
+// ── Right column — buttons ────────────────────────────────────────────────────
+.right {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  block-size: 2.75rem;
+  padding-inline: 1.25rem;
+  background: var(--color-foreground);
+  color: var(--color-surface);
+  text-decoration: none;
+  font-weight: var(--primitive-weight-semibold);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  transition: background 280ms var(--ease-out), color 280ms var(--ease-out);
+
+  &:hover {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    svg { transform: translateX(2px); }
+  }
+}
+
+.pdfBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  block-size: 2.75rem;
+  padding-inline: 1.25rem;
+  border: 1px solid var(--color-border-strong);
+  background: transparent;
+  color: var(--color-foreground);
+  text-decoration: none;
+  font-weight: var(--primitive-weight-semibold);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  transition:
+    background 280ms var(--ease-out),
+    color 280ms var(--ease-out),
+    border-color 280ms var(--ease-out);
+
+  svg { transition: transform 280ms var(--ease-out); }
+
+  &:hover {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border-color: var(--color-accent);
+    svg { transform: translateY(2px); }
+  }
+}
+
+// ── Sticky tabs bar ───────────────────────────────────────────────────────────
+.tabsBar {
+  position: sticky;
+  top: calc(var(--navbar-height, 3.5rem) + var(--space-lg));
+  z-index: 149;
+  background: color-mix(in oklch, var(--color-background) 88%, transparent);
+  backdrop-filter: blur(0.75rem);
+  border-block-end: 1px solid var(--color-border-hairline);
+  padding-inline: var(--space-xl);
+  padding-block: var(--space-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora,
+  .aurora::after { animation: none !important; }
+  .dot { animation: none; }
+}

@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
 import { ScrollFillText } from "@/shared/ui/ScrollFillText";
 import { asset } from "@/shared/lib/assetPath";
@@ -17,6 +18,7 @@ export interface CollectionItem {
   hero: string;
   thumb: string;
   href: string;
+  gallery?: Array<{ src: string; alt: string }>;
 }
 
 export interface CollectionGroup {
@@ -54,6 +56,30 @@ type GroupedProps = BaseProps & {
 };
 
 type Props = FlatProps | GroupedProps;
+
+function ChevronLeft() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  );
+}
+
+function ChevronRight() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  );
+}
+
+function ExpandIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d="M11 2h5v5M12 6l4-4M7 16H2v-5M6 12l-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
+  );
+}
 
 /**
  * Universal collection switcher.
@@ -117,6 +143,70 @@ export function CollectionSwitcher(props: Props) {
   const idx = currentGroup.items.findIndex((m) => m.slug === active.slug);
   const indexLabel = `${String(idx + 1).padStart(2, "0")} / ${String(currentGroup.items.length).padStart(2, "0")}`;
 
+  // Lightbox state
+  const [lightbox, setLightbox] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
+  const [mounted, setMounted] = useState(false);
+
+  // Inline media browsing index (independent from lightbox index)
+  const [mediaIndex, setMediaIndex] = useState(0);
+
+  // Reset both indices when active product changes
+  useEffect(() => { setLightboxIndex(0); setMediaIndex(0); }, [active.slug]);
+
+  // Portal mount guard
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => { setMounted(true); }, []);
+
+  // Build gallery for the active item — fallback to hero if no gallery
+  const galleryItems: Array<{ src: string; alt: string }> = useMemo(
+    () =>
+      active.gallery && active.gallery.length > 0
+        ? active.gallery
+        : [{ src: active.hero, alt: active.name }],
+    [active.gallery, active.hero, active.name],
+  );
+
+  const lbPrev = useCallback(
+    () => setLightboxIndex((i) => (i - 1 + galleryItems.length) % galleryItems.length),
+    [galleryItems.length],
+  );
+  const lbNext = useCallback(
+    () => setLightboxIndex((i) => (i + 1) % galleryItems.length),
+    [galleryItems.length],
+  );
+
+  const mediaPrev = useCallback(
+    () => setMediaIndex((i) => (i - 1 + galleryItems.length) % galleryItems.length),
+    [galleryItems.length],
+  );
+  const mediaNext = useCallback(
+    () => setMediaIndex((i) => (i + 1) % galleryItems.length),
+    [galleryItems.length],
+  );
+
+  // Keyboard nav + Escape for lightbox
+  useEffect(() => {
+    if (!lightbox) return;
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightbox(false);
+      if (e.key === "ArrowLeft") lbPrev();
+      if (e.key === "ArrowRight") lbNext();
+    };
+    document.addEventListener("keydown", handler);
+    return () => document.removeEventListener("keydown", handler);
+  }, [lightbox, lbPrev, lbNext]);
+
+  // Prevent body scroll while lightbox is open
+  useEffect(() => {
+    document.body.style.overflow = lightbox ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [lightbox]);
+
+  const hasMultiplePhotos = galleryItems.length > 1;
+  const currentMediaPhoto = galleryItems[mediaIndex];
+  const currentPhoto = galleryItems[lightboxIndex];
+
   // Ambient backdrop: 2-frame cross-fade window (prev + current) для плавных
   // переходов при смене активного item'а.
   const [prevHero, setPrevHero] = useState(active.hero);
@@ -127,6 +217,7 @@ export function CollectionSwitcher(props: Props) {
   }, [active.hero, prevHero]);
 
   return (
+    <>
     <section
       className={`${styles.section} ${withAmbient ? styles.sectionAmbient : ""}`}
       aria-label={title}
@@ -221,12 +312,11 @@ export function CollectionSwitcher(props: Props) {
 
       <div className={styles.showcase}>
         <div className={styles.media}>
-          {/* Frosted-glass: то же фото слегка blur'ом за основным
-              (как в галереях moreminsk). */}
+          {/* Frosted-glass: то же фото слегка blur'ом за основным */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            key={`glass-${active.slug}`}
-            src={asset(active.hero)}
+            key={`glass-${active.slug}-${mediaIndex}`}
+            src={asset(currentMediaPhoto.src)}
             alt=""
             aria-hidden="true"
             className={styles.mediaGlass}
@@ -238,15 +328,53 @@ export function CollectionSwitcher(props: Props) {
               в 0 (баг наблюдался на iOS 17+). */}
           <div className={styles.photoFrame}>
             <Image
-              key={active.slug}
-              src={asset(active.hero)}
-              alt={active.name}
+              key={`${active.slug}-${mediaIndex}`}
+              src={asset(currentMediaPhoto.src)}
+              alt={currentMediaPhoto.alt}
               fill
               sizes="(max-width: 960px) 100vw, 50vw"
               className={styles.photo}
               priority
             />
           </div>
+
+          {hasMultiplePhotos && (
+            <>
+              <button
+                type="button"
+                className={`${styles.mediaNav} ${styles.mediaNavPrev}`}
+                onClick={(e) => { e.stopPropagation(); mediaPrev(); }}
+                aria-label="Предыдущее фото"
+              >
+                <ChevronLeft />
+              </button>
+              <button
+                type="button"
+                className={`${styles.mediaNav} ${styles.mediaNavNext}`}
+                onClick={(e) => { e.stopPropagation(); mediaNext(); }}
+                aria-label="Следующее фото"
+              >
+                <ChevronRight />
+              </button>
+              <div className={styles.mediaDots} aria-hidden="true">
+                {galleryItems.map((_, i) => (
+                  <span
+                    key={i}
+                    className={`${styles.mediaDot}${i === mediaIndex ? ` ${styles.mediaDotActive}` : ""}`}
+                  />
+                ))}
+              </div>
+            </>
+          )}
+
+          <button
+            type="button"
+            className={styles.expandBtn}
+            onClick={() => { setLightboxIndex(mediaIndex); setLightbox(true); }}
+            aria-label="Открыть галерею на весь экран"
+          >
+            <ExpandIcon />
+          </button>
         </div>
 
         <div className={styles.info} key={`info-${active.slug}`}>
@@ -282,6 +410,70 @@ export function CollectionSwitcher(props: Props) {
         </div>
       </div>
     </section>
+
+    {mounted && lightbox && createPortal(
+      <div
+        className={styles.lightbox}
+        onClick={() => setLightbox(false)}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Просмотр галереи"
+      >
+        <button
+          type="button"
+          className={styles.lightboxClose}
+          onClick={() => setLightbox(false)}
+          aria-label="Закрыть"
+        >
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 4l12 12M16 4L4 16" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
+          </svg>
+        </button>
+
+        {hasMultiplePhotos && (
+          <button
+            type="button"
+            className={`${styles.lightboxNav} ${styles.lightboxNavPrev}`}
+            onClick={(e) => { e.stopPropagation(); lbPrev(); }}
+            aria-label="Предыдущее фото"
+          >
+            <ChevronLeft />
+          </button>
+        )}
+
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={asset(currentPhoto.src)}
+          alt={currentPhoto.alt}
+          className={styles.lightboxImg}
+          onClick={(e) => e.stopPropagation()}
+        />
+
+        {hasMultiplePhotos && (
+          <button
+            type="button"
+            className={`${styles.lightboxNav} ${styles.lightboxNavNext}`}
+            onClick={(e) => { e.stopPropagation(); lbNext(); }}
+            aria-label="Следующее фото"
+          >
+            <ChevronRight />
+          </button>
+        )}
+
+        {hasMultiplePhotos && (
+          <div className={styles.lightboxDots} aria-hidden="true">
+            {galleryItems.map((_, i) => (
+              <span
+                key={i}
+                className={`${styles.lightboxDot}${i === lightboxIndex ? ` ${styles.lightboxDotActive}` : ""}`}
+              />
+            ))}
+          </div>
+        )}
+      </div>,
+      document.body,
+    )}
+    </>
   );
 }
 

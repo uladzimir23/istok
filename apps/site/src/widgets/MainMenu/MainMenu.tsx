@@ -32,6 +32,11 @@ const LINKS = [
     desc: "Портфолио поставок: театры, дома культуры, ВУЗы по всей Беларуси. Фото из залов.",
   },
   {
+    href: "/goszakaz/",
+    label: "Госзаказ",
+    desc: "Работаем по государственным контрактам через ЭТП. ~⅓ залов Беларуси — наши заказчики: МВД, МЧС, суды, театры.",
+  },
+  {
     href: "/about/",
     label: "О фабрике",
     desc: "25 лет производства в Березино. Полный цикл от заготовки до отгрузки.",
@@ -114,23 +119,19 @@ export function MainMenu({ chairRows }: Props) {
     },
   };
 
-  // ── Overlay reveal: circular wipe from the burger corner, then the nav
-  // items cascade, then the footer block. ──
+  // ── Overlay reveal: curtain slides up from bottom (matches PageCurtain
+  // page-transition direction). Exit slides up and away. ──
+  const CURTAIN = [0.76, 0, 0.24, 1] as const;
   const panel: Variants = {
     closed: reduce
-      ? { opacity: 0, transition: { duration: 0.2 } }
-      : {
-          // Прямоугольный wipe от угла бургера (не круглый): схлопнут в
-          // маленький rounded-rect у верхнего правого угла.
-          clipPath: "inset(1.5% 1.5% 92% 88% round 18px)",
-          transition: { duration: 0.42, ease: EASE },
-        },
+      ? { opacity: 0 }
+      : { y: "100%" },
     open: reduce
       ? { opacity: 1, transition: { duration: 0.2 } }
-      : {
-          clipPath: "inset(0% 0% 0% 0% round 0px)",
-          transition: { duration: 0.55, ease: EASE },
-        },
+      : { y: 0, transition: { duration: 0.42, ease: CURTAIN } },
+    exit: reduce
+      ? { opacity: 0, transition: { duration: 0.2 } }
+      : { y: "-100%", transition: { duration: 0.42, ease: CURTAIN } },
   };
   const list: Variants = {
     closed: {},
@@ -183,7 +184,7 @@ export function MainMenu({ chairRows }: Props) {
                 variants={panel}
                 initial="closed"
                 animate="open"
-                exit="closed"
+                exit="exit"
               >
                 {/* Subheader — quick contacts, sits under the fixed header. */}
                 <motion.div

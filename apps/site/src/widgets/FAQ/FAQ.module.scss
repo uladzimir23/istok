@@ -155,6 +155,11 @@
   background: var(--color-foreground);
   color: var(--color-background);
   border-color: var(--color-foreground);
+
+  &:hover {
+    color: var(--color-background);
+    border-color: var(--color-foreground);
+  }
 }
 
 // ── List ────────────────────────────────────────────────────────────────

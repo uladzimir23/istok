@@ -1,17 +1,17 @@
 import { PageShellServer as PageShell } from "@/shared/ui/PageShellServer";
-import { HeroDevSwitcher } from "@/widgets/Hero";
-import { CategoriesBoard } from "@/widgets/CategoriesBoard";
-import { AboutStrip } from "@/widgets/AboutStrip";
+import { HeroPageBanner } from "@/widgets/Hero/variants/HeroPageBanner";
+import { TriptychShowcase } from "@/widgets/TriptychShowcase";
 import {
   CollectionSwitcher,
   type CollectionItem,
   type CollectionGroup,
 } from "@/widgets/CollectionSwitcher";
+import { GovClients } from "@/widgets/GovClients";
 import { ProjectsTeaser } from "@/widgets/ProjectsTeaser";
-import { ProductionProcess } from "@/widgets/ProductionProcess";
 import { Certificates } from "@/widgets/Certificates";
 import { FAQ } from "@/widgets/FAQ";
 import { CTABand } from "@/widgets/CTABand";
+import { SectionDivider } from "@/widgets/SectionDivider";
 import {
   getProductsByCategory,
   getCabinetSubCategory,
@@ -38,6 +38,7 @@ function toChairItem(p: Product): CollectionItem {
     hero: p.hero.src,
     thumb: p.hero.src,
     href: `/kresla/${p.slug}/`,
+    gallery: p.gallery,
   };
 }
 
@@ -50,6 +51,7 @@ function toSpalnyaItem(p: Product): CollectionItem {
     hero: p.hero.src,
     thumb: p.hero.src,
     href: `/spalnya/${p.slug}/`,
+    gallery: p.gallery,
   };
 }
 
@@ -64,6 +66,7 @@ function toCabinetItem(p: Product, sub: CabinetSubCategory, indexInSub: number):
     hero: p.hero.src,
     thumb: p.hero.src,
     href: `/${sub}/${p.slug}/`,
+    gallery: p.gallery,
   };
 }
 
@@ -86,13 +89,38 @@ export default function Home() {
   const chairs = getProductsByCategory("chairs").map(toChairItem);
   const spalnya = getProductsByCategory("spalnya").map(toSpalnyaItem);
   const cabinetGroups = buildCabinetGroups(getProductsByCategory("cabinets"));
+  const cabinetCount = cabinetGroups.reduce((sum, g) => sum + g.items.length, 0);
 
   return (
     <PageShell>
-      <HeroDevSwitcher />
-      <CategoriesBoard />
-      <AboutStrip />
-      <ProductionProcess />
+      <HeroPageBanner />
+      <TriptychShowcase
+        eyebrow="Каталог продукции"
+        description={`${chairs.length} моделей кресел · ${cabinetCount} корпусных · ${spalnya.length} коллекции спальни`}
+        cta={{ label: "Смотреть каталог", href: "/katalog/" }}
+        panels={[
+          {
+            image: "/images/categories/chairs.jpg",
+            label: "Театральные кресла",
+            meta: `${chairs.length} моделей`,
+            href: "/kresla/",
+          },
+          {
+            image: "/images/categories/korpusnaya-hero.webp",
+            label: "Корпусная мебель",
+            meta: `${cabinetCount} позиций`,
+            href: "/korpusnaya/",
+          },
+          {
+            image: "/images/categories/spalnya.jpg",
+            label: "Мебель для спальни",
+            meta: `${spalnya.length} коллекций`,
+            href: "/spalnya/",
+          },
+        ]}
+      />
+      <GovClients />
+      <SectionDivider />
       <CollectionSwitcher
         eyebrow="Коллекция · 2026"
         title="ТЕАТРАЛЬНЫЕ КРЕСЛА"
@@ -102,6 +130,7 @@ export default function Home() {
         catalogLabel="Все кресла"
         withAmbient
       />
+      <SectionDivider />
       <CollectionSwitcher
         eyebrow="Берёза + ЛДСП 18мм"
         title="КОРПУСНАЯ МЕБЕЛЬ"
@@ -110,8 +139,7 @@ export default function Home() {
         catalogLabel="Вся корпусная"
         withAmbient
       />
-      <ProjectsTeaser projects={getAllProjects()} />
-      <Certificates />
+      <SectionDivider />
       <CollectionSwitcher
         eyebrow="Мебель из МДФ"
         title="МЕБЕЛЬ ДЛЯ СПАЛЬНИ"
@@ -120,7 +148,13 @@ export default function Home() {
         catalogLabel="Вся спальня"
         withAmbient
       />
+      <SectionDivider />
+      <ProjectsTeaser projects={getAllProjects()} />
+      <SectionDivider />
+      <Certificates />
+      <SectionDivider />
       <FAQ />
+      <SectionDivider />
       <CTABand />
     </PageShell>
   );

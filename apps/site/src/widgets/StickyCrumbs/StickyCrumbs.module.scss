@@ -33,7 +33,7 @@
   gap: var(--space-sm);
   margin: 0;
   // Левый паддинг в линию с Header .bar (тот же clamp).
-  padding: 0.5rem clamp(1.25rem, 1vw, 5rem);
+  padding: 0.5rem var(--space-xl);
   list-style: none;
   font-size: var(--text-xs);
   letter-spacing: 0.04em;

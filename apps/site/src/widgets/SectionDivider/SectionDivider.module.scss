@@ -1,0 +1,32 @@
+.host {
+  position: relative;
+  z-index: 10;
+  block-size: 1px;
+  background: var(--color-border-hairline);
+}
+
+.root {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: 0;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  padding-inline: var(--space-xl);
+  pointer-events: none;
+}
+
+.line {
+  flex: 1;
+  block-size: 1px;
+  background: var(--color-border-hairline);
+}
+
+.mark {
+  display: block;
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex-shrink: 0;
+  object-fit: contain;
+}

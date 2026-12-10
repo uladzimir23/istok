@@ -437,7 +437,7 @@
   // когда grid-элемент растянут через align-items:stretch на одноколоночном
   // треке — без inline-size:100% на iPhone контейнер схлопывается в 0.
   inline-size: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 4/3;
   background: var(--color-surface-alt);
   overflow: hidden;
   isolation: isolate;
@@ -445,7 +445,12 @@
   // Fallback на мобиле, если aspect-ratio всё-таки не сработает
   // (страховка от известного iOS Safari бага в grid-контексте).
   @include respond-below("lg") {
-    min-block-size: 100vw;
+    min-block-size: 75vw;
+  }
+
+  &:hover .expandBtn,
+  &:hover .mediaNav {
+    opacity: 1;
   }
 }
 
@@ -484,6 +489,189 @@
 @keyframes photoIn {
   from { opacity: 0; transform: scale(0.98); }
   to   { opacity: 1; transform: scale(1); }
+}
+
+// ── Inline gallery nav (prev/next on .media) ─────────────────────────────
+.mediaNav {
+  position: absolute;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+  border: 1px solid var(--color-border-hairline);
+  color: var(--color-foreground-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 220ms ease, background 220ms ease, color 220ms ease;
+
+  // Always visible on touch devices
+  @include respond-below("lg") {
+    opacity: 0.85;
+  }
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-surface) 95%, transparent);
+    color: var(--color-foreground);
+  }
+}
+
+.mediaNavPrev { inset-inline-start: var(--space-sm); }
+.mediaNavNext { inset-inline-end: 3rem; } // keep space for expandBtn
+
+.mediaDots {
+  position: absolute;
+  inset-block-end: var(--space-sm);
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  pointer-events: none;
+}
+
+.mediaDot {
+  display: block;
+  inline-size: 0.35rem;
+  block-size: 0.35rem;
+  border-radius: 50%;
+  background: var(--color-surface);
+  opacity: 0.5;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.mediaDotActive {
+  opacity: 1;
+  transform: scale(1.4);
+}
+
+// ── Expand button (reveals on .media hover) ──────────────────────────────
+.expandBtn {
+  position: absolute;
+  inset-block-end: var(--space-sm);
+  inset-inline-end: var(--space-sm);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+  border: 1px solid var(--color-border-hairline);
+  color: var(--color-foreground-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 220ms ease, color 220ms ease, background 220ms ease;
+
+  &:hover {
+    color: var(--color-foreground);
+    background: color-mix(in srgb, var(--color-surface) 95%, transparent);
+  }
+}
+
+// ── Lightbox ──────────────────────────────────────────────────────────────
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  backdrop-filter: blur(0.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+}
+
+.lightboxImg {
+  display: block;
+  max-inline-size: min(90vw, 1200px);
+  max-block-size: 90vh;
+  object-fit: contain;
+  cursor: default;
+}
+
+.lightboxClose {
+  position: absolute;
+  inset-block-start: var(--space-lg);
+  inset-inline-end: var(--space-lg);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  background: transparent;
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-foreground);
+  cursor: pointer;
+  transition: background 220ms ease, color 220ms ease;
+
+  &:hover {
+    background: var(--color-foreground);
+    color: var(--color-surface);
+  }
+}
+
+.lightboxNav {
+  position: absolute;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  background: transparent;
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-foreground);
+  cursor: pointer;
+  transition: background 220ms ease, color 220ms ease, border-color 220ms ease;
+
+  &:hover {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border-color: var(--color-accent);
+  }
+}
+
+.lightboxNavPrev {
+  inset-inline-start: var(--space-lg);
+}
+
+.lightboxNavNext {
+  inset-inline-end: var(--space-lg);
+}
+
+.lightboxDots {
+  position: absolute;
+  inset-block-end: var(--space-lg);
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.lightboxDot {
+  display: block;
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border-radius: 50%;
+  background: var(--color-foreground-muted);
+  opacity: 0.4;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.lightboxDotActive {
+  opacity: 1;
+  background: var(--color-foreground);
+  transform: scale(1.33);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,7 @@
 import { PageShellServer as PageShell } from "@/shared/ui/PageShellServer";
 import { ProjectsGrid } from "@/widgets/ProjectsGrid";
 import { CTABand } from "@/widgets/CTABand";
+import { SectionDivider } from "@/widgets/SectionDivider";
 import { getAllProjects } from "@/entities/project";
 
 export const metadata = {
@@ -14,6 +15,7 @@ export default function ProektyPage() {
   return (
     <PageShell crumbs={[{ label: "Проекты" }]}>
       <ProjectsGrid projects={projects} />
+      <SectionDivider />
       <CTABand />
     </PageShell>
   );

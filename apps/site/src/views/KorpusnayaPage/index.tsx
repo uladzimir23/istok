@@ -1,6 +1,8 @@
 import { PageShellServer as PageShell } from "@/shared/ui/PageShellServer";
 import { PageHeader } from "@/shared/ui/PageHeader";
 import { CategoryListing } from "@/widgets/CategoryListing";
+import { TriptychShowcase } from "@/widgets/TriptychShowcase";
+import { SectionDivider } from "@/widgets/SectionDivider";
 import { getCabinetsBySub } from "@/entities/product";
 
 export const metadata = {
@@ -32,10 +34,37 @@ export default function KorpusnayaPage() {
         tabs={tabs}
         tabsEyebrow="Подкатегория"
       />
-
+      <TriptychShowcase
+        eyebrow="Материалы и цвета"
+        description="Актуальные декоры на берёзовом и ЛДСП-основании. Подберём цвет и фактуру под интерьер."
+        cta={{ label: "Подобрать материал", href: "/contacts/" }}
+        panels={[
+          {
+            image: "/images/materials/oak-sonoma.jpg",
+            label: "Дуб сонома",
+            meta: "Древесная фактура в современном исполнении",
+            href: "/contacts/",
+          },
+          {
+            image: "/images/materials/white-matte.jpg",
+            label: "Белый матовый",
+            meta: "Универсальное решение для светлых интерьеров",
+            href: "/contacts/",
+          },
+          {
+            image: "/images/materials/anthracite.jpg",
+            label: "Антрацит",
+            meta: "Выразительный акцент для современных пространств",
+            href: "/contacts/",
+          },
+        ]}
+      />
       <CategoryListing products={komody}   baseHref="/komody/"   kicker="Комоды"    id="komody" />
+      <SectionDivider />
       <CategoryListing products={stoly}    baseHref="/stoly/"    kicker="Столы"     id="stoly" />
+      <SectionDivider />
       <CategoryListing products={stelazhi} baseHref="/stelazhi/" kicker="Стеллажи"  id="stelazhi" />
+      <SectionDivider />
       <CategoryListing products={shkafy}   baseHref="/shkafy/"   kicker="Шкафы"    id="shkafy" />
     </PageShell>
   );

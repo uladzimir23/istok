@@ -1,6 +1,7 @@
 import { PageShellServer as PageShell } from "@/shared/ui/PageShellServer";
 import { PageHeader } from "@/shared/ui/PageHeader";
 import { CategoryListing } from "@/widgets/CategoryListing";
+import { SectionDivider } from "@/widgets/SectionDivider";
 import { getCategory } from "@/entities/category";
 import { getCabinetsBySub } from "@/entities/product";
 

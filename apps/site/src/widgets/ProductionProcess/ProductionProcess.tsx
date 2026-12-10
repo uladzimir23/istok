@@ -1,91 +1,84 @@
-import { Reveal } from "@/shared/ui/Reveal";
+import Link from "next/link";
+import { asset } from "@/shared/lib/assetPath";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
 import styles from "./ProductionProcess.module.scss";
 
 interface Step {
   num: string;
   title: string;
-  desc: string;
-  duration: string;
+  image: string;
 }
 
 const STEPS: Step[] = [
-  {
-    num: "01",
-    title: "Заготовка",
-    desc: "Отбор бруса, ЛДСП 18мм, металлокаркасов и обивочных тканей. Контроль партии у поставщика.",
-    duration: "3–5 дней",
-  },
-  {
-    num: "02",
-    title: "Каркас",
-    desc: "Фрезеровка, сборка деревянных и стальных элементов, контрольная примерка.",
-    duration: "7–14 дней",
-  },
-  {
-    num: "03",
-    title: "Обивка",
-    desc: "Крой ткани, формовка поролона, монтаж обивки, контроль качества каждого изделия.",
-    duration: "5–10 дней",
-  },
-  {
-    num: "04",
-    title: "Отгрузка",
-    desc: "Упаковка, маркировка, доставка нашим транспортом, монтаж в зале заказчика.",
-    duration: "до 7 дней",
-  },
+  { num: "01", title: "Заготовка\nи обработка", image: "/images/production/step-01.jpg" },
+  { num: "02", title: "Каркас\nи сборка",       image: "/images/production/step-02.jpg" },
+  { num: "03", title: "Обивка\nи отделка",       image: "/images/production/step-03.jpg" },
+  { num: "04", title: "Контроль\nи отгрузка",    image: "/images/production/step-04.jpg" },
 ];
 
 export function ProductionProcess() {
   return (
     <section className={styles.section} aria-labelledby="process-h2">
-      <Reveal>
-        <header className={styles.head}>
+      {/* ── Hero row ── */}
+      <div className={styles.hero}>
+        <div className={styles.lead}>
           <p className={styles.eyebrow}>
             <span className={styles.dot} aria-hidden="true" />
-            Производство
+            О фабрике
           </p>
           <h2 id="process-h2" className={styles.title}>
-            От бруса до зала
+            От бруса<br />до зала
           </h2>
           <p className={styles.lede}>
-            Полный цикл на собственной площадке в Березино. От закупки сырья
-            до монтажа в зале — всё под контролем одной команды.
+            Полный цикл производства мебели —<br />
+            от заготовки материалов до оснащения<br />
+            готовых пространств.
           </p>
-        </header>
-      </Reveal>
+          <Link href="/about/" className={styles.cta}>
+            Подробнее о производстве
+            <ArrowIcon variant="corner" direction="right" size="0.8em" />
+          </Link>
+        </div>
+        <div className={styles.heroImg}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={asset("/images/production/hero.jpg")}
+            alt="Производство Исток-мебель"
+            className={styles.heroPhoto}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
 
-      <ol className={styles.list}>
-        {STEPS.map((s, i) => (
-          <Reveal key={s.num} delay={i * 110}>
-            <li className={styles.item}>
-              <div className={styles.itemHead}>
-                <span className={styles.num}>{s.num}</span>
-                {i < STEPS.length - 1 && (
-                  <span className={styles.connector} aria-hidden="true">
-                    <ArrowIcon variant="chevron" direction="right" size="0.85em" />
-                  </span>
-                )}
+      {/* ── Process steps row ── */}
+      <div className={styles.processRow}>
+        <div className={styles.processLabel}>
+          <span className={styles.labelText}>Производственный<br />процесс</span>
+          <span className={styles.labelLine} aria-hidden="true" />
+        </div>
+        <ol className={styles.steps}>
+          {STEPS.map((s) => (
+            <li key={s.num} className={styles.step}>
+              <div className={styles.stepHead}>
+                <span className={styles.stepNum}>{s.num}</span>
+                <span className={styles.stepTitle}>{s.title}</span>
               </div>
-
-              <h3 className={styles.itemTitle}>{s.title}</h3>
-              <p className={styles.itemDesc}>{s.desc}</p>
-
-              <div className={styles.duration}>
-                <span className={styles.durationLabel}>Срок</span>
-                <span className={styles.durationValue}>{s.duration}</span>
+              <div className={styles.stepImg}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={asset(s.image)}
+                  alt=""
+                  aria-hidden="true"
+                  className={styles.stepPhoto}
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             </li>
-          </Reveal>
-        ))}
-      </ol>
-
-      <Reveal delay={STEPS.length * 110}>
-        <p className={styles.note}>
-          Итоговый срок — от&nbsp;10&nbsp;до&nbsp;45&nbsp;дней в зависимости от объёма и
-          сложности проекта. Точный график согласуем после получения ТЗ и предоплаты.
-        </p>
-      </Reveal>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }

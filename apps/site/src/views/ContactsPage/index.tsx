@@ -1,6 +1,7 @@
 import { PageShellServer as PageShell } from "@/shared/ui/PageShellServer";
 import { PageHeader } from "@/shared/ui/PageHeader";
 import { LeadForm } from "@/widgets/LeadForm";
+import { SectionDivider } from "@/widgets/SectionDivider";
 import { SITE } from "@/shared/lib/seo";
 import styles from "./contacts.module.scss";
 

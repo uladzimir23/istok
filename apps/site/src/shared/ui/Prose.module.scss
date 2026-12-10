@@ -2,8 +2,8 @@
 // privacy и т.п.). Заменяет инлайновые style={{}} единым модулем на токенах.
 
 .prose {
-  max-inline-size: 65ch;
-  padding-block: var(--space-2xl);
+  padding-inline: var(--space-xl);
+  padding-block: var(--space-section);
   font-size: var(--text-lg);
   line-height: var(--primitive-leading-relaxed);
   color: var(--color-foreground);
@@ -32,6 +32,7 @@
 
   p {
     margin-block: 0 var(--space-md);
+    max-inline-size: 72ch;
   }
 
   ul,

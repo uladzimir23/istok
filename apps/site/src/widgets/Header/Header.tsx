@@ -21,7 +21,8 @@ const NAV = [
   { href: "/korpusnaya/", label: "Корпусная" },
   { href: "/spalnya/", label: "Спальня" },
   { href: "/proekty/", label: "Проекты" },
-  { href: "/about/", label: "О фабрике" },
+  { href: "/goszakaz/", label: "Госзаказ" },
+  { href: "/dostavka/", label: "Доставка" },
   { href: "/contacts/", label: "Контакты" },
 ];
 

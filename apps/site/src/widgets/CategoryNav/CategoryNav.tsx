@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./CategoryNav.module.scss";
 
 export interface CategoryNavTab {
@@ -14,8 +14,22 @@ interface Props {
   eyebrow?: string;
 }
 
+function ChevronIcon({ dir }: { dir: "left" | "right" }) {
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      {dir === "right"
+        ? <path d="M6 3l5 5-5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        : <path d="M10 3L5 8l5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      }
+    </svg>
+  );
+}
+
 export function CategoryNav({ tabs, eyebrow = "Раздел" }: Props) {
   const [active, setActive] = useState<string | null>(tabs[0]?.id ?? null);
+  const [showLeft, setShowLeft] = useState(false);
+  const [showRight, setShowRight] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const sections = tabs
@@ -38,10 +52,32 @@ export function CategoryNav({ tabs, eyebrow = "Раздел" }: Props) {
     return () => observer.disconnect();
   }, [tabs]);
 
+  useEffect(() => {
+    const el = navRef.current;
+    if (!el) return;
+
+    const update = () => {
+      setShowLeft(el.scrollLeft > 4);
+      setShowRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 4);
+    };
+
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", update);
+      ro.disconnect();
+    };
+  }, []);
+
+  const scrollBy = (dir: "left" | "right") => {
+    navRef.current?.scrollBy({ left: dir === "right" ? 160 : -160, behavior: "smooth" });
+  };
+
   return (
     <div className={styles.wrap}>
-      <span className={styles.eyebrow}>{eyebrow}</span>
-      <nav className={styles.tabs} aria-label="Навигация по разделам">
+      <nav ref={navRef} className={styles.tabs} aria-label="Навигация по разделам">
         {tabs.map(({ id, label, count }) => (
           <a
             key={id}
@@ -55,6 +91,28 @@ export function CategoryNav({ tabs, eyebrow = "Раздел" }: Props) {
           </a>
         ))}
       </nav>
+
+      {showLeft && (
+        <button
+          className={`${styles.arrow} ${styles.arrowLeft}`}
+          onClick={() => scrollBy("left")}
+          aria-label="Прокрутить влево"
+          tabIndex={-1}
+        >
+          <ChevronIcon dir="left" />
+        </button>
+      )}
+
+      {showRight && (
+        <button
+          className={`${styles.arrow} ${styles.arrowRight}`}
+          onClick={() => scrollBy("right")}
+          aria-label="Прокрутить вправо"
+          tabIndex={-1}
+        >
+          <ChevronIcon dir="right" />
+        </button>
+      )}
     </div>
   );
 }

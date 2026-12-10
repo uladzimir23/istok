@@ -3,6 +3,7 @@ import { PageShellServer as PageShell } from "@/shared/ui/PageShellServer";
 import { PageHeader } from "@/shared/ui/PageHeader";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
 import { CTABand } from "@/widgets/CTABand";
+import { SectionDivider } from "@/widgets/SectionDivider";
 import styles from "./about.module.scss";
 
 export const metadata = {
@@ -109,6 +110,7 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <SectionDivider />
       <CTABand />
     </PageShell>
   );
