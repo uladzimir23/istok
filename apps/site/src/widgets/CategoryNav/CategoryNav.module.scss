@@ -37,7 +37,7 @@
   display: inline-flex;
   align-items: baseline;
   gap: 0.45rem;
-  padding: 0 0 var(--space-sm) 0;
+  padding: 0 0 var(--space-xs) 0;
   text-decoration: none;
   position: relative;
   flex-shrink: 0;
@@ -110,17 +110,27 @@
 }
 
 .arrowLeft {
-  left: 0;
-  padding-inline-end: var(--space-2xl);
-  backdrop-filter: blur(6px);
-  mask-image: linear-gradient(to right, black 40%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, black 40%, transparent 100%);
+  left: calc(-1 * var(--space-md));
+  padding-inline-end: var(--space-lg);
 }
 
 .arrowRight {
-  right: 0;
-  padding-inline-start: var(--space-2xl);
-  backdrop-filter: blur(6px);
-  mask-image: linear-gradient(to left, black 40%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to left, black 40%, transparent 100%);
+  right: calc(-1 * var(--space-md));
+  padding-inline-start: var(--space-lg);
+}
+
+// Fade-маска на самом скролл-контейнере — не создаёт видимый бокс поверх glass-панели
+.fadeLeft {
+  mask-image: linear-gradient(to right, transparent, black var(--space-2xl));
+  -webkit-mask-image: linear-gradient(to right, transparent, black var(--space-2xl));
+}
+
+.fadeRight {
+  mask-image: linear-gradient(to left, transparent, black var(--space-2xl));
+  -webkit-mask-image: linear-gradient(to left, transparent, black var(--space-2xl));
+}
+
+.fadeLeft.fadeRight {
+  mask-image: linear-gradient(to right, transparent, black var(--space-2xl), black calc(100% - var(--space-2xl)), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black var(--space-2xl), black calc(100% - var(--space-2xl)), transparent);
 }

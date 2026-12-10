@@ -71,13 +71,27 @@ export function CategoryNav({ tabs, eyebrow = "Раздел" }: Props) {
     };
   }, []);
 
+  useEffect(() => {
+    if (!active || !navRef.current) return;
+    const el = navRef.current.querySelector(`[href="#${active}"]`) as HTMLElement | null;
+    el?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+  }, [active]);
+
   const scrollBy = (dir: "left" | "right") => {
     navRef.current?.scrollBy({ left: dir === "right" ? 160 : -160, behavior: "smooth" });
   };
 
   return (
     <div className={styles.wrap}>
-      <nav ref={navRef} className={styles.tabs} aria-label="Навигация по разделам">
+      <nav
+        ref={navRef}
+        className={[
+          styles.tabs,
+          showLeft ? styles.fadeLeft : "",
+          showRight ? styles.fadeRight : "",
+        ].join(" ")}
+        aria-label="Навигация по разделам"
+      >
         {tabs.map(({ id, label, count }) => (
           <a
             key={id}

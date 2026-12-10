@@ -301,6 +301,7 @@
 
     // Component slots — theme-independent structure, colors pulled from theme slots.
     --navbar-height: 3.5rem;
+    --crumbs-top: 3.5rem; // JS (StickyCrumbs) overrides to actual header offsetHeight
     --sidebar-width: 15rem;
 
     // (ADR-004 appbar/bottomnav токены сняты — оба виджета убраны как dead code,
