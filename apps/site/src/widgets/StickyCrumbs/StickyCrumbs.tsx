@@ -19,14 +19,18 @@ export function StickyCrumbs({ items }: { items: Crumb[] }) {
   useEffect(() => {
     const hdr = document.querySelector("header");
     const bar = barRef.current;
+    const root = document.documentElement;
     const headerH = () => hdr?.offsetHeight ?? 72;
 
-    // Полоса прилегает к нижней кромке хедера — высоту меряем по факту.
     const setTop = () => bar?.style.setProperty("--crumbs-top", `${headerH()}px`);
     setTop();
 
-    // Над хедером — скрыта, после прокрутки за него — видна.
-    const onScroll = () => setVisible(window.scrollY > headerH() * 0.85);
+    const onScroll = () => {
+      const isVisible = window.scrollY > headerH() * 0.85;
+      setVisible(isVisible);
+      // Публикуем высоту крошек для sticky-потомков (tabsBar в HeroAurora/PageHeader).
+      root.style.setProperty("--crumbs-height", isVisible ? `${bar?.offsetHeight || 32}px` : "0px");
+    };
     onScroll();
 
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -34,6 +38,7 @@ export function StickyCrumbs({ items }: { items: Crumb[] }) {
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", setTop);
+      root.style.removeProperty("--crumbs-height");
     };
   }, []);
 
