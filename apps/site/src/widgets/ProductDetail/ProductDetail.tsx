@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Product } from "@/entities/product";
+import { PageHeader } from "@/shared/ui/PageHeader";
 import { ProductGallery } from "./ProductGallery";
 import { ProductTabs } from "./ProductTabs";
 import { RelatedScroller } from "./RelatedScroller";
@@ -67,19 +68,24 @@ export function ProductDetail({
     product.options.length > 0;
 
   return (
-    <article className={styles.page}>
-      {/* Main layout: gallery left, info right */}
-      <div className={styles.layout}>
-        <div className={styles.galleryCol}>
-          <ProductGallery items={product.gallery} />
-        </div>
+    <>
+      <PageHeader
+        eyebrow={eyebrow}
+        title={product.name}
+        description={product.summary}
+        cta={{ label: "Запросить стоимость", href: "/contacts/" }}
+      />
 
-        <aside className={styles.info}>
-          {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
-          <h1 className={styles.name}>{product.name}</h1>
+      <article className={styles.page}>
+        {/* Main layout: gallery left, info right */}
+        <div className={styles.layout}>
+          <div className={styles.galleryCol}>
+            <ProductGallery items={product.gallery} />
+          </div>
 
-          {/* Price */}
-          {(product.priceByn || product.pricingTiers.length > 0) && (
+          <aside className={styles.info}>
+            {/* Price */}
+            {(product.priceByn || product.pricingTiers.length > 0) && (
             <div className={styles.priceBlock}>
               {product.pricingTiers.length > 0 ? (
                 <div className={styles.tiers}>
@@ -105,8 +111,6 @@ export function ProductDetail({
               )}
             </div>
           )}
-
-          <p className={styles.summary}>{product.summary}</p>
 
           {topSpecs.length > 0 && (
             <div className={styles.specsRow}>
@@ -159,7 +163,8 @@ export function ProductDetail({
           ambientSrc={related[0].product.hero.src}
         />
       )}
-    </article>
+      </article>
+    </>
   );
 }
 

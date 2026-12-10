@@ -34,29 +34,34 @@ $aurora-gradient: repeating-linear-gradient(
 }
 
 // ── Aurora animated background layer ─────────────────────────────────────────
+// Hidden on mobile — filter+blend on animated element is GPU-intensive
 .aurora {
-  pointer-events: none;
-  position: absolute;
-  inset: -10px;
-  z-index: 0;
-  opacity: 0.5;
-  will-change: transform;
-  background-image: #{$white-gradient}, #{$aurora-gradient};
-  background-size: 300%, 200%;
-  background-position: 50% 50%, 50% 50%;
-  filter: blur(10px) invert(1);
-  animation: aurora 60s linear infinite;
-  mask-image: radial-gradient(ellipse at 100% 0%, black 10%, transparent 70%);
+  display: none;
 
-  &::after {
-    content: "";
+  @include respond-to("lg") {
+    display: block;
+    pointer-events: none;
     position: absolute;
-    inset: 0;
+    inset: -10px;
+    z-index: 0;
+    opacity: 0.5;
+    will-change: background-position;
     background-image: #{$white-gradient}, #{$aurora-gradient};
-    background-size: 200%, 100%;
+    background-size: 300%, 200%;
+    background-position: 50% 50%, 50% 50%;
+    filter: blur(10px) invert(1);
     animation: aurora 60s linear infinite;
-    background-attachment: fixed;
-    mix-blend-mode: difference;
+    mask-image: radial-gradient(ellipse at 100% 0%, black 10%, transparent 70%);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: #{$white-gradient}, #{$aurora-gradient};
+      background-size: 200%, 100%;
+      animation: aurora 60s linear infinite;
+      mix-blend-mode: difference;
+    }
   }
 }
 

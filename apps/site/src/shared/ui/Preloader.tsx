@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Wordmark } from "./Logo";
 import styles from "./Preloader.module.scss";
 
@@ -13,6 +13,11 @@ export function Preloader() {
   const [fading, setFading] = useState(false);
   const [done, setDone] = useState(false);
 
+  // Set before first paint so CSS animations start paused during preload
+  useLayoutEffect(() => {
+    document.documentElement.dataset.preloading = "";
+  }, []);
+
   useEffect(() => {
     const reduced =
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
@@ -22,7 +27,10 @@ export function Preloader() {
     }
 
     const tFade = setTimeout(() => setFading(true), HOLD_MS);
-    const tDone = setTimeout(() => setDone(true), HOLD_MS + FADE_MS);
+    const tDone = setTimeout(() => {
+      delete document.documentElement.dataset.preloading;
+      setDone(true);
+    }, HOLD_MS + FADE_MS);
     return () => {
       clearTimeout(tFade);
       clearTimeout(tDone);

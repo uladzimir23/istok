@@ -58,7 +58,7 @@ export function TriptychShowcase({ eyebrow, title, description, cta, panels }: P
                 hoveredIdx === i ? styles.panelExpanded : "",
                 hoveredIdx !== null && hoveredIdx !== i ? styles.panelShrunk : "",
               ].filter(Boolean).join(" ")}
-              style={{ zIndex: panels.length - i }}
+              style={{ zIndex: panels.length - i, animationDelay: `${320 + i * 80}ms` }}
               onMouseEnter={() => setHoveredIdx(i)}
               onMouseLeave={() => setHoveredIdx(null)}
             >
