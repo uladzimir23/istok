@@ -37,13 +37,13 @@ export default function SpalnyaPage() {
             href: "/spalnya/",
           },
           {
-            image: "/images/categories/komody.webp",
+            image: "/images/catalog/spalnya/komod.jpg",
             label: "Комоды и тумбы",
             meta: "МДФ, панельные фасады",
             href: "/spalnya/",
           },
           {
-            image: "/images/categories/shkafy.webp",
+            image: "/images/catalog/spalnya/shkaf.jpg",
             label: "Шкафы",
             meta: "Распашные, под индивидуальный размер",
             href: "/spalnya/",
