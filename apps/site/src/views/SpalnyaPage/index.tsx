@@ -31,19 +31,19 @@ export default function SpalnyaPage() {
         cta={{ label: "Запросить расчёт", href: "/contacts/" }}
         panels={[
           {
-            image: "/images/pb/products/takhta/010ot1o698te_tv6kbzxkd3.jpg",
+            image: "/images/catalog/spalnya/takhta.jpg",
             label: "Тахты",
             meta: "Мягкое основание, ящик для белья",
             href: "/spalnya/",
           },
           {
-            image: "/images/pb/products/komod/01bw43nss0ju_rn6mjgk2px.jpg",
+            image: "/images/categories/komody.webp",
             label: "Комоды и тумбы",
             meta: "МДФ, панельные фасады",
             href: "/spalnya/",
           },
           {
-            image: "/images/pb/products/shkaf/01p147ue4hbp_5i330rg9yn.jpg",
+            image: "/images/categories/shkafy.webp",
             label: "Шкафы",
             meta: "Распашные, под индивидуальный размер",
             href: "/spalnya/",
