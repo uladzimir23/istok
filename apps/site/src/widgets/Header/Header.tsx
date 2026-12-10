@@ -29,6 +29,9 @@ const NAV = [
 export function Header({ chairRows }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const [showNavLeft, setShowNavLeft] = useState(false);
+  const [showNavRight, setShowNavRight] = useState(false);
   const pathname = usePathname();
   const isHome = pathname === "/";
 
@@ -49,6 +52,23 @@ export function Header({ chairRows }: Props) {
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+
+  useEffect(() => {
+    const el = navRef.current;
+    if (!el) return;
+    const update = () => {
+      setShowNavLeft(el.scrollLeft > 4);
+      setShowNavRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 4);
+    };
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => { el.removeEventListener("scroll", update); ro.disconnect(); };
+  }, []);
+
+  const scrollNav = (dir: "left" | "right") =>
+    navRef.current?.scrollBy({ left: dir === "right" ? 120 : -120, behavior: "smooth" });
 
   const framed = scrolled || !isHome;
 
@@ -72,17 +92,47 @@ export function Header({ chairRows }: Props) {
           />
         </Link>
 
-        <nav className={styles.nav} aria-label="Разделы">
-          {NAV.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={styles.link}
+        <div className={styles.navWrap}>
+          {showNavLeft && (
+            <button
+              className={`${styles.navArrow} ${styles.navArrowLeft}`}
+              onClick={() => scrollNav("left")}
+              tabIndex={-1}
+              aria-hidden="true"
             >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </button>
+          )}
+          <nav
+            ref={navRef}
+            aria-label="Разделы"
+            className={[
+              styles.nav,
+              showNavLeft ? styles.navFadeLeft : "",
+              showNavRight ? styles.navFadeRight : "",
+            ].join(" ")}
+          >
+            {NAV.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={styles.link}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          {showNavRight && (
+            <button
+              className={`${styles.navArrow} ${styles.navArrowRight}`}
+              onClick={() => scrollNav("right")}
+              tabIndex={-1}
+              aria-hidden="true"
+            >
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </button>
+          )}
+        </div>
 
         <div className={styles.actions}>
           <a href="tel:+375295873440" className={styles.phone}>

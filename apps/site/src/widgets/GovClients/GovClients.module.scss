@@ -80,6 +80,15 @@
 // Reveal-обёртка разрывает Grid stretch — тянем её и ячейку до полной высоты
 .stats > * { block-size: 100%; }
 
+// На мобиле (2 кол.) третий стат растягивается на всю ширину
+.stats > :last-child {
+  grid-column: 1 / -1;
+
+  @include respond-to("md") {
+    grid-column: auto;
+  }
+}
+
 .statItem {
   block-size: 100%;
   background: var(--color-background);
