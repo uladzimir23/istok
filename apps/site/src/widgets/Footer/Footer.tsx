@@ -5,9 +5,11 @@ import { SITE } from "@/shared/lib/seo";
 import styles from "./Footer.module.scss";
 
 const CATALOG = [
+  { href: "/katalog/", label: "Весь каталог" },
   { href: "/kresla/", label: "Театральные кресла" },
   { href: "/korpusnaya/", label: "Корпусная мебель" },
   { href: "/spalnya/", label: "Мебель для спальни" },
+  { href: "/goszakaz/", label: "Госзаказ" },
 ];
 
 const COMPANY = [
@@ -22,7 +24,17 @@ export function Footer() {
   return (
     <footer className={styles.footer} aria-label="Подвал">
       <div className={styles.head}>
-        <Logo size="lg" />
+        <div className={styles.brand}>
+          <img
+            src="/images/brand/logo-original.svg"
+            alt="Знак компании Исток"
+            className={styles.emblem}
+            width={48}
+            height={29}
+            aria-hidden="true"
+          />
+          <Logo size="lg" />
+        </div>
         <Link href="/contacts/" className={styles.cta}>
           Запросить расчёт
           <ArrowIcon variant="chevron" direction="right" size="0.85em" />
@@ -112,6 +124,10 @@ export function Footer() {
         </p>
         <p className={styles.bottomMeta}>
           <a href={SITE.url}>{SITE.url.replace(/^https?:\/\//, "")}</a>
+          <span className={styles.bottomSep}>·</span>
+          <a href="https://istokdoors.com" target="_blank" rel="noopener noreferrer">
+            istokdoors.com
+          </a>
         </p>
       </div>
     </footer>

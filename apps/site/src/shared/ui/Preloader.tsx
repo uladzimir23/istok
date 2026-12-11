@@ -1,19 +1,17 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useState } from "react";
-import { Wordmark } from "./Logo";
-import styles from "./Preloader.module.scss";
+import { PageStrips, type StripsPhase } from "./PageStrips";
 
-// Мини-версия: белый лейер с wordmark, fade-out ~300 мс. Без шоу.
-// SSG-сайт грузится быстро — прелоадер только маскирует первый кадр.
-const HOLD_MS = 400;
-const FADE_MS = 300;
+// Полосы закрываются → hold → полосы открываются → done
+const CLOSE_MS = 380; // все полосы на экране
+const HOLD_MS  = 80;  // пауза в закрытом состоянии
+const OPEN_MS  = 500; // все полосы ушли
 
 export function Preloader() {
-  const [fading, setFading] = useState(false);
-  const [done, setDone] = useState(false);
+  const [phase, setPhase] = useState<StripsPhase>("closing");
+  const [done, setDone]   = useState(false);
 
-  // Set before first paint so CSS animations start paused during preload
   useLayoutEffect(() => {
     document.documentElement.dataset.preloading = "";
   }, []);
@@ -22,34 +20,24 @@ export function Preloader() {
     const reduced =
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     if (reduced) {
-      const raf = requestAnimationFrame(() => setDone(true));
-      return () => cancelAnimationFrame(raf);
-    }
-
-    const tFade = setTimeout(() => setFading(true), HOLD_MS);
-    const tDone = setTimeout(() => {
       delete document.documentElement.dataset.preloading;
       setDone(true);
-    }, HOLD_MS + FADE_MS);
-    return () => {
-      clearTimeout(tFade);
-      clearTimeout(tDone);
-    };
+      return;
+    }
+
+    const t1 = setTimeout(() => setPhase("open"),    CLOSE_MS);
+    const t2 = setTimeout(() => setPhase("opening"), CLOSE_MS + HOLD_MS);
+    const t3 = setTimeout(() => {
+      delete document.documentElement.dataset.preloading;
+      setDone(true);
+    }, CLOSE_MS + HOLD_MS + OPEN_MS);
+
+    return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); };
   }, []);
 
   if (done) return null;
 
-  return (
-    <div
-      className={`${styles.root} ${fading ? styles.rootFading : ""}`}
-      aria-hidden="true"
-    >
-      <div className={styles.brand}>
-        <Wordmark className={styles.wordmark} />
-        <span className={styles.tagline}>мебельная фабрика</span>
-      </div>
-    </div>
-  );
+  return <PageStrips phase={phase} />;
 }
 
 export { Preloader as default };

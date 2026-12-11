@@ -1,0 +1,48 @@
+.strips {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.strip {
+  flex: 1;
+  background: #fff;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  will-change: transform;
+  // --i задаётся inline-style на каждом стрипе
+  transition: transform 300ms cubic-bezier(0.76, 0, 0.24, 1)
+    calc(var(--i, 0) * 22ms);
+}
+
+// ── Закрытие: полосы вырастают снизу вверх ─────────────────────────────
+.closing {
+  pointer-events: all;
+
+  .strip { transform: scaleY(1); }
+}
+
+// ── Полностью покрыт: без анимации ─────────────────────────────────────
+.open {
+  pointer-events: all;
+
+  .strip {
+    transform: scaleY(1);
+    transition: none;
+  }
+}
+
+// ── Открытие: полосы уходят вниз (transform-origin: top) ──────────────
+.opening {
+  .strip {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip { transition: none !important; }
+}

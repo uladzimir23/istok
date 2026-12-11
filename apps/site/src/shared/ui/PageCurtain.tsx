@@ -2,24 +2,21 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { Wordmark } from "./Logo";
-import styles from "./PageCurtain.module.scss";
+import { PageStrips, type StripsPhase } from "./PageStrips";
 
-type Phase = "idle" | "closing" | "open" | "opening";
-
-const CLOSE_MS = 360;
-const OPEN_MS  = 460;
+// closing: полосы перекрывают экран → router.push → opening: полосы уходят
+const CLOSE_MS = 380; // когда достаточно полос перекрыло экран
+const OPEN_MS  = 500; // когда последняя полоса ушла
 
 export function PageCurtain() {
   const router   = useRouter();
   const pathname = usePathname();
 
-  const [phase, setPhase] = useState<Phase>("idle");
-  const prevPathname  = useRef(pathname);
-  const navPending    = useRef(false);
-  const timerRef      = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [phase, setPhase] = useState<StripsPhase>("idle");
+  const prevPathname = useRef(pathname);
+  const navPending   = useRef(false);
+  const timerRef     = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Pathname changed → new page is rendered, start revealing
   useEffect(() => {
     if (!navPending.current) return;
     if (prevPathname.current === pathname) return;
@@ -42,7 +39,6 @@ export function PageCurtain() {
     }, CLOSE_MS);
   }, [router]);
 
-  // Intercept all internal <a> clicks
   useEffect(() => {
     const handle = (e: MouseEvent) => {
       const anchor = (e.target as Element).closest("a[href]") as HTMLAnchorElement | null;
@@ -50,10 +46,10 @@ export function PageCurtain() {
       const href = anchor.getAttribute("href");
       if (!href) return;
       if (
-        href.startsWith("http")  ||
+        href.startsWith("http")   ||
         href.startsWith("mailto:") ||
-        href.startsWith("tel:")   ||
-        href.startsWith("#")      ||
+        href.startsWith("tel:")    ||
+        href.startsWith("#")       ||
         anchor.target === "_blank" ||
         anchor.hasAttribute("download")
       ) return;
@@ -68,15 +64,5 @@ export function PageCurtain() {
 
   useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
 
-  return (
-    <div
-      className={`${styles.curtain} ${phase !== "idle" ? styles[phase] : ""}`}
-      aria-hidden="true"
-    >
-      <div className={styles.brand}>
-        <Wordmark className={styles.wordmark} />
-        <span className={styles.tagline}>мебельная фабрика</span>
-      </div>
-    </div>
-  );
+  return <PageStrips phase={phase} />;
 }

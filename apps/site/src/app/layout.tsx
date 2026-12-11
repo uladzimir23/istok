@@ -4,6 +4,7 @@ import { JsonLd } from "@/shared/ui/JsonLd";
 import { SmoothScroll } from "@/shared/ui/SmoothScroll";
 import { Preloader } from "@/shared/ui/Preloader";
 import { PageCurtain } from "@/shared/ui/PageCurtain";
+import { CookieBanner } from "@/widgets/CookieBanner";
 import { organizationJsonLd } from "@/shared/lib/seo";
 import "./globals.scss";
 
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Preloader />
         <SmoothScroll />
         <PageCurtain />
+        <CookieBanner />
         {children}
       </body>
     </html>

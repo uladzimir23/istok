@@ -16,6 +16,20 @@
 }
 
 // ── Head ────────────────────────────────────────────────────────────────
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.emblem {
+  block-size: 2rem;
+  inline-size: auto;
+  opacity: 1;
+  filter: invert(1);
+  flex-shrink: 0;
+}
+
 .head {
   display: flex;
   align-items: center;
@@ -185,6 +199,11 @@
 
     &:hover { color: var(--color-accent); }
   }
+}
+
+.bottomSep {
+  margin-inline: 0.5rem;
+  opacity: 0.4;
 }
 
 .copyright {
