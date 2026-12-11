@@ -1,7 +1,14 @@
 import Link from "next/link";
 import type { Product } from "@/entities/product";
 import { CardSlider } from "./CardSlider";
+import { MSG } from "@/shared/lib/messages";
 import styles from "./ProductCard.module.scss";
+
+const BADGE_LABELS: Record<NonNullable<Product["badge"]>, string> = {
+  new: "Новинка",
+  hit: "Хит",
+  "order-only": "Под заказ",
+};
 
 interface Props {
   product: Product;
@@ -36,15 +43,20 @@ export function ProductCard({ product, href, index }: Props) {
     <Link href={href} className={styles.card}>
       <div className={styles.imageBox}>
         <CardSlider gallery={product.gallery} name={product.name} />
+        {product.badge && (
+          <span className={styles.badge} data-badge={product.badge} aria-label={BADGE_LABELS[product.badge]}>
+            {BADGE_LABELS[product.badge]}
+          </span>
+        )}
         <span className={styles.cta} aria-hidden="true">
-          Запросить →
+          {MSG.CTA_REQUEST_QUOTE} →
         </span>
       </div>
       <div className={styles.caption}>
-        <p className={styles.titleRow}>
+        <div className={styles.titleRow}>
           {num && <span className={styles.num}>{num}</span>}
-          <span className={styles.name}>{product.name}</span>
-        </p>
+          <h3 className={styles.name}>{product.name}</h3>
+        </div>
         {meta && <p className={styles.meta}>{meta}</p>}
         {dimStr && <p className={styles.dim}>{dimStr}</p>}
         {displayColors.length > 0 && (

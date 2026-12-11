@@ -43,6 +43,41 @@
   }
 }
 
+// ── Лого в центре — видно только в фазе open ──────────────────────────
+.brand {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.open .brand {
+  opacity: 1;
+}
+
+.brandLogo {
+  inline-size: clamp(5rem, 12vw, 9rem);
+  block-size: auto;
+  filter: grayscale(1) brightness(0);
+}
+
+// ── Адаптивное кол-во полос ───────────────────────────────────────────
+// Mobile: 5 полос, планшет: 8, десктоп: 12 (все)
+.strip:nth-child(n + 6)  { display: none; }
+
+@media (min-width: 640px) {
+  .strip:nth-child(n + 6) { display: block; }
+  .strip:nth-child(n + 9) { display: none; }
+}
+
+@media (min-width: 1024px) {
+  .strip:nth-child(n + 9) { display: block; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .strip { transition: none !important; }
 }

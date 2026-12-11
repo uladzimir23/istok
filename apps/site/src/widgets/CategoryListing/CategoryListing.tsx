@@ -1,4 +1,5 @@
 import type { Product } from "@/entities/product";
+import { pluralize } from "@/shared/lib/i18n";
 import { ProductCard } from "@/widgets/ProductCard";
 import styles from "./CategoryListing.module.scss";
 
@@ -8,14 +9,6 @@ interface Props {
   emptyText?: string;
   kicker?: string;
   id?: string;
-}
-
-function pluralModels(n: number): string {
-  const mod10 = n % 10;
-  const mod100 = n % 100;
-  if (mod10 === 1 && mod100 !== 11) return "модель";
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "модели";
-  return "моделей";
 }
 
 export function CategoryListing({
@@ -55,7 +48,7 @@ export function CategoryListing({
           <h2 className={styles.title}>{kicker}</h2>
         </div>
         <span className={styles.count}>
-          {products.length} {pluralModels(products.length)}
+          {products.length} {pluralize(products.length, ["модель", "модели", "моделей"])}
         </span>
       </header>
 

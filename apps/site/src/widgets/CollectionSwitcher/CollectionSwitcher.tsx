@@ -2,11 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
 import { ScrollFillText } from "@/shared/ui/ScrollFillText";
 import { asset } from "@/shared/lib/assetPath";
+import { pluralize } from "@/shared/lib/i18n";
+import { MSG } from "@/shared/lib/messages";
+import { useLightbox } from "@/shared/lib/useLightbox";
+import { ChevronIcon, ExpandIcon } from "@/shared/ui/icons";
 import styles from "./CollectionSwitcher.module.scss";
 
 export interface CollectionItem {
@@ -57,29 +61,6 @@ type GroupedProps = BaseProps & {
 
 type Props = FlatProps | GroupedProps;
 
-function ChevronLeft() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-  );
-}
-
-function ChevronRight() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-  );
-}
-
-function ExpandIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <path d="M11 2h5v5M12 6l4-4M7 16H2v-5M6 12l-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
-  );
-}
 
 /**
  * Universal collection switcher.
@@ -101,6 +82,8 @@ function resolveInitial(groups: CollectionGroup[], defaultSlug?: string) {
   const firstGroup = groups[0];
   return { groupKey: firstGroup.key, slug: firstGroup.items[0]?.slug ?? "" };
 }
+
+type SlideState = { current: number; leaving: number | null; dir: "left" | "right"; key: number };
 
 export function CollectionSwitcher(props: Props) {
   const {
@@ -147,13 +130,15 @@ export function CollectionSwitcher(props: Props) {
   const [lightbox, setLightbox] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
   const [mounted, setMounted] = useState(false);
+  const expandRef = useRef<HTMLButtonElement>(null);
+  const lbCloseRef = useLightbox(lightbox, expandRef);
 
-  // Inline media browsing index (independent from lightbox index)
-  const [mediaIndex, setMediaIndex] = useState(0);
+  // Inline media browsing — slide animation state
+  const [slideState, setSlideState] = useState<SlideState>({ current: 0, leaving: null, dir: "right", key: 0 });
 
   // Reset both indices when active product changes
   // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => { setLightboxIndex(0); setMediaIndex(0); }, [active.slug]);
+  useEffect(() => { setLightboxIndex(0); setSlideState({ current: 0, leaving: null, dir: "right", key: 0 }); }, [active.slug]);
 
   // Portal mount guard
   // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -178,11 +163,11 @@ export function CollectionSwitcher(props: Props) {
   );
 
   const mediaPrev = useCallback(
-    () => setMediaIndex((i) => (i - 1 + galleryItems.length) % galleryItems.length),
+    () => setSlideState((s) => ({ current: (s.current - 1 + galleryItems.length) % galleryItems.length, leaving: s.current, dir: "left" as const, key: s.key + 1 })),
     [galleryItems.length],
   );
   const mediaNext = useCallback(
-    () => setMediaIndex((i) => (i + 1) % galleryItems.length),
+    () => setSlideState((s) => ({ current: (s.current + 1) % galleryItems.length, leaving: s.current, dir: "right" as const, key: s.key + 1 })),
     [galleryItems.length],
   );
 
@@ -198,15 +183,15 @@ export function CollectionSwitcher(props: Props) {
     return () => document.removeEventListener("keydown", handler);
   }, [lightbox, lbPrev, lbNext]);
 
-  // Prevent body scroll while lightbox is open
-  useEffect(() => {
-    document.body.style.overflow = lightbox ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [lightbox]);
 
   const hasMultiplePhotos = galleryItems.length > 1;
-  const currentMediaPhoto = galleryItems[mediaIndex];
-  const currentPhoto = galleryItems[lightboxIndex];
+  // Guard: useEffect сбрасывает индексы после рендера — до этого старый
+  // индекс может выходить за пределы нового (более короткого) galleryItems.
+  const safeMediaIdx = slideState.current < galleryItems.length ? slideState.current : 0;
+  const safeLeavingIdx = slideState.leaving !== null && slideState.leaving < galleryItems.length ? slideState.leaving : null;
+  const safeLightboxIdx = lightboxIndex < galleryItems.length ? lightboxIndex : 0;
+  const currentMediaPhoto = galleryItems[safeMediaIdx];
+  const currentPhoto = galleryItems[safeLightboxIdx];
 
   // Ambient backdrop: 2-frame cross-fade window (prev + current) для плавных
   // переходов при смене активного item'а.
@@ -313,10 +298,10 @@ export function CollectionSwitcher(props: Props) {
 
       <div className={styles.showcase}>
         <div className={styles.media}>
-          {/* Frosted-glass: то же фото слегка blur'ом за основным */}
+          {/* Frosted-glass */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            key={`glass-${active.slug}-${mediaIndex}`}
+            key={`glass-${active.slug}-${safeMediaIdx}`}
             src={asset(currentMediaPhoto.src)}
             alt=""
             aria-hidden="true"
@@ -324,12 +309,30 @@ export function CollectionSwitcher(props: Props) {
             loading="lazy"
             decoding="async"
           />
-          {/* Внутренний padding-frame — не на самом <img>, потому что
-              iOS Safari схлопывает <img fill> с padding+object-fit
-              в 0 (баг наблюдался на iOS 17+). */}
-          <div className={styles.photoFrame}>
+
+          {/* Exiting slot */}
+          {safeLeavingIdx !== null && (
+            <div
+              className={`${styles.slideSlot} ${slideState.dir === "right" ? styles.slideExitLeft : styles.slideExitRight}`}
+              onAnimationEnd={() => setSlideState((s) => ({ ...s, leaving: null }))}
+              aria-hidden="true"
+            >
+              <Image
+                src={asset(galleryItems[safeLeavingIdx].src)}
+                alt=""
+                fill
+                sizes="(max-width: 960px) 100vw, 50vw"
+                className={styles.photo}
+              />
+            </div>
+          )}
+
+          {/* Entering slot */}
+          <div
+            key={slideState.key}
+            className={`${styles.slideSlot} ${safeLeavingIdx !== null ? (slideState.dir === "right" ? styles.slideEnterRight : styles.slideEnterLeft) : ""}`}
+          >
             <Image
-              key={`${active.slug}-${mediaIndex}`}
               src={asset(currentMediaPhoto.src)}
               alt={currentMediaPhoto.alt}
               fill
@@ -345,23 +348,23 @@ export function CollectionSwitcher(props: Props) {
                 type="button"
                 className={`${styles.mediaNav} ${styles.mediaNavPrev}`}
                 onClick={(e) => { e.stopPropagation(); mediaPrev(); }}
-                aria-label="Предыдущее фото"
+                aria-label={MSG.ARIA_PREV}
               >
-                <ChevronLeft />
+                <ChevronIcon dir="left" />
               </button>
               <button
                 type="button"
                 className={`${styles.mediaNav} ${styles.mediaNavNext}`}
                 onClick={(e) => { e.stopPropagation(); mediaNext(); }}
-                aria-label="Следующее фото"
+                aria-label={MSG.ARIA_NEXT}
               >
-                <ChevronRight />
+                <ChevronIcon dir="right" />
               </button>
               <div className={styles.mediaDots} aria-hidden="true">
                 {galleryItems.map((_, i) => (
                   <span
                     key={i}
-                    className={`${styles.mediaDot}${i === mediaIndex ? ` ${styles.mediaDotActive}` : ""}`}
+                    className={`${styles.mediaDot}${i === safeMediaIdx ? ` ${styles.mediaDotActive}` : ""}`}
                   />
                 ))}
               </div>
@@ -369,10 +372,11 @@ export function CollectionSwitcher(props: Props) {
           )}
 
           <button
+            ref={expandRef}
             type="button"
             className={styles.expandBtn}
-            onClick={() => { setLightboxIndex(mediaIndex); setLightbox(true); }}
-            aria-label="Открыть галерею на весь экран"
+            onClick={() => { setLightboxIndex(safeMediaIdx); setLightbox(true); }}
+            aria-label={MSG.ARIA_LIGHTBOX_OPEN}
           >
             <ExpandIcon />
           </button>
@@ -421,10 +425,11 @@ export function CollectionSwitcher(props: Props) {
         aria-label="Просмотр галереи"
       >
         <button
+          ref={lbCloseRef}
           type="button"
           className={styles.lightboxClose}
           onClick={() => setLightbox(false)}
-          aria-label="Закрыть"
+          aria-label={MSG.ARIA_CLOSE}
         >
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M4 4l12 12M16 4L4 16" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"/>
@@ -436,9 +441,9 @@ export function CollectionSwitcher(props: Props) {
             type="button"
             className={`${styles.lightboxNav} ${styles.lightboxNavPrev}`}
             onClick={(e) => { e.stopPropagation(); lbPrev(); }}
-            aria-label="Предыдущее фото"
+            aria-label={MSG.ARIA_PREV}
           >
-            <ChevronLeft />
+            <ChevronIcon dir="left" />
           </button>
         )}
 
@@ -455,9 +460,9 @@ export function CollectionSwitcher(props: Props) {
             type="button"
             className={`${styles.lightboxNav} ${styles.lightboxNavNext}`}
             onClick={(e) => { e.stopPropagation(); lbNext(); }}
-            aria-label="Следующее фото"
+            aria-label={MSG.ARIA_NEXT}
           >
-            <ChevronRight />
+            <ChevronIcon dir="right" />
           </button>
         )}
 
@@ -476,17 +481,6 @@ export function CollectionSwitcher(props: Props) {
     )}
     </>
   );
-}
-
-/**
- * Russian pluralization (1 модель / 2 модели / 5 моделей).
- */
-function pluralize(n: number, forms: [string, string, string]): string {
-  const mod10 = n % 10;
-  const mod100 = n % 100;
-  if (mod10 === 1 && mod100 !== 11) return forms[0];
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return forms[1];
-  return forms[2];
 }
 
 export { CollectionSwitcher as default };

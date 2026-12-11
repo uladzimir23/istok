@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { MSG } from "@/shared/lib/messages";
 import styles from "./CookieBanner.module.scss";
 
 const LS_KEY = "cookie_consent";
@@ -33,10 +34,10 @@ export function CookieBanner() {
         </div>
         <div className={styles.actions}>
           <button className={styles.btnAccept} onClick={accept}>
-            Принять
+            {MSG.ARIA_ACCEPT}
           </button>
           <button className={styles.btnDecline} onClick={decline}>
-            Отклонить
+            {MSG.ARIA_DECLINE}
           </button>
         </div>
       </div>

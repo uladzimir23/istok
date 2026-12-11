@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/shared/ui/Logo";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
 import { SITE } from "@/shared/lib/seo";
+import { MSG } from "@/shared/lib/messages";
 import styles from "./Footer.module.scss";
 
 const CATALOG = [
@@ -36,7 +37,7 @@ export function Footer() {
           <Logo size="lg" />
         </div>
         <Link href="/contacts/" className={styles.cta}>
-          Запросить расчёт
+          {MSG.CTA_REQUEST_QUOTE}
           <ArrowIcon variant="chevron" direction="right" size="0.85em" />
         </Link>
       </div>
@@ -63,6 +64,10 @@ export function Footer() {
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
           </p>
           <p className={styles.colMeta}>
+            <a href={SITE.instagram} target="_blank" rel="noopener noreferrer">
+              Instagram
+            </a>
+            {" · "}
             <a href={SITE.telegram} target="_blank" rel="noopener noreferrer">
               Telegram
             </a>
@@ -101,20 +106,24 @@ export function Footer() {
 
         <div className={styles.col}>
           <span className={styles.label}>Каталог</span>
-          {CATALOG.map((l) => (
-            <p key={l.href}>
-              <Link href={l.href}>{l.label}</Link>
-            </p>
-          ))}
+          <ul className={styles.linkList}>
+            {CATALOG.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className={styles.col}>
           <span className={styles.label}>Компания</span>
-          {COMPANY.map((l) => (
-            <p key={l.href}>
-              <Link href={l.href}>{l.label}</Link>
-            </p>
-          ))}
+          <ul className={styles.linkList}>
+            {COMPANY.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 

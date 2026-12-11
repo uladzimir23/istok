@@ -3,14 +3,13 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import { PageStrips, type StripsPhase } from "@/shared/ui/PageStrips";
 
-// Полосы закрываются → hold → полосы открываются → done
-// 12 полос × 22ms задержка + 300ms анимация = 542ms; берём 560ms с запасом
-const CLOSE_MS = 560;
-const HOLD_MS  = 80;
-const OPEN_MS  = 560;
+// Первая загрузка: сразу белый экран + лого → полосы уходят → готово
+// Анимация заполнения (closing) — только у PageCurtain при переходах
+const HOLD_MS = 320; // сколько виден белый экран с лого
+const OPEN_MS = 560; // время ухода полос
 
 export function Preloader() {
-  const [phase, setPhase] = useState<StripsPhase>("closing");
+  const [phase, setPhase] = useState<StripsPhase>("open"); // сразу белый экран
   const [done, setDone]   = useState(false);
 
   useLayoutEffect(() => {
@@ -26,14 +25,16 @@ export function Preloader() {
       return;
     }
 
-    const t1 = setTimeout(() => setPhase("open"),    CLOSE_MS);
-    const t2 = setTimeout(() => setPhase("opening"), CLOSE_MS + HOLD_MS);
-    const t3 = setTimeout(() => {
+    // rAF перед opening — гарантирует старт CSS transition после "open"
+    const t1 = setTimeout(() => {
+      requestAnimationFrame(() => setPhase("opening"));
+    }, HOLD_MS);
+    const t2 = setTimeout(() => {
       delete document.documentElement.dataset.preloading;
       setDone(true);
-    }, CLOSE_MS + HOLD_MS + OPEN_MS);
+    }, HOLD_MS + OPEN_MS);
 
-    return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); };
+    return () => { clearTimeout(t1); clearTimeout(t2); };
   }, []);
 
   if (done) return null;

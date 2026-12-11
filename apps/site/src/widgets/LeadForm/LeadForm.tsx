@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LeadInput } from "@/entities/lead";
+import { MSG } from "@/shared/lib/messages";
 import styles from "./LeadForm.module.scss";
 
 interface Props {
@@ -63,17 +64,18 @@ export function LeadForm({ productSlug, source = "contacts" }: Props) {
   if (status === "ok") {
     return (
       <div className={styles.success}>
-        <p className={styles.successTitle}>Спасибо, заявка отправлена.</p>
-        <p>Менеджер свяжется с вами в течение рабочего дня.</p>
+        <p className={styles.successTitle}>{MSG.FORM_SUCCESS}</p>
+        <p>{MSG.FORM_SUCCESS_DESC}</p>
       </div>
     );
   }
 
   return (
     <form className={styles.form} onSubmit={onSubmit} noValidate>
-      <label className={styles.field}>
+      <label htmlFor="lead-name" className={styles.field}>
         <span>Имя*</span>
         <input
+          id="lead-name"
           type="text"
           autoComplete="name"
           {...register("name")}
@@ -82,21 +84,23 @@ export function LeadForm({ productSlug, source = "contacts" }: Props) {
         {errors.name && <em className={styles.err}>{errors.name.message}</em>}
       </label>
 
-      <label className={styles.field}>
+      <label htmlFor="lead-phone" className={styles.field}>
         <span>Телефон*</span>
         <input
+          id="lead-phone"
           type="tel"
           autoComplete="tel"
-          placeholder="+375 ..."
+          placeholder={MSG.PLACEHOLDER_PHONE}
           {...register("phone")}
           aria-invalid={Boolean(errors.phone)}
         />
         {errors.phone && <em className={styles.err}>{errors.phone.message}</em>}
       </label>
 
-      <label className={styles.field}>
+      <label htmlFor="lead-email" className={styles.field}>
         <span>Email</span>
         <input
+          id="lead-email"
           type="email"
           autoComplete="email"
           {...register("email")}
@@ -105,20 +109,20 @@ export function LeadForm({ productSlug, source = "contacts" }: Props) {
         {errors.email && <em className={styles.err}>{errors.email.message}</em>}
       </label>
 
-      <label className={styles.field}>
+      <label htmlFor="lead-message" className={styles.field}>
         <span>Сообщение</span>
-        <textarea rows={4} {...register("message")} />
+        <textarea id="lead-message" rows={4} {...register("message")} />
       </label>
 
       <input type="text" tabIndex={-1} aria-hidden="true" className={styles.honey} {...register("honey")} />
 
       <button type="submit" className={styles.submit} disabled={status === "submitting"}>
-        {status === "submitting" ? "Отправляем…" : "Отправить заявку"}
+        {status === "submitting" ? MSG.CTA_SUBMITTING : MSG.CTA_SUBMIT}
       </button>
 
       {status === "error" && (
         <p className={styles.err}>
-          Не удалось отправить. Попробуйте ещё раз или напишите в Telegram.
+          {MSG.FORM_ERROR}
         </p>
       )}
     </form>

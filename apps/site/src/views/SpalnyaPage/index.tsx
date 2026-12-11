@@ -1,4 +1,5 @@
 import { PageShellServer as PageShell } from "@/shared/ui/PageShell";
+import { MSG } from "@/shared/lib/messages";
 import { HeroAurora } from "@/widgets/Hero/variants/HeroAurora";
 import { TriptychShowcase } from "@/widgets/TriptychShowcase";
 import { CategoryListing } from "@/widgets/CategoryListing";
@@ -28,7 +29,7 @@ export default function SpalnyaPage() {
       <TriptychShowcase
         eyebrow="Мебель из МДФ"
         description="Тахты, комоды, тумбы и шкафы с панельными фасадами. Под заказ, размеры и цвет на выбор."
-        cta={{ label: "Запросить расчёт", href: "/contacts/" }}
+        cta={{ label: MSG.CTA_REQUEST_QUOTE, href: "/contacts/" }}
         panels={[
           {
             image: "/images/catalog/spalnya/takhta.jpg",

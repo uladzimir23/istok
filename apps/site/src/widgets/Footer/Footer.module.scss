@@ -148,6 +148,21 @@
   }
 }
 
+.linkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+
+  li {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: var(--primitive-leading-snug);
+  }
+}
+
 .label {
   display: block;
   font-family: var(--font-mono), ui-monospace, monospace;

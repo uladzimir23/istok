@@ -8,6 +8,7 @@ import { ArrowIcon } from "@/shared/ui/ArrowIcon";
 import { MainMenu } from "@/widgets/MainMenu";
 import type { ChairMenuRow } from "@/widgets/MainMenu/MenuPreview";
 import { SocialLink } from "@/widgets/MainMenu/SocialLink";
+import { MSG } from "@/shared/lib/messages";
 import styles from "./Header.module.scss";
 
 interface Props {
@@ -65,11 +66,15 @@ export function Header({ chairRows }: Props) {
     el.addEventListener("scroll", update, { passive: true });
     const ro = new ResizeObserver(update);
     ro.observe(el);
+    if (el.parentElement) ro.observe(el.parentElement);
     return () => { el.removeEventListener("scroll", update); ro.disconnect(); };
   }, []);
 
   const scrollNav = (dir: "left" | "right") =>
     navRef.current?.scrollBy({ left: dir === "right" ? 120 : -120, behavior: "smooth" });
+
+  const isCurrent = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   const framed = scrolled || !isHome;
 
@@ -80,17 +85,11 @@ export function Header({ chairRows }: Props) {
           <Logo size="md" />
         </div>
 
-        {/* Каталог-pill — основной CTA после лого. Бренд-dot слева, метка,
-            corner-arrow справа. Hover = заливка accent'ом слева-направо. */}
-        <Link href="/katalog/" className={styles.catalogBtn} aria-label="Каталог продукции">
+        {/* Desktop: каталог после лого, перед навигацией */}
+        <Link href="/katalog/" className={`${styles.catalogBtn} ${styles.catalogBtnDesktop}`} aria-label={MSG.ARIA_CATALOG_NAV}>
           <span className={styles.catalogDot} aria-hidden="true" />
           <span>Каталог</span>
-          <ArrowIcon
-            variant="corner"
-            direction="right"
-            size="0.75em"
-            className={styles.catalogArrow}
-          />
+          <ArrowIcon variant="corner" direction="right" size="0.75em" className={styles.catalogArrow} />
         </Link>
 
         <div className={styles.navWrap}>
@@ -117,7 +116,8 @@ export function Header({ chairRows }: Props) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={styles.link}
+                className={`${styles.link}${isCurrent(item.href) ? ` ${styles.linkActive}` : ""}`}
+                aria-current={isCurrent(item.href) ? "page" : undefined}
               >
                 {item.label}
               </Link>
@@ -140,11 +140,18 @@ export function Header({ chairRows }: Props) {
             +375&nbsp;29&nbsp;587&nbsp;34&nbsp;40
           </a>
           <div className={styles.socials}>
+            <SocialLink platform="instagram" />
             <SocialLink platform="telegram" />
             <SocialLink platform="viber" />
           </div>
           <Link href="/contacts/" className={styles.cta}>
-            Связаться
+            {MSG.CTA_CONNECT}
+          </Link>
+          {/* Mobile: каталог в actions, перед бургером */}
+          <Link href="/katalog/" className={`${styles.catalogBtn} ${styles.catalogBtnMobile}`} aria-label={MSG.ARIA_CATALOG_NAV}>
+            <span className={styles.catalogDot} aria-hidden="true" />
+            <span>Каталог</span>
+            <ArrowIcon variant="corner" direction="right" size="0.75em" className={styles.catalogArrow} />
           </Link>
           <MainMenu chairRows={chairRows} />
         </div>

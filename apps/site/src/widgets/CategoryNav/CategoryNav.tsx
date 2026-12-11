@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { MSG } from "@/shared/lib/messages";
 import styles from "./CategoryNav.module.scss";
 
 export interface CategoryNavTab {
@@ -110,7 +111,7 @@ export function CategoryNav({ tabs, eyebrow = "Раздел" }: Props) {
         <button
           className={`${styles.arrow} ${styles.arrowLeft}`}
           onClick={() => scrollBy("left")}
-          aria-label="Прокрутить влево"
+          aria-label={MSG.ARIA_SCROLL_LEFT}
           tabIndex={-1}
         >
           <ChevronIcon dir="left" />
@@ -121,7 +122,7 @@ export function CategoryNav({ tabs, eyebrow = "Раздел" }: Props) {
         <button
           className={`${styles.arrow} ${styles.arrowRight}`}
           onClick={() => scrollBy("right")}
-          aria-label="Прокрутить вправо"
+          aria-label={MSG.ARIA_SCROLL_RIGHT}
           tabIndex={-1}
         >
           <ChevronIcon dir="right" />

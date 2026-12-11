@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useIntersectionObserver } from "@/shared/lib/useIntersectionObserver";
 
 interface Props {
   /** Конечное число. */
@@ -21,38 +22,18 @@ export function CountUp({ to, duration = 1200, prefix = "", suffix = "", format 
   const ref = useRef<HTMLSpanElement | null>(null);
   const startedRef = useRef(false);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    // Без IntersectionObserver (старые среды) — сразу финал, но через rAF
-    // (не синхронный setState в эффекте), после гидрации.
-    if (typeof IntersectionObserver === "undefined") {
-      const id = requestAnimationFrame(() => setValue(to));
-      return () => cancelAnimationFrame(id);
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting && !startedRef.current) {
-            startedRef.current = true;
-            const start = performance.now();
-            const tick = (now: number) => {
-              const t = Math.min((now - start) / duration, 1);
-              // easeOutCubic
-              const eased = 1 - Math.pow(1 - t, 3);
-              setValue(Math.round(eased * to));
-              if (t < 1) requestAnimationFrame(tick);
-            };
-            requestAnimationFrame(tick);
-            io.unobserve(e.target);
-          }
-        }
-      },
-      { threshold: 0.5 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [to, duration]);
+  useIntersectionObserver(ref, (isIntersecting) => {
+    if (!isIntersecting || startedRef.current) return;
+    startedRef.current = true;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
+      setValue(Math.round(eased * to));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, { once: true, threshold: 0.5, rootMargin: "0px" });
 
   const display = format ? new Intl.NumberFormat("ru-RU").format(value) : String(value);
   return (

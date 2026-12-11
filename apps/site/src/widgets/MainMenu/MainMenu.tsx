@@ -2,15 +2,22 @@
 
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { usePathname } from "next/navigation";
 import { MenuPreview, type ChairMenuRow } from "./MenuPreview";
 import { SocialLink } from "./SocialLink";
+import { MSG } from "@/shared/lib/messages";
 import styles from "./MainMenu.module.scss";
 
 // Маршруты главного меню — основные разделы каталога + проекты + статики.
 // Каждый пункт несёт краткий blurb для desktop-preview справа.
 const LINKS = [
+  {
+    href: "/",
+    label: "Главная",
+    desc: "Официальный сайт мебельной фабрики «Исток-мебель» — кресла, корпусная мебель, спальня. Производство с 2001 года.",
+  },
   {
     href: "/kresla/",
     label: "Кресла",
@@ -77,20 +84,63 @@ export function MainMenu({ chairRows }: Props) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const reduce = useReducedMotion();
+  const pathname = usePathname();
+  const burgerRef = useRef<HTMLButtonElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+
+  const isCurrent = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
   const portalTarget = typeof window === "undefined" ? null : document.body;
 
   // Lock body scroll + close on Esc while the menu is open.
   useEffect(() => {
     if (!open) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const scrollY = window.scrollY;
+    const body = document.body;
+    const html = document.documentElement;
+    body.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.width = "100%";
+    html.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      body.style.overflow = "";
+      body.style.position = "";
+      body.style.top = "";
+      body.style.width = "";
+      html.style.overflow = "";
+      window.scrollTo(0, scrollY);
       window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  // Focus trap: confine Tab/Shift+Tab to overlay; return focus to burger on close.
+  useEffect(() => {
+    if (!open) return;
+    const el = overlayRef.current;
+    if (!el) return;
+    const focusable = el.querySelectorAll<HTMLElement>(
+      'a, button, [tabindex]:not([tabindex="-1"])',
+    );
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const trap = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return;
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last?.focus(); }
+      } else {
+        if (document.activeElement === last) { e.preventDefault(); first?.focus(); }
+      }
+    };
+    document.addEventListener("keydown", trap);
+    first?.focus();
+    return () => {
+      document.removeEventListener("keydown", trap);
+      burgerRef.current?.focus();
     };
   }, [open]);
 
@@ -125,7 +175,7 @@ export function MainMenu({ chairRows }: Props) {
   const panel: Variants = {
     closed: reduce
       ? { opacity: 0 }
-      : { y: "100%" },
+      : { y: "-100%" },
     open: reduce
       ? { opacity: 1, transition: { duration: 0.2 } }
       : { y: 0, transition: { duration: 0.42, ease: CURTAIN } },
@@ -147,9 +197,10 @@ export function MainMenu({ chairRows }: Props) {
   return (
     <>
       <button
+        ref={burgerRef}
         type="button"
         className={styles.burger}
-        aria-label={open ? "Закрыть меню" : "Открыть меню"}
+        aria-label={open ? MSG.ARIA_MENU_CLOSE : MSG.ARIA_MENU_OPEN}
         aria-expanded={open}
         onClick={() => {
           setOpen((v) => !v);
@@ -180,6 +231,7 @@ export function MainMenu({ chairRows }: Props) {
           <AnimatePresence>
             {open && (
               <motion.div
+                ref={overlayRef}
                 className={styles.overlay}
                 variants={panel}
                 initial="closed"
@@ -208,7 +260,11 @@ export function MainMenu({ chairRows }: Props) {
                       <motion.div key={l.href} variants={item}>
                         <Link
                           href={l.href}
-                          className={i === active ? styles.navLinkActive : styles.navLink}
+                          className={[
+                            i === active ? styles.navLinkActive : styles.navLink,
+                            isCurrent(l.href) ? styles.navLinkCurrent : "",
+                          ].join(" ").trim()}
+                          aria-current={isCurrent(l.href) ? "page" : undefined}
                           onClick={close}
                           onMouseEnter={() => setActive(i)}
                           onFocus={() => setActive(i)}
@@ -225,7 +281,7 @@ export function MainMenu({ chairRows }: Props) {
 
                     <motion.div variants={item}>
                       <Link href="/contacts/" className={styles.cta} onClick={close}>
-                        Запросить расчёт
+                        {MSG.CTA_REQUEST_QUOTE}
                       </Link>
                     </motion.div>
                   </motion.nav>

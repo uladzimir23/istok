@@ -45,8 +45,7 @@
   --hdr-fg-strong: var(--on-media-strong);
   --hdr-fg-muted: var(--on-media-muted);
 
-  .nav,
-  .catalogBtn {
+  .nav {
     display: none;
   }
 }
@@ -140,6 +139,7 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   padding-block-end: 0.1rem;
+  white-space: nowrap;
   transition: color 0.2s ease;
 
   &::after {
@@ -163,6 +163,15 @@
   &:hover::after,
   &:focus-visible::after {
     inline-size: 100%;
+  }
+}
+
+.linkActive {
+  color: var(--hdr-fg);
+
+  &::after {
+    inline-size: 100%;
+    block-size: 3px;
   }
 }
 
@@ -232,12 +241,21 @@
   }
 }
 
+// ── Catalog pill visibility ──────────────────────────────────────────────
+// Desktop copy: between brand and nav (lg+). Mobile copy: inside actions (<lg).
+.catalogBtnDesktop {
+  @include respond-below("lg") { display: none !important; }
+}
+
+.catalogBtnMobile {
+  @include respond-to("lg") { display: none !important; }
+}
+
 // ── Catalog pill ────────────────────────────────────────────────────────
 // Простая капсула с 1px текущей-цвет границей. На hover заливается accent'ом,
 // текст инвертится, corner-arrow внутри съезжает по диагонали наружу.
 .catalogBtn {
   position: relative;
-  z-index: 305;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;

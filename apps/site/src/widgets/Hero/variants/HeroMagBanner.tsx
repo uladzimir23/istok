@@ -1,4 +1,3 @@
-"use client";
 import Link from "next/link";
 import { BannerStage } from "./banner/BannerStage";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";

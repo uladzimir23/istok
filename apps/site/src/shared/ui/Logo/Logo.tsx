@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MSG } from "@/shared/lib/messages";
 import styles from "./Logo.module.scss";
 
 interface Props {
@@ -14,7 +15,7 @@ export function Logo({
     <Link
       href={href}
       className={`${styles.logo} ${styles[size]} ${styles.wordmark}`}
-      aria-label="Исток-Мебель — главная"
+      aria-label={MSG.ARIA_LOGO}
     >
       <Wordmark className={styles.wordmarkSvg} />
     </Link>

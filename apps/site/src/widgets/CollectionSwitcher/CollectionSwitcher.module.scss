@@ -472,23 +472,48 @@
   to   { opacity: 0.7; }
 }
 
-// Wrapper даёт "паддинг-фрейм" вокруг <Image fill>, не трогая сам <img>.
-// Причина: iOS Safari ломает <img fill> когда на нём стоит padding +
-// object-fit — картинка рендерится с 0 размером (баг на iOS 17+).
-.photoFrame {
+// Slide animation slots (same mechanic as CardSlider)
+.slideSlot {
   position: absolute;
   inset: var(--space-xl);
   z-index: 1;
+  overflow: hidden;
 }
 
 .photo {
   object-fit: contain;
-  animation: photoIn 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes photoIn {
-  from { opacity: 0; transform: scale(0.98); }
-  to   { opacity: 1; transform: scale(1); }
+.slideEnterRight {
+  animation: csEnterRight 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.slideEnterLeft {
+  animation: csEnterLeft 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.slideExitLeft {
+  animation: csExitLeft 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  pointer-events: none;
+}
+.slideExitRight {
+  animation: csExitRight 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  pointer-events: none;
+}
+
+@keyframes csEnterRight {
+  from { opacity: 0; transform: translateX(55%) scale(0.92); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes csEnterLeft {
+  from { opacity: 0; transform: translateX(-55%) scale(0.92); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes csExitLeft {
+  from { opacity: 1; transform: translateX(0) scale(1); }
+  to   { opacity: 0; transform: translateX(-55%) scale(0.92); }
+}
+@keyframes csExitRight {
+  from { opacity: 1; transform: translateX(0) scale(1); }
+  to   { opacity: 0; transform: translateX(55%) scale(0.92); }
 }
 
 // ── Inline gallery nav (prev/next on .media) ─────────────────────────────
@@ -675,7 +700,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .photo, .info { animation: none !important; }
+  .info { animation: none !important; }
+  .slideEnterRight, .slideEnterLeft, .slideExitLeft, .slideExitRight { animation: none !important; }
   .cta:hover, .catalogLink:hover svg { transform: none !important; }
   .chip::after { transition: none !important; }
   .dot { animation: none !important; }

@@ -1,7 +1,9 @@
 import Link from "next/link";
 import type { Product } from "@/entities/product";
 import { PageHeader } from "@/shared/ui/PageHeader";
-import { ProductGallery } from "./ProductGallery";
+import { SITE } from "@/shared/lib/seo";
+import { MSG } from "@/shared/lib/messages";
+import { ProductSlider } from "./ProductSlider";
 import { ProductTabs } from "./ProductTabs";
 import { RelatedScroller } from "./RelatedScroller";
 import styles from "./ProductDetail.module.scss";
@@ -41,15 +43,10 @@ export function ProductDetail({
     s.totalDimensions.height <= 1;
   const realSizes = product.sizes.filter((s) => !isPlaceholderSize(s));
 
-  // Build inline spec items (up to 3)
   const specItems: Array<{ label: string; sub?: string; value: string }> = [];
   if (realSizes.length > 0) {
     const d = realSizes[0].totalDimensions;
-    specItems.push({
-      label: "Габариты",
-      sub: "Ш × Г × В",
-      value: `${d.length} × ${d.width} × ${d.height} мм`,
-    });
+    specItems.push({ label: "Габариты", sub: "Ш × Г × В", value: `${d.length} × ${d.width} × ${d.height} мм` });
   }
   const matMap = new Map<string, string>();
   for (const m of product.materials) {
@@ -62,65 +59,65 @@ export function ProductDetail({
   if (karkas) specItems.push({ label: "Каркас", value: karkas });
   const topSpecs = specItems.slice(0, 3);
 
+  const displayColors = product.colors.slice(0, 8);
+  const extraColors = product.colors.length > 8 ? product.colors.length - 8 : 0;
+
+  const price =
+    product.pricingTiers.length > 0
+      ? product.pricingTiers[0].priceByn
+      : product.priceByn;
+
   const hasTabs =
     product.sections.length > 0 ||
     product.materials.length > 0 ||
     product.options.length > 0;
 
   return (
-    <>
+    <article className={styles.page}>
       <PageHeader
         eyebrow={eyebrow}
         title={product.name}
         description={product.summary}
-        cta={{ label: "Запросить стоимость", href: "/contacts/" }}
       />
 
-      <article className={styles.page}>
-        {/* Main layout: gallery left, info right */}
-        <div className={styles.layout}>
-          <div className={styles.galleryCol}>
-            <ProductGallery items={product.gallery} />
-          </div>
+      {/* Gallery + Info shelf */}
+      <div className={styles.shelf}>
+        <div className={styles.galleryCol}>
+          <ProductSlider gallery={product.gallery} name={product.name} />
+        </div>
 
-          <aside className={styles.info}>
-            {/* Price */}
-            {(product.priceByn || product.pricingTiers.length > 0) && (
+        <div className={styles.infoCol}>
+
+          {/* Price */}
+          {(price || product.pricingTiers.length > 0) && (
             <div className={styles.priceBlock}>
               {product.pricingTiers.length > 0 ? (
                 <div className={styles.tiers}>
                   {product.pricingTiers.map((tier) => (
                     <div key={tier.slug} className={styles.tier}>
                       <span className={styles.tierLabel}>{tier.label}</span>
-                      <span className={styles.tierPrice}>
-                        {tier.priceByn.toLocaleString("ru-RU")} BYN
-                      </span>
-                      {tier.description && (
-                        <span className={styles.tierDesc}>{tier.description}</span>
-                      )}
+                      <span className={styles.tierPrice}>{tier.priceByn.toLocaleString("ru-RU")} BYN</span>
+                      {tier.description && <span className={styles.tierDesc}>{tier.description}</span>}
                     </div>
                   ))}
                 </div>
               ) : (
-                <>
+                <div className={styles.singlePrice}>
                   <span className={styles.priceFrom}>от</span>
-                  <span className={styles.price}>
-                    {product.priceByn!.toLocaleString("ru-RU")} BYN
-                  </span>
-                </>
+                  <span className={styles.price}>{price!.toLocaleString("ru-RU")} BYN</span>
+                </div>
               )}
             </div>
           )}
 
+          {/* Specs */}
           {topSpecs.length > 0 && (
             <div className={styles.specsRow}>
               {topSpecs.map((s, i) => (
                 <div key={i} className={styles.specItem}>
                   <span className={styles.specLabel}>
                     {s.label}
-                    {s.sub && (
-                      <span className={styles.specSub}> ({s.sub})</span>
-                    )}
+                    {s.sub && <span className={styles.specSub}> ({s.sub})</span>}
                   </span>
                   <strong className={styles.specValue}>{s.value}</strong>
                 </div>
@@ -128,23 +125,40 @@ export function ProductDetail({
             </div>
           )}
 
-          {/* Delivery badge */}
+          {/* Colors */}
+          {displayColors.length > 0 && (
+            <div className={styles.colors}>
+              <span className={styles.colorsLabel}>Цвета в наличии</span>
+              <div className={styles.swatches}>
+                {displayColors.map((c) => (
+                  <span
+                    key={c.hex}
+                    className={styles.swatch}
+                    style={{ background: c.hex }}
+                    title={c.name}
+                  />
+                ))}
+                {extraColors > 0 && <span className={styles.extraColors}>+{extraColors}</span>}
+              </div>
+            </div>
+          )}
+
           <p className={styles.deliveryNote}>
-            Индивидуальное производство · Срок — по согласованию
+            {MSG.DELIVERY_NOTE}
           </p>
 
           <div className={styles.actions}>
             <Link href="/contacts/" className={styles.ctaPrimary}>
-              Запросить стоимость →
+              {MSG.CTA_REQUEST_COST} →
             </Link>
-            <Link href="/contacts/" className={styles.ctaSecondary}>
-              Запросить каталог
-            </Link>
+            <a href={SITE.telegram} target="_blank" rel="noopener noreferrer" className={styles.ctaSecondary}>
+              {MSG.CTA_WRITE_TELEGRAM}
+            </a>
           </div>
-        </aside>
+        </div>
       </div>
 
-      {/* Tabs section */}
+      {/* Tabs */}
       {hasTabs && (
         <ProductTabs
           sections={product.sections}
@@ -154,7 +168,7 @@ export function ProductDetail({
         />
       )}
 
-      {/* Related products */}
+      {/* Related */}
       {related.length > 0 && (
         <RelatedScroller
           items={related}
@@ -163,8 +177,7 @@ export function ProductDetail({
           ambientSrc={related[0].product.hero.src}
         />
       )}
-      </article>
-    </>
+    </article>
   );
 }
 

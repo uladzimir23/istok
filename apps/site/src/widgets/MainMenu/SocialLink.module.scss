@@ -37,3 +37,10 @@
   inline-size: 1.4rem;
   block-size: 1.4rem;
 }
+
+// Instagram glyph fills the full 24×24 viewBox — optically much larger at
+// the same render size; scale down to match other icons visually.
+.link[data-platform="instagram"] svg {
+  inline-size: 1.2rem;
+  block-size: 1.2rem;
+}

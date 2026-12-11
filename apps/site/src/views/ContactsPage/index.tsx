@@ -57,8 +57,11 @@ export default function ContactsPage() {
           </div>
 
           <div className={styles.infoBlock}>
-            <span className={styles.infoLabel}>Мессенджеры</span>
+            <span className={styles.infoLabel}>Мессенджеры и соцсети</span>
             <div className={styles.messengers}>
+              <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className={styles.messengerBtn}>
+                Instagram
+              </a>
               <a href={SITE.telegram} target="_blank" rel="noopener noreferrer" className={styles.messengerBtn}>
                 Telegram
               </a>

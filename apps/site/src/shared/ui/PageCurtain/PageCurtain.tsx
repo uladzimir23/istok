@@ -30,18 +30,30 @@ export function PageCurtain() {
 
   const navigate = useCallback((href: string) => {
     if (navPending.current) return;
+    // Та же страница — пропускаем анимацию, иначе залипнет на "open"
+    // Нормализуем trailing slash: "/about/" === "/about"
+    const norm = (p: string) => p.split("?")[0].split("#")[0].replace(/\/$/, "") || "/";
+    if (norm(href) === norm(pathname)) return;
+
     navPending.current = true;
     if (timerRef.current) clearTimeout(timerRef.current);
 
-    setPhase("closing");
-    timerRef.current = setTimeout(() => {
-      setPhase("open");
-      router.push(href);
-    }, CLOSE_MS);
-  }, [router]);
+    // "ready" монтирует strips в scaleY(0); после rAF CSS transition запускается
+    setPhase("ready");
+    requestAnimationFrame(() => {
+      setPhase("closing");
+      timerRef.current = setTimeout(() => {
+        setPhase("open");
+        router.push(href);
+      }, CLOSE_MS);
+    });
+  }, [router, pathname]);
 
   useEffect(() => {
     const handle = (e: MouseEvent) => {
+      // Кнопка внутри ссылки (слайдер, accordion и т.п.) — не перехватываем
+      if ((e.target as Element).closest("button, [role='button'], input, select")) return;
+
       const anchor = (e.target as Element).closest("a[href]") as HTMLAnchorElement | null;
       if (!anchor) return;
       const href = anchor.getAttribute("href");

@@ -124,6 +124,16 @@
   transform: scaleY(1);
 }
 
+.navLinkCurrent .navStripe {
+  transform: scaleY(1);
+  opacity: 0.45;
+}
+
+.navLinkCurrent.navLinkActive .navStripe,
+.navLinkCurrent:hover .navStripe {
+  opacity: 1;
+}
+
 .navIndex {
   flex: none;
   font-family: var(--font-mono), ui-monospace, monospace;

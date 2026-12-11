@@ -69,6 +69,7 @@ export const Product = z.object({
   hero: MediaItem,
   priceByn: z.number().int().positive().optional(),
   pricingTiers: z.array(PricingTier).default([]),
+  badge: z.enum(["new", "hit", "order-only"]).optional(),
   published: z.boolean().default(true),
   indexable: z.boolean().default(true),
   updatedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
