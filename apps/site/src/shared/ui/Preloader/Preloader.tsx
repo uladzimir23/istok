@@ -21,6 +21,7 @@ export function Preloader() {
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     if (reduced) {
       delete document.documentElement.dataset.preloading;
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setDone(true);
       return;
     }

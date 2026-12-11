@@ -31,6 +31,7 @@ export function ProductSlider({ gallery, name }: Props) {
   const expandRef = useRef<HTMLButtonElement>(null);
   const closeRef = useLightbox(lightbox, expandRef);
 
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { setMounted(true); }, []);
 
   const { current, leaving, dir, key } = state;
