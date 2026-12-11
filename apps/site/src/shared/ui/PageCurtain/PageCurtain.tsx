@@ -4,9 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { PageStrips, type StripsPhase } from "@/shared/ui/PageStrips";
 
-// closing: полосы перекрывают экран → router.push → opening: полосы уходят
-const CLOSE_MS = 380; // когда достаточно полос перекрыло экран
-const OPEN_MS  = 500; // когда последняя полоса ушла
+// closing: все полосы заполнили экран → open: белый экран → opening: полосы уходят
+// 12 полос × 22ms задержка + 300ms анимация = 542ms; берём 560ms с запасом
+const CLOSE_MS = 560;
+const OPEN_MS  = 560;
 
 export function PageCurtain() {
   const router   = useRouter();

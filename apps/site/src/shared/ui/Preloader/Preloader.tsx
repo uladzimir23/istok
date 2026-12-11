@@ -4,9 +4,10 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { PageStrips, type StripsPhase } from "@/shared/ui/PageStrips";
 
 // Полосы закрываются → hold → полосы открываются → done
-const CLOSE_MS = 380; // все полосы на экране
-const HOLD_MS  = 80;  // пауза в закрытом состоянии
-const OPEN_MS  = 500; // все полосы ушли
+// 12 полос × 22ms задержка + 300ms анимация = 542ms; берём 560ms с запасом
+const CLOSE_MS = 560;
+const HOLD_MS  = 80;
+const OPEN_MS  = 560;
 
 export function Preloader() {
   const [phase, setPhase] = useState<StripsPhase>("closing");
