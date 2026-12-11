@@ -40,7 +40,8 @@ export function ProductCard({ product, href, index }: Props) {
       : product.priceByn;
 
   return (
-    <Link href={href} className={styles.card}>
+    <article className={styles.card}>
+      <Link href={href} className={styles.cardStretch} tabIndex={-1} aria-hidden="true" />
       <div className={styles.imageBox}>
         <CardSlider gallery={product.gallery} name={product.name} />
         {product.badge && (
@@ -55,7 +56,9 @@ export function ProductCard({ product, href, index }: Props) {
       <div className={styles.caption}>
         <div className={styles.titleRow}>
           {num && <span className={styles.num}>{num}</span>}
-          <h3 className={styles.name}>{product.name}</h3>
+          <h3 className={styles.name}>
+            <Link href={href} className={styles.cardLink}>{product.name}</Link>
+          </h3>
         </div>
         {meta && <p className={styles.meta}>{meta}</p>}
         {dimStr && <p className={styles.dim}>{dimStr}</p>}
@@ -78,7 +81,7 @@ export function ProductCard({ product, href, index }: Props) {
           {price ? `от ${price} BYN` : "Цена по запросу"}
         </p>
       </div>
-    </Link>
+    </article>
   );
 }
 

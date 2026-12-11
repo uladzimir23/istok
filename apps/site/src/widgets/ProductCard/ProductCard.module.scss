@@ -4,7 +4,7 @@
 .card {
   display: flex;
   flex-direction: column;
-  text-decoration: none;
+  position: relative;
   color: inherit;
   background: var(--color-background);
   transition:
@@ -16,7 +16,21 @@
   transform: scale(1.006);
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.06);
   z-index: 1;
+}
+
+// Скрытая stretched-link — покрывает всю карточку; интерактивные элементы выше z-index: 1
+.cardStretch {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+// Видимая ссылка в заголовке (h3) — выше stretched overlay
+.cardLink {
   position: relative;
+  z-index: 2;
+  color: inherit;
+  text-decoration: none;
 }
 
 .imageBox {
