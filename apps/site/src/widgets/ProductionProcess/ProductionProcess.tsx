@@ -40,13 +40,14 @@ export function ProductionProcess() {
           </Link>
         </div>
         <div className={styles.heroImg}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={asset("/images/production/hero.jpg")}
-            alt="Производство Исток-мебель"
+          <video
+            src={asset("/videos/production-hero.mp4")}
             className={styles.heroPhoto}
-            loading="lazy"
-            decoding="async"
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden="true"
           />
         </div>
       </div>
