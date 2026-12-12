@@ -7,6 +7,29 @@ import { SectionDivider } from "@/widgets/SectionDivider";
 import { getCategory } from "@/entities/category";
 import { getProductsByCategory } from "@/entities/product";
 
+const PRODUCTION_STEPS = [
+  {
+    video:  "/videos/production-step-02.mp4",
+    poster: "/videos/production-step-02-poster.jpg",
+    image:  "/images/production/step-02.jpg",
+    label:  "Каркас и сборка",
+    meta:   "02",
+    href:   "/about/",
+  },
+  {
+    image: "/images/production/step-03.jpg",
+    label: "Обивка и отделка",
+    meta:  "03",
+    href:  "/about/",
+  },
+  {
+    image: "/images/production/step-04.jpg",
+    label: "Контроль и отгрузка",
+    meta:  "04",
+    href:  "/about/",
+  },
+];
+
 const SLUG = "kresla";
 
 export const metadata = {
@@ -49,6 +72,10 @@ export default function KreslaPage() {
       <CategoryListing products={products} baseHref={`/${SLUG}/`} />
       <SectionDivider />
       <ProductionProcess />
+      <TriptychShowcase
+        eyebrow="Производственный процесс"
+        panels={PRODUCTION_STEPS}
+      />
     </PageShell>
   );
 }

@@ -8,6 +8,8 @@ import styles from "./TriptychShowcase.module.scss";
 
 export interface TriptychPanel {
   image: string;
+  video?: string;
+  poster?: string;
   label: string;
   meta?: string;
   href: string;
@@ -62,15 +64,30 @@ export function TriptychShowcase({ eyebrow, title, description, cta, panels }: P
               onMouseEnter={() => setHoveredIdx(i)}
               onMouseLeave={() => setHoveredIdx(null)}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={asset(p.image)}
-                alt=""
-                aria-hidden="true"
-                className={styles.panelImg}
-                loading="lazy"
-                decoding="async"
-              />
+              {p.video ? (
+                <video
+                  className={styles.panelImg}
+                  poster={p.poster ? asset(p.poster) : undefined}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  aria-hidden="true"
+                >
+                  <source src={asset(p.video.replace(/\.mp4$/, ".webm"))} type="video/webm" />
+                  <source src={asset(p.video)} type="video/mp4" />
+                </video>
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={asset(p.image)}
+                  alt=""
+                  aria-hidden="true"
+                  className={styles.panelImg}
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
               <div className={styles.panelScrim} />
               <div className={styles.panelContent}>
                 <div className={styles.panelText}>
