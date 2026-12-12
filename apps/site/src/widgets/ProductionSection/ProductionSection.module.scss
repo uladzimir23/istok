@@ -122,6 +122,10 @@
   inset-inline: 0;
   z-index: 2;
   padding: var(--space-lg);
+
+  @include respond-to("lg") {
+    padding-inline-start: calc(var(--space-lg) + 40px);
+  }
 }
 
 // ── Строка из 3 шагов (flex-диагонали как в TriptychShowcase) ─────────────────
@@ -154,13 +158,13 @@
 
     &:first-child {
       // Только правый скос — левый уже задаёт .panels clip-path
-      clip-path: polygon(0 0, 100% 0, calc(100% - 56px) 100%, 0 100%);
-      margin-inline-end: -56px;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 28px) 100%, 0 100%);
+      margin-inline-end: -28px;
     }
 
     &:nth-child(2) {
-      clip-path: polygon(0 0, 100% 0, calc(100% - 56px) 100%, 0 100%);
-      margin-inline-end: -56px;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 28px) 100%, 0 100%);
+      margin-inline-end: -28px;
     }
 
     &:last-child {
@@ -206,7 +210,7 @@
   padding: var(--space-lg);
 
   @include respond-to("lg") {
-    padding-inline-end: calc(var(--space-lg) + 56px + 8px);
+    padding-inline-end: calc(var(--space-lg) + 28px + 8px);
   }
 }
 
