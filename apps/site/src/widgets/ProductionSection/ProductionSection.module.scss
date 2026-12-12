@@ -1,0 +1,250 @@
+@use "packages/design-system/mixins" as *;
+
+// ── Shell ─────────────────────────────────────────────────────────────────────
+.section {
+  border-block: 1px solid var(--color-border-hairline);
+  overflow: hidden;
+}
+
+// ── Outer grid: текст (36%) + панели (1fr) ────────────────────────────────────
+.inner {
+  display: grid;
+  grid-template-columns: 1fr;
+
+  @include respond-to("lg") {
+    grid-template-columns: clamp(300px, 36%, 480px) 1fr;
+    block-size: 720px;
+  }
+}
+
+// ── Текстовый блок ────────────────────────────────────────────────────────────
+.lead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  justify-content: center;
+  padding: var(--space-section) var(--space-xl);
+  border-block-end: 1px solid var(--color-border-hairline);
+
+  @include respond-to("lg") {
+    border-block-end: 0;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: var(--text-xs);
+  font-weight: var(--primitive-weight-semibold);
+  color: var(--color-foreground-muted);
+}
+
+.dot {
+  display: block;
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  flex-shrink: 0;
+  background: var(--color-accent);
+  border-radius: 50%;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 1rem + 4vw, 3.75rem);
+  font-weight: var(--primitive-weight-bold);
+  letter-spacing: -0.025em;
+  line-height: 1.0;
+  text-transform: uppercase;
+}
+
+.lede {
+  margin: 0;
+  font-size: var(--text-base);
+  color: var(--color-foreground-muted);
+  line-height: var(--primitive-leading-relaxed);
+  max-inline-size: 38ch;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  margin-block-start: var(--space-sm);
+  text-decoration: none;
+  font-weight: var(--primitive-weight-semibold);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-foreground);
+  border-block-end: 1px solid var(--color-border-strong);
+  padding-block-end: 3px;
+  transition: color 220ms var(--ease-out), border-color 220ms var(--ease-out);
+
+  &:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+}
+
+// ── Правая колонка: flex-column (большая + шаги) ──────────────────────────────
+.panels {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+}
+
+// ── Большая панель (hero-видео, диагональный скос слева) ──────────────────────
+.largePanel {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  min-block-size: 300px;
+
+  @include respond-to("lg") {
+    min-block-size: unset;
+    // Диагональный скос: левый край идёт от (56px, 0) до (0, 100%)
+    clip-path: polygon(56px 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+.largePanelContent {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: 2;
+  padding: var(--space-lg) var(--space-lg);
+
+  @include respond-to("lg") {
+    padding-inline-start: calc(var(--space-lg) + 56px); // компенсация скоса
+  }
+}
+
+// ── Строка из 3 шагов (flex-диагонали как в TriptychShowcase) ─────────────────
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  flex-shrink: 0;
+  block-size: 280px;
+  border-block-start: 1px solid var(--color-border-hairline);
+
+  @include respond-to("lg") {
+    display: flex;
+    block-size: 240px;
+  }
+}
+
+.step {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  text-decoration: none;
+  color: #fff;
+
+  @include respond-to("lg") {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    transition: flex-grow 440ms cubic-bezier(0.22, 1, 0.36, 1);
+
+    &:first-child {
+      clip-path: polygon(56px 0, 100% 0, calc(100% - 56px) 100%, 0 100%);
+      margin-inline-end: -56px;
+    }
+
+    &:nth-child(2) {
+      clip-path: polygon(0 0, 100% 0, calc(100% - 56px) 100%, 0 100%);
+      margin-inline-end: -56px;
+    }
+
+    &:last-child {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+
+  &:hover .media {
+    transform: scale(1.06);
+  }
+}
+
+// ── Общие стили медиа и оверлеев ──────────────────────────────────────────────
+.media {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease-out);
+  will-change: transform;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgb(0 0 0 / 0.78) 0%,
+    rgb(0 0 0 / 0.30) 25%,
+    rgb(0 0 0 / 0.0) 50%
+  );
+}
+
+.panelContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  inline-size: 100%;
+  padding: var(--space-lg);
+
+  @include respond-to("lg") {
+    padding-inline-end: calc(var(--space-lg) + 56px + 8px);
+  }
+}
+
+.panelText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.panelLabel {
+  font-size: var(--text-base);
+  font-weight: var(--primitive-weight-bold);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.panelMeta {
+  font-size: var(--text-sm);
+  color: rgb(255 255 255 / 0.65);
+  font-weight: var(--primitive-weight-medium, 500);
+  letter-spacing: 0.04em;
+}
+
+.panelArrow {
+  flex-shrink: 0;
+  color: #fff;
+  opacity: 0.75;
+  transition: opacity 220ms ease, transform 220ms var(--ease-out);
+
+  .step:hover & {
+    opacity: 1;
+    transform: translate(3px, -3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media { transition: none; }
+  .panelArrow { transition: none; }
+  .step { transition: none; }
+}
