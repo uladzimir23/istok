@@ -7,10 +7,11 @@ interface Step {
   num: string;
   title: string;
   image: string;
+  video?: string;
 }
 
 const STEPS: Step[] = [
-  { num: "01", title: "Заготовка\nи обработка", image: "/images/production/step-01.jpg" },
+  { num: "01", title: "Заготовка\nи обработка", image: "/images/production/step-01.jpg", video: "/videos/production-step-01.mp4" },
   { num: "02", title: "Каркас\nи сборка",       image: "/images/production/step-02.jpg" },
   { num: "03", title: "Обивка\nи отделка",       image: "/images/production/step-03.jpg" },
   { num: "04", title: "Контроль\nи отгрузка",    image: "/images/production/step-04.jpg" },
@@ -66,15 +67,27 @@ export function ProductionProcess() {
                 <span className={styles.stepTitle}>{s.title}</span>
               </div>
               <div className={styles.stepImg}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={asset(s.image)}
-                  alt=""
-                  aria-hidden="true"
-                  className={styles.stepPhoto}
-                  loading="lazy"
-                  decoding="async"
-                />
+                {s.video ? (
+                  <video
+                    src={asset(s.video)}
+                    className={styles.stepPhoto}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    aria-hidden="true"
+                  />
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={asset(s.image)}
+                    alt=""
+                    aria-hidden="true"
+                    className={styles.stepPhoto}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
               </div>
             </li>
           ))}
