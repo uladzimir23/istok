@@ -12,10 +12,14 @@ interface Step {
 
 const STEPS: Step[] = [
   { num: "01", title: "Заготовка\nи обработка", image: "/images/production/step-01.jpg", video: "/videos/production-step-01.mp4" },
-  { num: "02", title: "Каркас\nи сборка",       image: "/images/production/step-02.jpg" },
+  { num: "02", title: "Каркас\nи сборка",       image: "/images/production/step-02.jpg", video: "/videos/production-step-02.mp4" },
   { num: "03", title: "Обивка\nи отделка",       image: "/images/production/step-03.jpg" },
   { num: "04", title: "Контроль\nи отгрузка",    image: "/images/production/step-04.jpg" },
 ];
+
+function mp4ToWebm(src: string) {
+  return src.replace(/\.mp4$/, ".webm");
+}
 
 export function ProductionProcess() {
   return (
@@ -41,15 +45,10 @@ export function ProductionProcess() {
           </Link>
         </div>
         <div className={styles.heroImg}>
-          <video
-            src={asset("/videos/production-hero.mp4")}
-            className={styles.heroPhoto}
-            autoPlay
-            muted
-            loop
-            playsInline
-            aria-hidden="true"
-          />
+          <video className={styles.heroPhoto} autoPlay muted loop playsInline aria-hidden="true">
+            <source src={asset("/videos/production-hero.webm")} type="video/webm" />
+            <source src={asset("/videos/production-hero.mp4")}  type="video/mp4" />
+          </video>
         </div>
       </div>
 
@@ -68,15 +67,10 @@ export function ProductionProcess() {
               </div>
               <div className={styles.stepImg}>
                 {s.video ? (
-                  <video
-                    src={asset(s.video)}
-                    className={styles.stepPhoto}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    aria-hidden="true"
-                  />
+                  <video className={styles.stepPhoto} autoPlay muted loop playsInline aria-hidden="true">
+                    <source src={asset(mp4ToWebm(s.video))} type="video/webm" />
+                    <source src={asset(s.video)} type="video/mp4" />
+                  </video>
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
