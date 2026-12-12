@@ -18,7 +18,7 @@ const STEPS: Step[] = [
     video: "/videos/production-step-02.mp4",
     poster: "/videos/production-step-02-poster.jpg",
   },
-  { num: "03", title: "Обивка и отделка",    image: "/images/production/step-03.jpg" },
+  { num: "03", title: "Обивка и отделка",    image: "/images/production/step-03.jpg", video: "/videos/production-step-03.mp4", poster: "/videos/production-step-03-poster.jpg" },
   { num: "04", title: "Контроль и отгрузка", image: "/images/production/step-04.jpg" },
 ];
 
