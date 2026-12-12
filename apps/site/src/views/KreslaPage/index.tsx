@@ -75,6 +75,7 @@ export default function KreslaPage() {
       <TriptychShowcase
         eyebrow="Производственный процесс"
         panels={PRODUCTION_STEPS}
+        compact
       />
     </PageShell>
   );

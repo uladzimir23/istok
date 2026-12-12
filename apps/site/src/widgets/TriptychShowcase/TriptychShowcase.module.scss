@@ -24,6 +24,26 @@
   }
 }
 
+.innerCompact {
+  @include respond-to("lg") {
+    block-size: 320px;
+  }
+}
+
+.innerCompact .panels {
+  @include respond-to("sm") {
+    min-block-size: 200px;
+  }
+}
+
+.innerCompact .panel {
+  min-block-size: 180px;
+
+  @include respond-to("lg") {
+    min-block-size: unset;
+  }
+}
+
 @keyframes triptychIn {
   from { opacity: 0; transform: translateY(0.75rem); }
   to   { opacity: 1; transform: translateY(0); }

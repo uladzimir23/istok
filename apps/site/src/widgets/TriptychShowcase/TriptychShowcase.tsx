@@ -21,15 +21,21 @@ interface Props {
   description?: string;
   cta?: { label: string; href: string };
   panels: TriptychPanel[];
+  compact?: boolean;
 }
 
-export function TriptychShowcase({ eyebrow, title, description, cta, panels }: Props) {
+export function TriptychShowcase({ eyebrow, title, description, cta, panels, compact }: Props) {
   const hasLead = Boolean(eyebrow || title || description || cta);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
+  const innerCls = [
+    hasLead ? styles.inner : styles.innerFull,
+    compact ? styles.innerCompact : "",
+  ].filter(Boolean).join(" ");
+
   return (
     <section className={styles.section}>
-      <div className={`${styles.inner} ${hasLead ? "" : styles.innerFull}`}>
+      <div className={innerCls}>
         {hasLead && (
           <div className={styles.lead}>
             {eyebrow && (
