@@ -22,15 +22,17 @@ interface Props {
   cta?: { label: string; href: string };
   panels: TriptychPanel[];
   compact?: boolean;
+  straight?: boolean;
 }
 
-export function TriptychShowcase({ eyebrow, title, description, cta, panels, compact }: Props) {
+export function TriptychShowcase({ eyebrow, title, description, cta, panels, compact, straight }: Props) {
   const hasLead = Boolean(eyebrow || title || description || cta);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   const innerCls = [
     hasLead ? styles.inner : styles.innerFull,
-    compact ? styles.innerCompact : "",
+    compact  ? styles.innerCompact  : "",
+    straight ? styles.innerStraight : "",
   ].filter(Boolean).join(" ");
 
   return (

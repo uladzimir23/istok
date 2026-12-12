@@ -153,6 +153,24 @@
   .cta svg { transition: none; }
 }
 
+// ── Straight (no diagonal cuts) ──────────────────────────────────────────────
+.innerStraight .panel {
+  @include respond-to("lg") {
+    clip-path: none;
+    margin-inline-end: 0;
+
+    &:not(:last-child) {
+      border-inline-end: 1px solid rgb(255 255 255 / 0.12);
+    }
+  }
+}
+
+.innerStraight .panelContent {
+  @include respond-to("lg") {
+    padding-inline-end: var(--space-lg);
+  }
+}
+
 // ── Photo panels ──────────────────────────────────────────────────────────────
 .panels {
   display: grid;

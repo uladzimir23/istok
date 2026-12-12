@@ -76,6 +76,7 @@ export default function KreslaPage() {
         eyebrow="Производственный процесс"
         panels={PRODUCTION_STEPS}
         compact
+        straight
       />
     </PageShell>
   );
