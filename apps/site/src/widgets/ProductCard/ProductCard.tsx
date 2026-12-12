@@ -41,19 +41,21 @@ export function ProductCard({ product, href, index }: Props) {
 
   return (
     <article className={styles.card}>
-      <Link href={href} className={styles.cardStretch} tabIndex={-1} aria-hidden="true" />
-      <div className={styles.imageBox}>
-        <CardSlider gallery={product.gallery} name={product.name} />
-        {product.badge && (
-          <span className={styles.badge} data-badge={product.badge} aria-label={BADGE_LABELS[product.badge]}>
-            {BADGE_LABELS[product.badge]}
+      <Link href={href} className={styles.imageLink} tabIndex={-1} aria-hidden="true">
+        <div className={styles.imageBox}>
+          <CardSlider gallery={product.gallery} name={product.name} />
+          {product.badge && (
+            <span className={styles.badge} data-badge={product.badge} aria-label={BADGE_LABELS[product.badge]}>
+              {BADGE_LABELS[product.badge]}
+            </span>
+          )}
+          <span className={styles.cta} aria-hidden="true">
+            {MSG.CTA_REQUEST_QUOTE} →
           </span>
-        )}
-        <span className={styles.cta} aria-hidden="true">
-          {MSG.CTA_REQUEST_QUOTE} →
-        </span>
-      </div>
+        </div>
+      </Link>
       <div className={styles.caption}>
+        <Link href={href} className={styles.cardStretch} tabIndex={-1} aria-hidden="true" />
         <div className={styles.titleRow}>
           {num && <span className={styles.num}>{num}</span>}
           <h3 className={styles.name}>

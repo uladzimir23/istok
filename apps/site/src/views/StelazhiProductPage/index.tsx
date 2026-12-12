@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PageShellServer as PageShell } from "@/shared/ui/PageShell";
 import { ProductDetail } from "@/widgets/ProductDetail";
+import { TriptychShowcase } from "@/widgets/TriptychShowcase";
 import { getCabinetBySubAndSlug, getCabinetsBySub } from "@/entities/product";
 
 interface Params { slug: string; }
@@ -36,6 +37,16 @@ export default async function StelazhPage({
         categoryLabel="Все стеллажи"
         eyebrow="Корпусная мебель"
         related={related}
+      />
+      <TriptychShowcase
+        eyebrow="Материалы и цвета"
+        description="Актуальные декоры на берёзовом и ЛДСП-основании. Подберём цвет и фактуру под интерьер."
+        cta={{ label: "Подобрать материал", href: "/contacts/" }}
+        panels={[
+          { image: "/images/materials/oak-sonoma.jpg",  label: "Дуб сонома",    meta: "Древесная фактура в современном исполнении", href: "/contacts/" },
+          { image: "/images/materials/white-matte.jpg", label: "Белый матовый", meta: "Универсальное решение для светлых интерьеров", href: "/contacts/" },
+          { image: "/images/materials/anthracite.jpg",  label: "Антрацит",      meta: "Выразительный акцент для современных пространств", href: "/contacts/" },
+        ]}
       />
     </PageShell>
   );

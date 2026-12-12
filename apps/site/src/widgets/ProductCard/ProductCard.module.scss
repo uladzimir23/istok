@@ -18,7 +18,12 @@
   z-index: 1;
 }
 
-// Скрытая stretched-link — покрывает всю карточку; интерактивные элементы выше z-index: 1
+// Ссылка-обёртка для области фото — не имеет stacking context, кнопки галереи выше в DOM
+.imageLink {
+  display: block;
+}
+
+// Скрытая stretched-link внутри .caption — покрывает только блок с мета-данными
 .cardStretch {
   position: absolute;
   inset: 0;
@@ -207,6 +212,7 @@
 .slideExitRight  { animation: slideOutToRight  0.32s var(--ease-out) both; }
 
 .caption {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.2rem;

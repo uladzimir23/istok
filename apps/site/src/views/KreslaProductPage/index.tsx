@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PageShellServer as PageShell } from "@/shared/ui/PageShell";
 import { ProductDetail } from "@/widgets/ProductDetail";
+import { TriptychShowcase } from "@/widgets/TriptychShowcase";
 import { getProductBySlug, getProductsByCategory } from "@/entities/product";
 
 interface Params { slug: string; }
@@ -38,6 +39,16 @@ export default async function KresloPage({
         categoryLabel="Все кресла"
         eyebrow="B2B / Госзаказ"
         related={related}
+      />
+      <TriptychShowcase
+        eyebrow="Материалы и отделка"
+        description="Широкий выбор обивочных материалов, цветов и вариантов подлокотников. Подберём решение под ваш проект и бюджет."
+        cta={{ label: "Подобрать комплектацию", href: "/contacts/" }}
+        panels={[
+          { image: "/images/materials/velvet-flock.jpg",  label: "Велюр и флок",    meta: "10+ цветов",             href: "/kresla/"   },
+          { image: "/images/materials/armrest-wood.jpg",  label: "Подлокотники",    meta: "Дерево, пластик, металл", href: "/kresla/"   },
+          { image: "/images/categories/chairs.jpg",       label: "Комплектация",    meta: "Нумерация, откидное сиденье", href: "/goszakaz/" },
+        ]}
       />
     </PageShell>
   );
