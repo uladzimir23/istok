@@ -81,6 +81,7 @@ export function TriptychShowcase({ eyebrow, title, description, cta, panels, com
                   loop
                   playsInline
                   aria-hidden="true"
+                  suppressHydrationWarning
                 >
                   <source src={asset(p.video.replace(/\.mp4$/, ".webm"))} type="video/webm" />
                   <source src={asset(p.video)} type="video/mp4" />
