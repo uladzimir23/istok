@@ -1,5 +1,6 @@
 import { Reveal } from "@/shared/ui/Reveal";
 import { CountUp } from "@/shared/ui/CountUp";
+import { BrandStripes } from "@/shared/ui/BrandStripes";
 import { asset } from "@/shared/lib/assetPath";
 import styles from "./GovClients.module.scss";
 
@@ -70,6 +71,7 @@ export function GovClients() {
         {STATS.map((s, i) => (
           <Reveal key={s.label} delay={i * 80}>
             <li className={styles.statItem}>
+              <BrandStripes variant="muted" size="sm" className={styles.statDecor} />
               <span className={styles.statValue}>
                 {s.value !== undefined
                   ? <CountUp to={s.value} duration={1100} suffix={s.suffix} />

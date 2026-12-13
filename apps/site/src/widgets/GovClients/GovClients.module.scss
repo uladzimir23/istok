@@ -99,6 +99,11 @@
   box-sizing: border-box;
 }
 
+.statDecor {
+  margin-block-end: var(--space-xs);
+  opacity: 0.55;
+}
+
 .statValue {
   font-size: clamp(2.5rem, 1.5rem + 4vw, 5rem);
   font-weight: var(--primitive-weight-bold);

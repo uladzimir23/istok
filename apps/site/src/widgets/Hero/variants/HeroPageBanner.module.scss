@@ -34,6 +34,16 @@
   );
 }
 
+// ── Декоративный corner-элемент ───────────────────────────────────────────────
+.decor {
+  position: absolute;
+  inset-block-end: var(--space-2xl);
+  inset-inline-end: var(--space-2xl);
+  z-index: 2;
+  color: rgb(255 255 255 / 0.14);
+  pointer-events: none;
+}
+
 // ── Content grid — mirrors PageHeader .inner ──────────────────────────────────
 
 .inner {

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { asset } from "@/shared/lib/assetPath";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
+import { BrandStripes } from "@/shared/ui/BrandStripes";
 import styles from "./HeroPageBanner.module.scss";
 
 function DownloadIcon() {
@@ -36,6 +37,7 @@ export function HeroPageBanner() {
       </video>
       <div className={styles.scrim} aria-hidden="true" />
 
+      <BrandStripes variant="accent" size={110} className={styles.decor} />
       <div className={styles.inner}>
         <div className={styles.left}>
           <p className={styles.eyebrow}>

@@ -107,6 +107,11 @@
   gap: var(--space-md);
 }
 
+.decor {
+  align-self: flex-start;
+  margin-block-end: var(--space-sm);
+}
+
 // Primary CTA — dark fill, slide-in accent hover
 .primary {
   position: relative;

@@ -63,6 +63,11 @@
   }
 }
 
+.leadDecor {
+  margin-block-start: auto;
+  padding-block-start: var(--space-lg);
+}
+
 .eyebrow {
   display: inline-flex;
   align-items: center;
