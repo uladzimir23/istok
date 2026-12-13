@@ -1,0 +1,1 @@
+export { BrandStripes } from "./BrandStripes";

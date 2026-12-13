@@ -1,0 +1,9 @@
+.root {
+  display: block;
+  flex-shrink: 0;
+}
+
+.accent   { color: var(--color-accent); }
+.muted    { color: var(--color-border-strong); }
+.ghost    { color: color-mix(in srgb, var(--color-foreground) 10%, transparent); }
+.gradient { /* цвет управляется SVG-градиентом */ }
