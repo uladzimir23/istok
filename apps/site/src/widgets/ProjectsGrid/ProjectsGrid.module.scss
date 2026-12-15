@@ -52,7 +52,7 @@
 
 .title {
   margin: 0;
-  font-size: var(--text-stat);
+  font-size: var(--text-section-heading);
   font-weight: var(--primitive-weight-bold);
   letter-spacing: -0.025em;
   line-height: 1;
@@ -80,7 +80,7 @@
 
 .count {
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: clamp(3rem, 6vw, 5rem);
+  font-size: var(--text-stat);
   font-weight: var(--primitive-weight-bold);
   color: var(--color-accent);
   letter-spacing: -0.04em;
