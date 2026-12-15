@@ -252,6 +252,7 @@
     --text-7xl: clamp(3.25rem, 2.25rem + 5vw, 6rem);
     // Semantic section heading scale — fluid h2 for widget-level titles.
     // Use these instead of ad-hoc clamp() in widget SCSS.
+    --text-page-heading:       clamp(2rem, 1rem + 3.5vw, 4rem);        // h1 уровень страниц (PageHeader, HeroPageBanner)
     --text-section-heading:    clamp(1.75rem, 1rem + 3.5vw, 3.25rem);  // primary h2 (FAQ, Catalog, ProjectsTeaser…)
     --text-section-heading-sm: clamp(1.375rem, 0.75rem + 2vw, 2.25rem); // compact/dense sections (Certificates, Goszakaz…)
     --text-stat:               clamp(2rem, 1.2rem + 3.5vw, 4rem);    // large numeric counters (AboutStrip, GovClients nums)
