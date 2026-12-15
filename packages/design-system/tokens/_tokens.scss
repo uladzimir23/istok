@@ -416,6 +416,11 @@
     --color-accent-text: #1f5fb8; // ≥4.5:1 on white
     --color-on-accent: #ffffff;
 
+    // Тёмно-синий для «тёмных» кнопок (вместо foreground/black).
+    // Вычисляется из акцента — остаётся «нашим» синим, но насыщенным и глубоким.
+    --color-btn-dark: color-mix(in oklch, var(--color-accent) 62%, #000);
+    --color-btn-dark-hover: color-mix(in oklch, var(--color-accent) 74%, #000);
+
     // Second accent — scarlet («алые паруса»). Used sparingly: Lora-italic
     // accent words. Bright variant is theme-independent (italic over the hero).
     --color-accent-2: #e01e2b;

@@ -9,7 +9,7 @@
 }
 
 .marquee {
-  background: var(--color-foreground);
+  background: var(--color-btn-dark);
   color: var(--color-on-primary);
   overflow: hidden;
   padding-block: var(--space-sm);
@@ -179,7 +179,7 @@
     color var(--duration-base) var(--ease-out);
 
   &:hover {
-    background: var(--color-foreground);
+    background: var(--color-btn-dark);
     color: var(--color-on-primary);
 
     .stripNote { color: rgb(255 255 255 / 0.7); }

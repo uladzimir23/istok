@@ -91,7 +91,7 @@
   pointer-events: none;
 
   &[data-badge="new"]        { background: var(--color-accent); color: #fff; }
-  &[data-badge="hit"]        { background: var(--color-foreground); color: var(--color-background); }
+  &[data-badge="hit"]        { background: var(--color-btn-dark); color: var(--color-background); }
   &[data-badge="order-only"] { background: rgb(0 0 0 / 0.52); color: #fff; }
 }
 
@@ -101,7 +101,7 @@
   inset-block-end: var(--space-md);
   z-index: 2;
   padding: 0.3rem 0.75rem;
-  background: var(--color-foreground);
+  background: var(--color-btn-dark);
   color: var(--color-background);
   font-size: var(--text-xs);
   font-weight: var(--primitive-weight-semibold);

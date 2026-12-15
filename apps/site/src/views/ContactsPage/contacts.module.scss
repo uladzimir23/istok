@@ -110,7 +110,7 @@
   transition: background 220ms ease, color 220ms ease, border-color 220ms ease;
 
   &:hover {
-    background: var(--color-foreground);
+    background: var(--color-btn-dark);
     color: var(--color-background);
     border-color: var(--color-foreground);
   }

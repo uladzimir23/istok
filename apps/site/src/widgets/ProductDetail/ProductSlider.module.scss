@@ -229,7 +229,7 @@
   cursor: pointer;
   transition: background 220ms ease, color 220ms ease;
 
-  &:hover { background: var(--color-foreground); color: var(--color-background); }
+  &:hover { background: var(--color-btn-dark); color: var(--color-background); }
 }
 
 .lbNav {
@@ -276,6 +276,6 @@
 
 .lbDotActive {
   opacity: 1;
-  background: var(--color-foreground);
+  background: var(--color-btn-dark);
   transform: scale(1.33);
 }
