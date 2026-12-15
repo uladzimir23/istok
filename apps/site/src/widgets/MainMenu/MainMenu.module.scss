@@ -137,8 +137,8 @@
 .navIndex {
   flex: none;
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: var(--text-xs);
+  font-weight: var(--primitive-weight-semibold);
   letter-spacing: 0.1em;
   color: var(--on-media-accent);
   transition: color var(--duration-base) var(--ease-out);
@@ -192,7 +192,7 @@
   border: 0;
   font-family: inherit;
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: var(--primitive-weight-semibold);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
@@ -224,8 +224,8 @@
 
 .previewEyebrow {
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  font-weight: 600;
+  font-size: var(--eyebrow-size);
+  font-weight: var(--primitive-weight-semibold);
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--on-media-accent);
@@ -250,8 +250,8 @@
   color: var(--on-media);
   text-decoration: none;
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  font-weight: 600;
+  font-size: var(--eyebrow-size);
+  font-weight: var(--primitive-weight-semibold);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   overflow: hidden;
@@ -325,8 +325,8 @@
 
 .priceVal {
   font-family: var(--font-mono), monospace;
-  font-size: 0.6875rem;
-  font-weight: 600;
+  font-size: var(--eyebrow-size);
+  font-weight: var(--primitive-weight-semibold);
   color: var(--on-media-muted);
   white-space: nowrap;
   font-feature-settings: "tnum", "lnum";
@@ -359,7 +359,7 @@
   text-decoration: none;
   font-family: var(--font-mono), monospace;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: var(--primitive-weight-semibold);
   letter-spacing: 0.04em;
   transition: color var(--duration-base) var(--ease-out);
 

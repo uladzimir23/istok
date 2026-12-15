@@ -190,7 +190,7 @@
 
 .monogram {
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
+  font-size: var(--eyebrow-size);
   font-weight: var(--primitive-weight-bold);
   letter-spacing: 0.14em;
   text-transform: uppercase;

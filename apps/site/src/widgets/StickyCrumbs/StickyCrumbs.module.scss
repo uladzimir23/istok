@@ -74,7 +74,7 @@
 
 .current {
   color: var(--color-foreground);
-  font-weight: 600;
+  font-weight: var(--primitive-weight-semibold);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

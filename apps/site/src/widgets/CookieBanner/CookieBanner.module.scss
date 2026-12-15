@@ -24,7 +24,7 @@
   padding-block: var(--space-md);
   padding-inline: var(--space-xl);
 
-  @media (max-width: 640px) {
+  @include respond-below("sm") {
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-md);

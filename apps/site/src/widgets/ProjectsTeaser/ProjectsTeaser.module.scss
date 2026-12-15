@@ -280,13 +280,13 @@
 }
 
 .counterSep {
-  font-size: 1.25rem;
+  font-size: var(--text-xl);
   color: var(--color-foreground-faint, var(--color-border-strong));
   font-weight: var(--primitive-weight-medium);
 }
 
 .counterTotal {
-  font-size: 1.25rem;
+  font-size: var(--text-xl);
   color: var(--color-foreground-muted);
   font-weight: var(--primitive-weight-semibold);
   letter-spacing: 0.04em;

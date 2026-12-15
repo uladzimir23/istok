@@ -1,3 +1,5 @@
+@use "packages/design-system/mixins" as *;
+
 .strips {
   position: fixed;
   inset: 0;
@@ -69,12 +71,12 @@
 // Mobile: 5 полос, планшет: 8, десктоп: 12 (все)
 .strip:nth-child(n + 6)  { display: none; }
 
-@media (min-width: 640px) {
+@include respond-to("sm") {
   .strip:nth-child(n + 6) { display: block; }
   .strip:nth-child(n + 9) { display: none; }
 }
 
-@media (min-width: 1024px) {
+@include respond-to("lg") {
   .strip:nth-child(n + 9) { display: block; }
 }
 
