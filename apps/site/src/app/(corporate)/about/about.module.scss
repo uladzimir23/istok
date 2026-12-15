@@ -24,7 +24,7 @@
 
 .statNum {
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: clamp(2.5rem, 4vw, 3.75rem);
+  font-size: var(--text-stat);
   font-weight: var(--primitive-weight-bold);
   color: var(--color-accent);
   letter-spacing: -0.04em;
@@ -164,7 +164,7 @@
 .productionTitle {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 1rem + 2vw, 3rem);
+  font-size: var(--text-section-heading-sm);
   font-weight: var(--primitive-weight-bold);
   line-height: 1;
   letter-spacing: -0.02em;

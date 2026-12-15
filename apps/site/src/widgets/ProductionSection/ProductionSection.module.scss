@@ -54,7 +54,7 @@
 .title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(2rem, 1rem + 4vw, 3.75rem);
+  font-size: var(--text-section-heading);
   font-weight: var(--primitive-weight-bold);
   letter-spacing: -0.025em;
   line-height: 1.0;

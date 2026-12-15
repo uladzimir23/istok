@@ -45,7 +45,7 @@
 .title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 1rem + 3vw, 3rem);
+  font-size: var(--text-section-heading);
   font-weight: var(--primitive-weight-bold);
   letter-spacing: -0.025em;
   line-height: 1.1;
@@ -105,7 +105,7 @@
 }
 
 .statValue {
-  font-size: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+  font-size: var(--text-stat);
   font-weight: var(--primitive-weight-bold);
   letter-spacing: -0.04em;
   line-height: 1;
