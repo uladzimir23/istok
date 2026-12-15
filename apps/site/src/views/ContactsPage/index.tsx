@@ -15,7 +15,7 @@ export default function ContactsPage() {
     <PageShell crumbs={[{ label: "Контакты" }]}>
       <PageHeader
         eyebrow="Контакты"
-        title="Связаться с фабрикой"
+        title={<>Связаться<br/>с фабрикой</>}
         description="Напишите менеджеру или позвоните — ответим в рабочее время (пн–пт, 8:00–17:00)."
       />
 

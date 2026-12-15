@@ -36,7 +36,7 @@ export default function KatalogPage() {
     <PageShell crumbs={[{ label: "Каталог" }]}>
       <HeroAurora
         eyebrow="Исток-мебель"
-        title="Каталог продукции"
+        title={<>Каталог<br/>продукции</>}
         description="Театральные кресла, корпусная мебель и мебель для спальни — производство в Беларуси."
         tabs={tabs}
         tabsEyebrow="Категория"

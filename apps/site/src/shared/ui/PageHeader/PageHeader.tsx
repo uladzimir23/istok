@@ -1,3 +1,4 @@
+import React from "react";
 import Link from "next/link";
 import { CategoryNav } from "@/widgets/CategoryNav";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
@@ -20,7 +21,7 @@ interface Tab {
 
 interface Props {
   eyebrow?: string;
-  title: string;
+  title: React.ReactNode;
   description?: string;
   cta?: { label: string; href: string };
   pdf?: string;

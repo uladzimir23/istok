@@ -65,7 +65,7 @@ export default function AboutPage() {
     <PageShell crumbs={[{ label: "О фабрике" }]}>
       <HeroAurora
         eyebrow="О компании"
-        title="«Исток-мебель» — производство в Березино"
+        title={<>«Исток-мебель» —<br/>производство в Березино</>}
         description="Работаем с 2001 года. Театральные кресла для B2B / госзаказа, корпусная мебель и мебель для спальни."
         cta={{ label: "Связаться с нами", href: "/contacts/" }}
       />

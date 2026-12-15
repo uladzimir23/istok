@@ -20,7 +20,7 @@ export default function KreslaPage() {
   const products = getProductsByCategory("chairs");
   return (
     <PageShell crumbs={[{ label: "Кресла" }]}>
-      <HeroAurora eyebrow={cat.eyebrow} title={cat.title} description={cat.description} cta={{ label: "Запросить", href: "/contacts/" }} pdf="/documents/catalogs/kresla.pdf" />
+      <HeroAurora eyebrow={cat.eyebrow} title={<>Театральные и зрительские<br/>кресла</>} description={cat.description} cta={{ label: "Запросить", href: "/contacts/" }} pdf="/documents/catalogs/kresla.pdf" />
       <TriptychShowcase
         eyebrow="Материалы и отделка"
         description="Широкий выбор обивочных материалов, цветов и вариантов подлокотников. Подберём решение под ваш проект и бюджет."

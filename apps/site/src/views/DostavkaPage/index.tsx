@@ -66,7 +66,7 @@ export default function DostavkaPage() {
     <PageShell crumbs={[{ label: "Доставка и оплата" }]}>
       <PageHeader
         eyebrow="Логистика"
-        title="Доставка и оплата"
+        title={<>Доставка<br/>и оплата</>}
         description="Возим по всей Беларуси и в страны СНГ. Сборка и монтаж по согласованию. Работаем с физлицами, юрлицами и по госзаказу."
       />
 

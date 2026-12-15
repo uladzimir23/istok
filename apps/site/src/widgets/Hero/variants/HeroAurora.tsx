@@ -1,4 +1,5 @@
 "use client";
+import React from "react";
 import Link from "next/link";
 import { CategoryNav } from "@/widgets/CategoryNav";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
@@ -17,7 +18,7 @@ interface Tab { id: string; label: string; count: number; }
 
 interface Props {
   eyebrow?: string;
-  title: string;
+  title: React.ReactNode;
   description?: string;
   cta?: { label: string; href: string };
   pdf?: string;

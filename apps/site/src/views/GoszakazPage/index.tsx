@@ -49,7 +49,7 @@ export default function GoszakazPage() {
     <PageShell crumbs={[{ label: "Госзаказ" }]}>
       <PageHeader
         eyebrow="Тендеры и госзакупки"
-        title="Государственный заказ"
+        title={<>Государственный<br/>заказ</>}
         description="Поставляем театральные кресла и корпусную мебель государственным учреждениям Беларуси с 2001 года. Работаем через ЭТП и по прямым договорам."
         cta={{ label: "Запросить спецификацию", href: "/contacts/" }}
         pdf="/documents/catalogs/kresla.pdf"
