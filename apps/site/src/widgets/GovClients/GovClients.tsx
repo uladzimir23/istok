@@ -49,7 +49,12 @@ const CLIENTS: Client[] = [
 export function GovClients() {
   return (
     <section className={styles.section} aria-labelledby="govclients-h2">
-      <Reveal>
+      <Reveal className={styles.headRow}>
+        <p className={styles.lede}>
+          Кресла «Исток» установлены в судах, управлениях МВД и МЧС,
+          исполкомах, на объектах ТЭЦ, в театрах и дворцах культуры.
+          Примерно каждый третий государственный зал Беларуси — наш заказчик.
+        </p>
         <header className={styles.head}>
           <p className={styles.eyebrow}>
             <span className={styles.dot} aria-hidden="true" />
@@ -58,11 +63,6 @@ export function GovClients() {
           <h2 id="govclients-h2" className={styles.title}>
             Залы, которые нам&nbsp;доверяют
           </h2>
-          <p className={styles.lede}>
-            Кресла «Исток» установлены в судах, управлениях МВД и МЧС,
-            исполкомах, на объектах ТЭЦ, в театрах и дворцах культуры.
-            Примерно каждый третий государственный зал Беларуси — наш заказчик.
-          </p>
         </header>
       </Reveal>
 
