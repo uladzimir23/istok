@@ -10,7 +10,7 @@
   margin: 0 0 var(--space-2xl);
   font-family: var(--font-heading);
   font-size: clamp(1.25rem, 0.9rem + 1.5vw, 2rem);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   letter-spacing: -0.02em;
   text-transform: uppercase;
 }
@@ -44,7 +44,7 @@
   font-family: var(--font-mono);
   font-feature-settings: "tnum";
   font-size: var(--text-xs);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   letter-spacing: 0.18em;
   color: var(--color-accent);
 }
@@ -52,7 +52,7 @@
 .zoneTitle {
   margin: 0;
   font-size: var(--text-base);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   color: var(--color-foreground);
 }
 
@@ -105,7 +105,7 @@
 .paymentTitle {
   margin: 0;
   font-size: var(--text-lg);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   color: var(--color-foreground);
 }
 
@@ -149,7 +149,7 @@
   margin: 0 0 var(--space-md);
   font-family: var(--font-heading);
   font-size: clamp(1.25rem, 0.9rem + 1.5vw, 2rem);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   letter-spacing: -0.02em;
   text-transform: uppercase;
 }

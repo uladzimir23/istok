@@ -95,7 +95,7 @@
 .title {
   margin: 0;
   font-size: var(--text-section-heading);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   letter-spacing: -0.025em;
   line-height: 1;
   text-transform: uppercase;
@@ -184,7 +184,7 @@
 
 .counterActive {
   font-size: clamp(2rem, 4vw, 2.75rem);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   color: var(--color-accent);
   letter-spacing: -0.02em;
 }

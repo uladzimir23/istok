@@ -120,7 +120,7 @@
 .title {
   margin: 0;
   font-size: var(--text-section-heading);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   letter-spacing: -0.025em;
   line-height: 1;
   text-transform: uppercase;
@@ -221,7 +221,7 @@
 .groupTabCountNum {
   font-family: var(--font-mono);
   font-feature-settings: "tnum";
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   font-size: var(--text-xs);
   letter-spacing: 0.08em;
   color: var(--color-foreground-subtle);
@@ -343,12 +343,12 @@
   letter-spacing: 0.2em;
   color: var(--color-accent);
   text-transform: uppercase;
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
 }
 
 .indexGroup {
   color: var(--color-foreground);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
 }
 
 .indexSep {
@@ -358,7 +358,7 @@
 .name {
   margin: 0;
   font-size: var(--text-section-heading-sm);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   letter-spacing: -0.025em;
   line-height: 1.05;
 }
@@ -402,7 +402,7 @@
 
 .metaValue {
   font-size: var(--text-lg);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   color: var(--color-foreground);
   font-feature-settings: "tnum";
 }

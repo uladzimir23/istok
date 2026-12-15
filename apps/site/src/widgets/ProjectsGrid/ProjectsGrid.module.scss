@@ -53,7 +53,7 @@
 .title {
   margin: 0;
   font-size: var(--text-section-heading);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   letter-spacing: -0.025em;
   line-height: 1;
   text-transform: uppercase;
@@ -81,7 +81,7 @@
 .count {
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: var(--text-stat);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   color: var(--color-accent);
   letter-spacing: -0.04em;
   line-height: 1;
@@ -212,7 +212,7 @@
 
 .num {
   font-size: var(--text-sm);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   letter-spacing: 0.16em;
   font-feature-settings: "tnum";
   color: rgb(255 255 255 / 0.85);
@@ -239,7 +239,7 @@
 .cardTitle {
   margin: auto 0 0;
   font-size: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   line-height: 1.02;
   letter-spacing: -0.015em;
   text-shadow: 0 2px 24px rgb(0 0 0 / 0.35);

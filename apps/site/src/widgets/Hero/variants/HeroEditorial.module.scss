@@ -28,8 +28,8 @@
 .title {
   margin: 0;
   max-inline-size: 22ch;
-  font-size: clamp(2.5rem, 1.2rem + 6vw, 6rem);
-  font-weight: var(--primitive-weight-bold);
+  font-size: clamp(2.25rem, 1rem + 5vw, 5rem);
+  font-weight: var(--primitive-weight-medium);
   line-height: 0.98;
   letter-spacing: -0.03em;
   color: var(--color-foreground);
@@ -118,7 +118,7 @@
   font-size: var(--text-sm);
   font-feature-settings: "tnum";
   color: var(--color-accent);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
 }
 
 .dirCopy {

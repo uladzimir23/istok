@@ -46,7 +46,7 @@
   margin: 0;
   font-family: var(--font-heading);
   font-size: var(--text-section-heading);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   letter-spacing: -0.025em;
   line-height: 1.1;
   text-transform: uppercase;
@@ -106,7 +106,7 @@
 
 .statValue {
   font-size: var(--text-stat);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   letter-spacing: -0.04em;
   line-height: 1;
   color: var(--color-accent);
@@ -191,7 +191,7 @@
 .monogram {
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: var(--eyebrow-size);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-on-accent);

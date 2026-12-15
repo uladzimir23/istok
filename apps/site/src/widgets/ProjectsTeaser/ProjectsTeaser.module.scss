@@ -63,7 +63,7 @@
 .title {
   margin: 0;
   font-size: var(--text-section-heading);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   letter-spacing: -0.02em;
   line-height: 1;
 }
@@ -181,7 +181,7 @@
 
 .itemNum {
   font-size: var(--text-sm);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   letter-spacing: 0.16em;
   font-feature-settings: "tnum";
   color: rgb(255 255 255 / 0.85);
@@ -206,7 +206,7 @@
 .itemTitle {
   margin: auto 0 0;
   font-size: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   line-height: 1.02;
   letter-spacing: -0.015em;
   text-shadow: 0 2px 24px rgb(0 0 0 / 0.35);
@@ -274,7 +274,7 @@
 
 .counterActive {
   font-size: clamp(2rem, 4vw, 2.75rem);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   color: var(--color-accent);
   letter-spacing: -0.02em;
 }

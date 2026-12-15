@@ -76,8 +76,8 @@
 
 .title {
   margin: 0;
-  font-size: clamp(2.75rem, 1.5rem + 6vw, 6rem);
-  font-weight: var(--primitive-weight-bold);
+  font-size: clamp(2.5rem, 1.25rem + 5vw, 5rem);
+  font-weight: var(--primitive-weight-medium);
   line-height: 1;
   letter-spacing: -0.025em;
   color: var(--color-foreground);
@@ -187,7 +187,7 @@
 }
 
 .stripModel {
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   font-size: var(--text-base);
   letter-spacing: 0.02em;
 }

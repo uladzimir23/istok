@@ -54,7 +54,7 @@
 .title {
   margin: 0;
   font-size: var(--text-section-heading);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   letter-spacing: -0.02em;
   line-height: 0.98;
 }
@@ -152,7 +152,7 @@
 
 .num {
   font-size: var(--text-sm);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   letter-spacing: 0.16em;
   font-feature-settings: "tnum";
 }
@@ -174,7 +174,7 @@
 .cardTitle {
   margin-block-start: auto;
   font-size: clamp(1.85rem, 1.1rem + 2.4vw, 3.25rem);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   line-height: 1.02;
   letter-spacing: -0.02em;
   text-shadow: 0 2px 24px rgb(0 0 0 / 0.25);

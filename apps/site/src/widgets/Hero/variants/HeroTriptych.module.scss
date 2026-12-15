@@ -35,8 +35,8 @@
 
 .headTitle {
   margin: 0;
-  font-size: clamp(2.5rem, 1.4rem + 6vw, 5.5rem);
-  font-weight: var(--primitive-weight-bold);
+  font-size: clamp(2.25rem, 1.2rem + 5vw, 4.75rem);
+  font-weight: var(--primitive-weight-medium);
   line-height: 0.98;
   letter-spacing: -0.025em;
   max-inline-size: 18ch;
@@ -99,7 +99,7 @@
 
 .panelNum {
   font-size: var(--text-sm);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   font-feature-settings: "tnum";
   letter-spacing: 0.1em;
 }
@@ -113,7 +113,7 @@
 
 .panelTitle {
   font-size: var(--text-3xl);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   line-height: 1.05;
   letter-spacing: -0.015em;
 }

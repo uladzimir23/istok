@@ -29,7 +29,7 @@
   font-family: var(--font-mono);
   font-feature-settings: "tnum";
   font-size: clamp(4rem, 3rem + 8vw, 8rem);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   letter-spacing: -0.04em;
   line-height: 1;
   color: var(--color-accent);
@@ -38,7 +38,7 @@
 .title {
   margin: 0;
   font-size: clamp(1.5rem, 1rem + 2vw, 2.25rem);
-  font-weight: var(--primitive-weight-bold);
+  font-weight: var(--primitive-weight-medium);
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
