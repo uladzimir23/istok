@@ -1,5 +1,4 @@
 import { CountUp } from "@/shared/ui/CountUp";
-import { BrandStripes } from "@/shared/ui/BrandStripes";
 import styles from "./AboutStrip.module.scss";
 
 interface Stat {
@@ -27,7 +26,6 @@ export function AboutStrip() {
             className={styles.item}
             style={{ animationDelay: `${i * 120}ms` }}
           >
-            <BrandStripes variant="muted" size="sm" className={styles.stripes} />
             <span className={styles.value}>
               {s.value !== undefined ? (
                 <CountUp to={s.value} duration={1100} suffix={s.suffix} />

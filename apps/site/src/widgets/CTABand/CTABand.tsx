@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Reveal } from "@/shared/ui/Reveal";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
-import { BrandStripes } from "@/shared/ui/BrandStripes";
 import { SITE } from "@/shared/lib/seo";
 import styles from "./CTABand.module.scss";
 
@@ -46,7 +45,6 @@ export function CTABand() {
           </div>
 
           <div className={styles.actions}>
-            <BrandStripes variant="ghost" size="lg" className={styles.decor} />
             <Link href="/contacts/" className={styles.primary}>
               Написать на расчёт
               <ArrowIcon variant="chevron" direction="right" size="0.9em" />

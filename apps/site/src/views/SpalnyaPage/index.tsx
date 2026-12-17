@@ -21,7 +21,7 @@ export default function SpalnyaPage() {
     <PageShell crumbs={[{ label: "Мебель для спальни" }]}>
       <HeroAurora
         eyebrow={cat.eyebrow}
-        title={<>Мебель<br/>для спальни</>}
+        title={<>Комоды, тахты<br/>и шкафы под заказ</>}
         description={cat.description}
         cta={{ label: "Запросить", href: "/contacts/" }}
         pdf="/documents/catalogs/spalnya.pdf"

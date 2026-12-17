@@ -26,7 +26,7 @@ export default function KorpusnayaPage() {
   return (
     <PageShell crumbs={[{ label: "Корпусная" }]}>
       <HeroAurora
-        eyebrow="Шкафы, комоды, столы, стеллажи"
+        eyebrow="Корпусная мебель"
         title={<>Мебель для дома<br/>и офиса под заказ</>}
         description="Производство в Березино. Под индивидуальные размеры."
         cta={{ label: "Запросить", href: "/contacts/" }}

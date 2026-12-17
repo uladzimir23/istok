@@ -23,6 +23,8 @@ export interface CollectionItem {
   thumb: string;
   href: string;
   gallery?: Array<{ src: string; alt: string }>;
+  pricingTiers?: Array<{ slug: string; label: string; priceByn: number }>;
+  options?: string[];
 }
 
 export interface CollectionGroup {
@@ -407,6 +409,26 @@ export function CollectionSwitcher(props: Props) {
               <span className={styles.metaValue}>{active.shortLabel}</span>
             </span>
           </div>
+
+          {(active.pricingTiers?.length ?? 0) > 0 && (
+            <div className={styles.tierTable}>
+              <span className={styles.tierTableLabel}>Комплектации</span>
+              {active.pricingTiers!.map((t) => (
+                <div key={t.slug} className={styles.tierRow}>
+                  <span className={styles.tierName}>{t.label}</span>
+                  <span className={styles.tierPrice}>{t.priceByn.toLocaleString("ru-BY")} BYN</span>
+                </div>
+              ))}
+            </div>
+          )}
+          {(active.options?.length ?? 0) > 0 && (
+            <div className={styles.optionsList}>
+              <span className={styles.optionsLabel}>Опции</span>
+              {active.options!.map((o, i) => (
+                <span key={i} className={styles.optionItem}>{o}</span>
+              ))}
+            </div>
+          )}
 
           <Link href={active.href} className={styles.cta}>
             Карточка модели

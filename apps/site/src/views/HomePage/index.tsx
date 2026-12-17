@@ -39,6 +39,8 @@ function toChairItem(p: Product): CollectionItem {
     thumb: p.hero.src,
     href: `/kresla/${p.slug}/`,
     gallery: p.gallery,
+    pricingTiers: p.pricingTiers.map(t => ({ slug: t.slug, label: t.label, priceByn: t.priceByn })),
+    options: p.options,
   };
 }
 
@@ -52,6 +54,9 @@ function toSpalnyaItem(p: Product): CollectionItem {
     thumb: p.hero.src,
     href: `/spalnya/${p.slug}/`,
     gallery: p.gallery,
+    priceLabel: p.priceByn ? `от ${p.priceByn} BYN` : undefined,
+    pricingTiers: p.pricingTiers.map(t => ({ slug: t.slug, label: t.label, priceByn: t.priceByn })),
+    options: p.options,
   };
 }
 
@@ -67,6 +72,9 @@ function toCabinetItem(p: Product, sub: CabinetSubCategory, indexInSub: number):
     thumb: p.hero.src,
     href: `/${sub}/${p.slug}/`,
     gallery: p.gallery,
+    priceLabel: p.priceByn ? `от ${p.priceByn} BYN` : undefined,
+    pricingTiers: p.pricingTiers.map(t => ({ slug: t.slug, label: t.label, priceByn: t.priceByn })),
+    options: p.options,
   };
 }
 
@@ -100,7 +108,7 @@ export default function Home() {
         cta={{ label: "Смотреть каталог", href: "/katalog/" }}
         panels={[
           {
-            image: "/images/categories/chairs.jpg",
+            image: "/images/categories/chairs-woman.jpg",
             label: "Театральные кресла",
             meta: `${chairs.length} моделей`,
             href: "/kresla/",
@@ -112,7 +120,7 @@ export default function Home() {
             href: "/korpusnaya/",
           },
           {
-            image: "/images/categories/spalnya.jpg",
+            image: "/images/catalog/spalnya/takhta.jpg",
             label: "Мебель для спальни",
             meta: `${spalnya.length} коллекций`,
             href: "/spalnya/",

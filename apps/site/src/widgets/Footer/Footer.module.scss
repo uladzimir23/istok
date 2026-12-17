@@ -8,7 +8,8 @@
 .footer {
   background: var(--color-bar-surface, #000);
   color: var(--color-bar-foreground, #fff);
-  padding-block: var(--space-section);
+  padding-block-start: var(--space-section);
+  padding-block-end: 0;
   padding-inline: clamp(1.25rem, 5vw, 5rem);
   display: flex;
   flex-direction: column;
@@ -111,6 +112,24 @@
 
   @include respond-to("xl") {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.colWide {
+  grid-column: 1 / -1;
+
+  @include respond-to("lg") {
+    grid-column: auto;
+  }
+}
+
+.addrGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+
+  @include respond-to("lg") {
+    display: contents;
   }
 }
 
@@ -229,6 +248,13 @@
 .bottomMeta {
   font-family: var(--font-mono), ui-monospace, monospace;
   letter-spacing: 0.04em;
+}
+
+// ── Ticker — full-bleed враппер (выходит за inline-padding футера) ─────
+.tickerWrap {
+  margin-inline: calc(-1 * clamp(1.25rem, 5vw, 5rem));
+  border-block-start: 1px solid rgb(255 255 255 / 0.1);
+  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {

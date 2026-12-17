@@ -77,7 +77,7 @@
   }
 
   @include respond-to("lg") {
-    grid-template-columns: minmax(max-content, 1fr) 1fr;
+    grid-template-columns: auto 1fr;
     gap: clamp(2rem, 6vw, 5rem);
   }
 }
@@ -96,11 +96,11 @@
   grid-template-columns: auto auto 1fr auto;
   align-items: center;
   gap: 1rem;
-  padding-block: 0.5rem;
+  padding-block: 0.4rem;
   padding-inline-start: 0.85rem;
   color: var(--on-media);
   text-decoration: none;
-  font-size: clamp(2.25rem, 8vw, 3.25rem);
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
   font-weight: var(--primitive-weight-medium);
   letter-spacing: -0.02em;
   line-height: 1.05;
@@ -295,6 +295,58 @@
   }
 }
 
+// ── MenuPreview cards (catalog sections) ────────────────────────────
+.previewCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem;
+  margin-block: 0.25rem;
+}
+
+.previewCard {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--on-media);
+  gap: 0.45rem;
+  transition: opacity var(--duration-base) var(--ease-out);
+
+  &:hover { opacity: 0.78; }
+}
+
+.previewCardImgWrap {
+  overflow: hidden;
+  border-radius: 2px;
+  block-size: 72px;
+}
+
+.previewCardImg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 0.45s var(--ease-out);
+
+  .previewCard:hover & { transform: scale(1.06); }
+}
+
+.previewCardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.previewCardName {
+  font-size: var(--text-sm);
+  font-weight: var(--primitive-weight-medium);
+  line-height: 1.3;
+}
+
+.previewCardMeta {
+  font-size: var(--text-xs);
+  color: var(--on-media-muted);
+}
+
 // ── MenuPreview rows ────────────────────────────────────────────────────
 .priceCols {
   display: grid;
@@ -373,9 +425,57 @@
   color: var(--on-media-muted);
 }
 
+// ── Photo panel (variant: photo) ─────────────────────────────────────────
+.photoPanel {
+  display: none;
+
+  @include respond-to("lg") {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+    align-self: stretch;
+    min-block-size: 360px;
+  }
+}
+
+.photoInner {
+  position: absolute;
+  inset: 0;
+}
+
+.photoImg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.photoScrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgb(0 0 0 / 0.22) 0%,
+    rgb(0 0 0 / 0.04) 55%,
+    transparent 100%
+  );
+}
+
+// Body modifier — растягивает колонки по высоте для photo-варианта
+.bodyPhoto {
+  @include respond-to("lg") {
+    align-items: stretch;
+    grid-template-columns: auto 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .navStripe,
   .navArrow,
   .previewCta::before,
-  .previewCta svg { transition: none !important; transform: none !important; }
+  .previewCta svg,
+  .previewCardImg { transition: none !important; transform: none !important; }
 }

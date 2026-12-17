@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { asset } from "@/shared/lib/assetPath";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
-import { BrandStripes } from "@/shared/ui/BrandStripes";
 import styles from "./TriptychShowcase.module.scss";
 
 export interface TriptychPanel {
@@ -55,7 +54,6 @@ export function TriptychShowcase({ eyebrow, title, description, cta, panels, com
                 <ArrowIcon variant="corner" direction="right" size="0.8em" />
               </Link>
             )}
-            <BrandStripes variant="ghost" size="md" className={styles.leadDecor} />
           </div>
         )}
 

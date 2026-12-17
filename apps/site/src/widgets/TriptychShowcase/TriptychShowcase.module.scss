@@ -59,13 +59,20 @@
   border-block-end: 1px solid var(--color-border-hairline);
 
   @include respond-to("lg") {
+    position: relative;
     border-block-end: 0;
   }
 }
 
 .leadDecor {
-  margin-block-start: auto;
-  padding-block-start: var(--space-lg);
+  margin-block-start: var(--space-2xl);
+
+  @include respond-to("lg") {
+    position: absolute;
+    margin-block-start: 0;
+    inset-block-end: var(--space-xl);
+    inset-inline-start: var(--space-xl);
+  }
 }
 
 .eyebrow {
@@ -227,9 +234,6 @@
     }
   }
 
-  &:hover .panelImg {
-    transform: scale(1.06);
-  }
 }
 
 .panelImg {
@@ -238,8 +242,7 @@
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  transition: transform 600ms var(--ease-out);
-  will-change: transform;
+  transform: scale(1.08);
 }
 
 .panelScrim {
@@ -299,10 +302,6 @@
   }
 }
 
-@include respond-to("lg") {
-  .panelExpanded { flex-grow: 1.07; }
-  .panelShrunk   { flex-grow: 0.965; }
-}
 
 /* Pause on initial load — released when Preloader removes data-preloading */
 :global(html[data-preloading]) .eyebrow,
@@ -311,6 +310,11 @@
 :global(html[data-preloading]) .cta,
 :global(html[data-preloading]) .panel {
   animation-play-state: paused;
+}
+
+@include respond-to("lg") {
+  .panelExpanded { flex-grow: 1.07; }
+  .panelShrunk   { flex-grow: 0.965; }
 }
 
 @media (prefers-reduced-motion: reduce) {

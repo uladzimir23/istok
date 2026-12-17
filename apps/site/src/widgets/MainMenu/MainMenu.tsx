@@ -8,55 +8,64 @@ import { usePathname } from "next/navigation";
 import { MenuPreview, type ChairMenuRow } from "./MenuPreview";
 import { SocialLink } from "./SocialLink";
 import { MSG } from "@/shared/lib/messages";
+import { asset } from "@/shared/lib/assetPath";
 import styles from "./MainMenu.module.scss";
 
 // Маршруты главного меню — основные разделы каталога + проекты + статики.
-// Каждый пункт несёт краткий blurb для desktop-preview справа.
 const LINKS = [
   {
     href: "/",
     label: "Главная",
     desc: "Официальный сайт мебельной фабрики «Исток-мебель» — кресла, корпусная мебель, спальня. Производство с 2001 года.",
+    image: "/images/categories/chairs.jpg",
   },
   {
     href: "/kresla/",
     label: "Кресла",
     desc: "Театральные и зрительские кресла. 6 моделей для домов культуры, концертных залов и ВУЗов. Поставки по госзаказу с 2001.",
+    image: "/images/categories/chairs.jpg",
   },
   {
     href: "/korpusnaya/",
     label: "Корпусная",
     desc: "Корпусная мебель под индивидуальные размеры: комоды, столы, стеллажи, шкафы. Берёза и ЛДСП 18мм.",
+    image: "/images/categories/korpusnaya-hero.webp",
   },
   {
     href: "/spalnya/",
     label: "Спальня",
     desc: "Мебель для спальни из МДФ: комоды, тумбы, тахты, шкафы с панельными фасадами.",
+    image: "/images/categories/spalnya.jpg",
   },
   {
     href: "/proekty/",
     label: "Проекты",
     desc: "Портфолио поставок: театры, дома культуры, ВУЗы по всей Беларуси. Фото из залов.",
+    image: "/images/pb/projects/dk-minsk-2024/01j517yfwbj7_krz0d0bk3n.jpg",
   },
   {
     href: "/goszakaz/",
     label: "Госзаказ",
     desc: "Работаем по государственным контрактам через ЭТП. ~⅓ залов Беларуси — наши заказчики: МВД, МЧС, суды, театры.",
+    image: "/images/pb/projects/teatr-grodno-2022/06f7tdhjt3es_gvgivxrm2o.jpg",
   },
   {
     href: "/about/",
     label: "О фабрике",
     desc: "25 лет производства в Березино. Полный цикл от заготовки до отгрузки.",
+    image: "/images/categories/cabinets.jpg",
   },
   {
     href: "/dostavka/",
     label: "Доставка",
     desc: "Условия доставки по Беларуси и СНГ. Самовывоз, ТК или собственный транспорт.",
+    image: "/images/categories/korpusnaya-catalog.jpg",
   },
   {
     href: "/contacts/",
     label: "Контакты",
     desc: "Телефон, email, адрес производства. Менеджер свяжется в течение рабочего дня.",
+    image: "/images/categories/spalnya.jpg",
   },
 ];
 
@@ -76,11 +85,14 @@ const ArrowIcon = () => (
   </svg>
 );
 
+export type MenuVariant = "preview" | "photo";
+
 interface Props {
   chairRows?: ChairMenuRow[];
+  menuVariant?: MenuVariant;
 }
 
-export function MainMenu({ chairRows }: Props) {
+export function MainMenu({ chairRows, menuVariant = "preview" }: Props) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const reduce = useReducedMotion();
@@ -254,7 +266,7 @@ export function MainMenu({ chairRows }: Props) {
                   </div>
                 </motion.div>
 
-                <div className={styles.body}>
+                <div className={[styles.body, menuVariant === "photo" ? styles.bodyPhoto : ""].filter(Boolean).join(" ")}>
                   <motion.nav className={styles.nav} variants={list} aria-label="Меню">
                     {LINKS.map((l, i) => (
                       <motion.div key={l.href} variants={item}>
@@ -286,39 +298,67 @@ export function MainMenu({ chairRows }: Props) {
                     </motion.div>
                   </motion.nav>
 
-                  <motion.aside
-                    className={styles.preview}
-                    aria-hidden="true"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: reduce ? 0 : 0.3, duration: 0.4 }}
-                  >
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={active}
-                        className={styles.previewInner}
-                        initial={reduce ? { opacity: 0 } : { opacity: 0, y: 16 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={reduce ? { opacity: 0 } : { opacity: 0, y: -16 }}
-                        transition={{ duration: 0.3, ease: EASE }}
-                      >
-                        <span className={styles.previewEyebrow}>
-                          {String(active + 1).padStart(2, "0")} · {activeLink.label}
-                        </span>
-                        <p className={styles.previewDesc}>{activeLink.desc}</p>
-                        <MenuPreview index={active} onNavigate={close} chairRows={chairRows} />
-                        <Link
-                          href={activeLink.href}
-                          className={styles.previewCta}
-                          onClick={close}
-                          tabIndex={-1}
+                  {/* ── Вариант preview (по умолчанию) ── */}
+                  {menuVariant === "preview" && (
+                    <motion.aside
+                      className={styles.preview}
+                      aria-hidden="true"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: reduce ? 0 : 0.3, duration: 0.4 }}
+                    >
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={active}
+                          className={styles.previewInner}
+                          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 16 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={reduce ? { opacity: 0 } : { opacity: 0, y: -16 }}
+                          transition={{ duration: 0.3, ease: EASE }}
                         >
-                          Перейти на страницу
-                          <ArrowIcon />
-                        </Link>
-                      </motion.div>
-                    </AnimatePresence>
-                  </motion.aside>
+                          <span className={styles.previewEyebrow}>
+                            {String(active + 1).padStart(2, "0")} · {activeLink.label}
+                          </span>
+                          <p className={styles.previewDesc}>{activeLink.desc}</p>
+                          <MenuPreview index={active} onNavigate={close} chairRows={chairRows} />
+                          <Link
+                            href={activeLink.href}
+                            className={styles.previewCta}
+                            onClick={close}
+                            tabIndex={-1}
+                          >
+                            Перейти на страницу
+                            <ArrowIcon />
+                          </Link>
+                        </motion.div>
+                      </AnimatePresence>
+                    </motion.aside>
+                  )}
+
+                  {/* ── Вариант photo ── */}
+                  {menuVariant === "photo" && (
+                    <div className={styles.photoPanel} aria-hidden="true">
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={active}
+                          className={styles.photoInner}
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: reduce ? 0.15 : 0.5, ease: "easeInOut" }}
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={asset(activeLink.image)}
+                            alt=""
+                            className={styles.photoImg}
+                            draggable={false}
+                          />
+                          <div className={styles.photoScrim} />
+                        </motion.div>
+                      </AnimatePresence>
+                    </div>
+                  )}
                 </div>
               </motion.div>
             )}

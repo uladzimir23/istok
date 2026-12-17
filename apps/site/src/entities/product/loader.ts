@@ -7,7 +7,7 @@ const PB_SNAPSHOT = path.resolve(process.cwd(), ".pb", "products.json");
 const PUBLIC_DIR = path.resolve(process.cwd(), "public");
 const NO_PHOTO = "/images/no-photo.svg";
 
-function resolveHeroSrc(src: string): string {
+function resolveImageSrc(src: string): string {
   if (!src) return NO_PHOTO;
   if (src.endsWith(".svg")) return src;
   const abs = path.join(PUBLIC_DIR, src);
@@ -23,11 +23,11 @@ function loadAll(): ProductT[] {
     .map((d) => Product.parse(d))
     .filter((p) => p.published)
     .sort((a, b) => a.name.localeCompare(b.name, "ru"))
-    .map((p) => {
-      const resolvedSrc = resolveHeroSrc(p.hero.src);
-      if (resolvedSrc === p.hero.src) return p;
-      return { ...p, hero: { ...p.hero, src: resolvedSrc } };
-    });
+    .map((p) => ({
+      ...p,
+      hero: { ...p.hero, src: resolveImageSrc(p.hero.src) },
+      gallery: p.gallery.map((m) => ({ ...m, src: resolveImageSrc(m.src) })),
+    }));
   return cache;
 }
 

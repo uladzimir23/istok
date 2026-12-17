@@ -431,6 +431,77 @@
   }
 }
 
+// ── Pricing tiers ──────────────────────────────────────────────────────────
+.tierTable {
+  display: flex;
+  flex-direction: column;
+  border-block: 1px solid var(--color-border-hairline);
+  margin-block: 0;
+}
+
+.tierTableLabel {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: var(--text-xs);
+  font-weight: var(--primitive-weight-semibold);
+  color: var(--color-foreground-muted);
+  padding-block: var(--space-sm);
+}
+
+.tierRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.35rem;
+  border-block-start: 1px solid var(--color-border-hairline);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.tierName { color: var(--color-foreground); }
+
+.tierPrice {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-feature-settings: "tnum";
+  font-weight: var(--primitive-weight-semibold);
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+// ── Options list ────────────────────────────────────────────────────────────
+.optionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.optionsLabel {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: var(--text-xs);
+  font-weight: var(--primitive-weight-semibold);
+  color: var(--color-foreground-muted);
+  margin-block-end: 0.2rem;
+}
+
+.optionItem {
+  font-size: var(--text-xs);
+  color: var(--color-foreground-muted);
+  line-height: 1.45;
+  padding-inline-start: 0.75rem;
+  position: relative;
+
+  &::before {
+    content: "—";
+    position: absolute;
+    inset-inline-start: 0;
+    color: var(--color-accent);
+  }
+}
+
 .media {
   position: relative;
   // Явный inline-size: iOS Safari не всегда считает высоту от aspect-ratio,

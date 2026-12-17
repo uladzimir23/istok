@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/shared/ui/Logo";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
+import { BrandTicker } from "@/widgets/BrandTicker";
 import { SITE } from "@/shared/lib/seo";
 import { MSG } from "@/shared/lib/messages";
 import styles from "./Footer.module.scss";
@@ -78,30 +79,32 @@ export function Footer() {
           </p>
         </div>
 
-        <div className={styles.col}>
+        <div className={`${styles.col} ${styles.colWide}`}>
           <span className={styles.label}>Адрес</span>
-          <p>
-            <strong>Производство</strong>
-            <br />
-            {SITE.address.streetAddress}
-            <br />
-            {SITE.address.addressLocality}
-            <br />
-            <span className={styles.colMeta}>
-              {SITE.address.addressRegion}, {SITE.address.postalCode}
-            </span>
-          </p>
-          <p>
-            <strong>Юридический</strong>
-            <br />
-            {SITE.legalAddress.streetAddress}
-            <br />
-            <span className={styles.colMeta}>
-              {SITE.legalAddress.addressLocality},{" "}
-              {SITE.legalAddress.addressRegion},{" "}
-              {SITE.legalAddress.postalCode}
-            </span>
-          </p>
+          <div className={styles.addrGrid}>
+            <p>
+              <strong>Производство</strong>
+              <br />
+              {SITE.address.streetAddress}
+              <br />
+              {SITE.address.addressLocality}
+              <br />
+              <span className={styles.colMeta}>
+                {SITE.address.addressRegion}, {SITE.address.postalCode}
+              </span>
+            </p>
+            <p>
+              <strong>Юридический</strong>
+              <br />
+              {SITE.legalAddress.streetAddress}
+              <br />
+              <span className={styles.colMeta}>
+                {SITE.legalAddress.addressLocality},{" "}
+                {SITE.legalAddress.addressRegion},{" "}
+                {SITE.legalAddress.postalCode}
+              </span>
+            </p>
+          </div>
         </div>
 
         <div className={styles.col}>
@@ -138,6 +141,10 @@ export function Footer() {
             istokdoors.com
           </a>
         </p>
+      </div>
+
+      <div className={styles.tickerWrap}>
+        <BrandTicker />
       </div>
     </footer>
   );

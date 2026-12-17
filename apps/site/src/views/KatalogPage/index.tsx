@@ -44,12 +44,12 @@ export default function KatalogPage() {
         pdf="/documents/catalogs/catalog.pdf"
       />
       <TriptychShowcase
-        eyebrow="Каталог продукции"
+        eyebrow="Три направления"
         description={`${chairCount} моделей кресел · ${cabinetCount} корпусных · ${spalnyaCount} коллекции спальни`}
         cta={{ label: "Смотреть каталог", href: "/katalog/" }}
         panels={[
           {
-            image: "/images/categories/chairs.jpg",
+            image: "/images/categories/chairs-woman.jpg",
             label: "Театральные кресла",
             meta: `${chairCount} моделей`,
             href: "/kresla/",

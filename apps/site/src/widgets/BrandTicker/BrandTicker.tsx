@@ -1,57 +1,40 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
+import { Wordmark } from "@/shared/ui/Logo";
+import { asset } from "@/shared/lib/assetPath";
 import styles from "./BrandTicker.module.scss";
 
 interface Props {
-  text?: string;
-  speed?: number;
+  /** Длительность одного цикла в секундах. */
+  duration?: number;
 }
 
-// Фиксированная снизу тонкая полоска-тикер: паттерн «ИСТОК • МЕБЕЛЬ», бегущий
-// по вертикальному скроллу. Декоративный (aria-hidden), не перехватывает клики.
-// Бесшовный луп: два идентичных сегмента, сдвиг по модулю ширины сегмента.
-export function BrandTicker({ text = "ИСТОК · МЕБЕЛЬ", speed = 0.6 }: Props) {
-  const segRef = useRef<HTMLSpanElement | null>(null);
-  const [x, setX] = useState(0);
+// Знак бренда — тот же образ что в SectionDivider, вариант light-on-dark
+// для тёмного фона футера.
+const Divider = () => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img src={asset("/images/brand/logo-original.svg")} className={styles.divider} alt="" />
+);
 
-  useEffect(() => {
-    // Уважаем prefers-reduced-motion — тогда трек статичен.
-    const reduce =
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+const REPEAT = 10; // повторений на сегмент; два сегмента → бесшовный луп
 
-    let raf = 0;
-    const onScroll = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        const segW = segRef.current?.offsetWidth ?? 1;
-        const offset = window.scrollY * speed;
-        // По модулю ширины сегмента → бесшовно (второй сегмент идентичен).
-        setX(-(((offset % segW) + segW) % segW));
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [speed]);
+export function BrandTicker({ duration = 200 }: Props) {
+  const units = Array.from({ length: REPEAT });
 
-  // Один сегмент = фраза, повторённая с запасом (перекрыть широкий вьюпорт).
-  const unit = `${text}  `; // фраза + два en-space
-  const segment = unit.repeat(8);
+  const segment = (key: number) => (
+    <span key={key} className={styles.seg}>
+      {units.map((_, i) => (
+        <span key={i} className={styles.unit}>
+          <Wordmark className={styles.wordmark} />
+          <Divider />
+        </span>
+      ))}
+    </span>
+  );
 
   return (
     <div className={styles.bar} aria-hidden="true">
-      <div className={styles.track} style={{ transform: `translate3d(${x}px,0,0)` }}>
-        <span ref={segRef} className={styles.seg}>
-          {segment}
-        </span>
-        <span className={styles.seg}>{segment}</span>
+      <div className={styles.track} style={{ animationDuration: `${duration}s` }}>
+        {segment(0)}
+        {segment(1)}
       </div>
     </div>
   );
