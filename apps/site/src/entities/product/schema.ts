@@ -56,7 +56,7 @@ export const Product = z.object({
   subcategory: CabinetSubCategory.optional(),
   brand: Brand,
   name: z.string().min(1),
-  summary: z.string().max(220),
+  summary: z.string().max(220).optional().default(""),
   sizes: z.array(ProductSize).min(1),
   weight: z.number().positive().optional(),
   materials: z.array(z.string()).default([]),
