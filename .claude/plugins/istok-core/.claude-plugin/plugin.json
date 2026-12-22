@@ -1,0 +1,9 @@
+{
+  "name": "istok-core",
+  "description": "istok-специфичные skills: PocketBase Phase 2, SCSS Modules, Snapshot, Department Lenses",
+  "version": "0.1.0",
+  "author": { "name": "ACME / istok" },
+  "license": "LicenseRef-ACME-SourceAvailable",
+  "defaultEnabled": true,
+  "keywords": ["istok", "pocketbase", "scss", "snapshot", "docs"]
+}

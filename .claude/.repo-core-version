@@ -1,0 +1,10 @@
+version: 0.1.0
+profile: web-agency
+installedAt: 2026-12-22T00:00:00Z
+source: /Users/vladimirmazyrec/Projects/playable-mcp/.claude
+plugins: acme-core pdf-kit git-safety istok-core
+projectName: istok
+owner: vladimirmazyrec <vladimirmazyrec@localhost>
+useSops: N
+usePrivateVault: Y
+useDocsVault: Y

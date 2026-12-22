@@ -1,0 +1,12 @@
+{
+  "name": "git-safety",
+  "description": "Git + секреты: secret-scan (gitleaks/grep) + md-drift + готовый lefthook config для pre-commit автоматизации",
+  "version": "0.1.0",
+  "author": { "name": "ACME" },
+  "license": "LicenseRef-ACME-SourceAvailable",
+  "defaultEnabled": true,
+  "keywords": ["git", "safety", "secrets", "commit", "lefthook", "gitleaks"],
+  "requires": {
+    "optional": ["gitleaks", "lefthook", "sops", "age"]
+  }
+}

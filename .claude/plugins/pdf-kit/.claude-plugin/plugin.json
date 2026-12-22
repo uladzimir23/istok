@@ -1,0 +1,13 @@
+{
+  "name": "pdf-kit",
+  "description": "Рендер markdown → PDF (mermaid + Chrome print). Skills, commands, agent + локальный tool/render.sh",
+  "version": "0.1.0",
+  "author": { "name": "ACME" },
+  "license": "LicenseRef-ACME-SourceAvailable",
+  "defaultEnabled": true,
+  "keywords": ["pdf", "reports", "documents"],
+  "requires": {
+    "system": ["pandoc", "chrome"],
+    "optional": ["mmdc", "pdfinfo", "rsvg-convert"]
+  }
+}

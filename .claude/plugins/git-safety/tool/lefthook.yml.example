@@ -1,0 +1,46 @@
+# lefthook.yml — git hooks manager
+#
+# Установка:
+#   1. brew install lefthook
+#   2. cp .claude/plugins/git-safety/tool/lefthook.yml.example lefthook.yml
+#   3. lefthook install
+#      → создаст .git/hooks/pre-commit, .git/hooks/commit-msg и т.д.
+#
+# После этого секрет-скан и другие проверки будут запускаться на КАЖДЫЙ commit
+# (не только из Claude Code) — и в терминале, и из редакторов, и из IDE.
+#
+# Обход через `git commit --no-verify` — запрещён политикой. Правь диф, не игнорируй.
+
+pre-commit:
+  parallel: true
+  commands:
+    check-secrets:
+      run: bash .claude/plugins/git-safety/tool/check-secrets.sh
+      fail_text: |
+        Найдены потенциальные секреты в staged файлах.
+        Замени на ████ или redact — см. вывод выше.
+        Реальное значение — в .env (gitignored) или SOPS.
+
+    # Раскомментируй если хочешь проверять формат commit-message
+    # (нужен conventional-commit)
+    # lint-md:
+    #   glob: "*.md"
+    #   run: markdownlint {staged_files}
+
+commit-msg:
+  commands:
+    conventional-commits:
+      # Проверка формата: type(scope): subject
+      run: |
+        if ! grep -qE '^(feat|fix|docs|style|refactor|test|chore|perf|ci|build|revert)(\([a-z0-9-]+\))?!?: .{1,}' {1}; then
+          echo "✗ commit message должен быть в формате Conventional Commits:"
+          echo "  <type>(<scope>): <subject>"
+          echo "  types: feat|fix|docs|style|refactor|test|chore|perf|ci|build|revert"
+          exit 1
+        fi
+
+# Опц.: post-checkout для напоминания про drift
+# post-checkout:
+#   commands:
+#     drift-check:
+#       run: bash .claude/plugins/git-safety/tool/check-md-drift.sh

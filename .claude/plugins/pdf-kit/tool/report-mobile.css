@@ -1,0 +1,171 @@
+/* Mobile overlay для report-pdf.css.
+   Подаётся вторым `--css` после report-pdf.css — переопределяет page size,
+   уменьшает заголовки, ужимает таблицы. Цель: открыть PDF на iPhone и
+   читать без зума.
+
+   Использование: pandoc --css=report-pdf.css --css=report-pdf-mobile.css ... */
+
+/* Phone-tall страница — пропорция близка к экрану iPhone.
+   105mm × 165mm = соотношение ~1:1.57, мобильный ридер фитит по ширине. */
+@page {
+  size: 105mm 165mm;
+  margin: 8mm 7mm;
+}
+
+/* Body чуть крупнее по pt (поскольку страница маленькая, относительная плотность не меняется). */
+html,
+body {
+  font-size: 10pt;
+  line-height: 1.55;
+}
+
+/* Cover H1 — на узкой странице 36pt разрывается в 3-4 строки и съедает первый экран. */
+h1.title,
+header h1 {
+  font-size: 20pt;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.4em;
+}
+
+.subtitle {
+  font-size: 11pt;
+  margin-bottom: 1em;
+}
+
+.date,
+.author {
+  font-size: 7.5pt;
+  letter-spacing: 0.15em;
+}
+
+/* Section H1 — основной разделитель страниц. */
+h1 {
+  font-size: 14pt;
+  margin: 1em 0 0.4em;
+  padding-bottom: 0.25em;
+  border-bottom-width: 1.5px;
+}
+
+h2 {
+  font-size: 11.5pt;
+  margin: 0.9em 0 0.35em;
+}
+
+h3 {
+  font-size: 10pt;
+  margin: 0.7em 0 0.3em;
+}
+
+h4 {
+  font-size: 9pt;
+}
+
+/* Inline code и pre — мелкий моно, чтобы длинные команды не уходили за поля. */
+code {
+  font-size: 8.5pt;
+  padding: 0.05em 0.25em;
+}
+
+pre {
+  font-size: 7.5pt;
+  line-height: 1.4;
+  padding: 0.5em 0.7em;
+  border-left-width: 2px;
+  /* Длинные строки переносим, чтобы не было горизонтального скролла внутри pre. */
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  font-size: inherit;
+  padding: 0;
+}
+
+/* Таблицы — главная проблема на узкой странице.
+   Уменьшаем шрифт, разрешаем перенос слов в ячейках, режем padding. */
+table {
+  font-size: 8pt;
+  width: 100%;
+  table-layout: fixed;
+  word-break: break-word;
+  margin: 0.8em 0;
+}
+
+table th,
+table td {
+  padding: 0.35em 0.45em;
+  vertical-align: top;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+table th {
+  font-size: 7pt;
+  letter-spacing: 0.05em;
+}
+
+/* TOC — на телефоне читать не будут, ужимаем. */
+nav#TOC,
+.toc {
+  padding: 0.6em 0.8em;
+  margin: 1em 0;
+}
+
+nav#TOC ul,
+.toc ul {
+  font-size: 8.5pt;
+}
+
+/* Callout-боксы — компактные паддинги. */
+.callout,
+blockquote {
+  padding: 0.5em 0.7em;
+  margin: 0.7em 0;
+  font-size: 9pt;
+}
+
+/* Badges — мельче, чтобы помещались inline. */
+.badge {
+  font-size: 6.5pt;
+  padding: 0.1em 0.45em;
+}
+
+/* Списки — поджимаем отступы. */
+ul,
+ol {
+  padding-left: 1.3em;
+  margin: 0.5em 0;
+}
+
+li {
+  margin: 0.2em 0;
+}
+
+li > p {
+  margin: 0.15em 0;
+}
+
+p {
+  margin: 0.4em 0 0.6em;
+  orphans: 2;
+  widows: 2;
+}
+
+/* Картинки никогда не выходят за поля. */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Hard-rule (---) тоньше. */
+hr {
+  margin: 1em 0;
+  border-width: 0.5px 0 0 0;
+}
+
+/* Footer-stamp снизу — тоже компактнее. */
+.meta-footer {
+  font-size: 6.5pt;
+  padding: 0.4em 0;
+}

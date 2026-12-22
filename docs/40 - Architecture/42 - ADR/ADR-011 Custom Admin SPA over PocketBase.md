@@ -4,11 +4,11 @@ description: Кастомная клиентская SPA-админка (Vite + 
 order: 11
 status: superseded
 date: 2026-06-27
-superseded_by: ADR-014
+supersededBy: ADR-017
 ---
 
-> **Superseded by [[ADR-014 Telegram Bot TWA Admin]]** (2026-12-02).
-> `apps/admin/` остаётся в репо, но адаптируется под TWA вместо standalone SPA.
+> **Superseded by [[ADR-017 Control Plane App]]** (2026-12-22).
+> `apps/admin/` будет удалён после того как `apps/control-plane` запущен.
 
 
 

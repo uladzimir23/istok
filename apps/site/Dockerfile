@@ -24,8 +24,8 @@ RUN PB_URL=$PB_URL bun scripts/pb/export.ts
 FROM node:22-alpine AS builder
 WORKDIR /app/apps/site
 COPY apps/site/ /app/apps/site/
-# packages/design-system — next.config sassOptions loadPaths = /app (корень
-# монорепо). Без него @use "packages/design-system/…" не резолвится.
+# packages/ нужны для @istok/pb-schemas (tsconfig path alias указывает туда).
+# SCSS design-system теперь в apps/site/src/shared/design-system/ (ADR-016).
 COPY packages/ /app/packages/
 COPY --from=deps /app/apps/site/node_modules /app/apps/site/node_modules
 # PB-снапшоты и скачанные фото из стадии exporter

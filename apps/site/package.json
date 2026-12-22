@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build",
+    "build": "NODE_OPTIONS=\"--max-old-space-size=4096\" next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
@@ -16,6 +16,7 @@
     "generate:catalog-html": "bun scripts/generate-html-catalog.ts"
   },
   "dependencies": {
+    "@istok/pb-schemas": "workspace:*",
     "@hookform/resolvers": "^5.2.2",
     "@next/swc-darwin-arm64": "16.2.4",
     "clsx": "^2.1.1",

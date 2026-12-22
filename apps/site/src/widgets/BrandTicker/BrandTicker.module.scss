@@ -9,7 +9,7 @@
   overflow: hidden;
   display: flex;
   align-items: center;
-  block-size: 2.5rem;
+  block-size: var(--ticker-h, 7rem);
   pointer-events: none;
   user-select: none;
 }
@@ -19,7 +19,7 @@
   flex-wrap: nowrap;
   flex-shrink: 0;
   min-width: max-content;
-  animation: brandTickerScroll 60s linear infinite;
+  animation: brandTickerScroll 80s linear infinite;
   will-change: transform;
 }
 
@@ -32,19 +32,20 @@
 .unit {
   display: inline-flex;
   align-items: center;
-  gap: 1.75rem;
-  padding-inline-end: 1.75rem;
+  gap: 3.5rem;
+  padding-inline-end: 3.5rem;
 }
 
 .wordmark {
-  block-size: 0.9rem;
+  block-size: 2.6rem;
   inline-size: auto;
   display: block;
-  opacity: 0.3;
+  filter: invert(1);
+  opacity: 0.35;
 }
 
 .divider {
-  block-size: 1.5rem;
+  block-size: 4.5rem;
   inline-size: auto;
   flex-shrink: 0;
   filter: invert(1);

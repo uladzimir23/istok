@@ -8,14 +8,19 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
 
-  // Design-system в packages/design-system — общий для apps/web и apps/admin.
-  // loadPaths = корень монорепо, поэтому `@use "packages/design-system/..."`
-  // резолвится.
+  // Workspace-пакеты с TypeScript-исходниками транспилируются Next.js,
+  // иначе Turbopack/Webpack не обработает .ts из node_modules.
+  transpilePackages: ["@istok/pb-schemas"],
+
+  // Design-system переехал в apps/site/src/shared/design-system/ (ADR-016).
+  // loadPaths = src/, поэтому `@use "shared/design-system/..."` резолвится.
   sassOptions: {
-    loadPaths: [path.resolve(__dirname, "../..")],
+    loadPaths: [path.resolve(__dirname, "src")],
   },
 
-  // turbopack.root = корень монорепо (apps/web + packages/* + content/).
+  // turbopack.root = корень монорепо (apps/site + packages/*).
+  // Нужен чтобы Turbopack видел packages/pb-schemas через tsconfig paths.
+  // В Docker: /app; локально: корень монорепо.
   turbopack: {
     root: path.resolve(__dirname, "../.."),
   },

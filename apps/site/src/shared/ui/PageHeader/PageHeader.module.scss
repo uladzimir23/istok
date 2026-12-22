@@ -1,4 +1,4 @@
-@use "packages/design-system/mixins" as *;
+@use "shared/design-system/mixins" as *;
 
 .header {
   padding-block: calc(var(--navbar-height) + var(--space-section)) var(--space-2xl);

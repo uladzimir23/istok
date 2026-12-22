@@ -4,16 +4,17 @@
   "workspaces": [
     "apps/site",
     "apps/admin",
+    "apps/control-plane",
     "packages/*"
   ],
   "scripts": {
     "dev": "bun --cwd apps/site dev",
     "dev:site": "bun --cwd apps/site dev",
-    "dev:admin": "bun --cwd apps/admin dev",
+    "dev:cp": "bun --cwd apps/control-plane dev",
     "build:site": "bun --cwd apps/site run build",
-    "build:admin": "bun --cwd apps/admin run build",
+    "build:cp": "bun --cwd apps/control-plane run build",
     "lint": "bun --cwd apps/site run lint",
-    "typecheck": "bun --cwd apps/site run typecheck && bun --cwd apps/admin run typecheck"
+    "typecheck": "bun --cwd apps/site run typecheck"
   },
   "devDependencies": {
     "@playwright/test": "1.49.1"

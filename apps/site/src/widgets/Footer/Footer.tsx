@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/shared/ui/Logo";
 import { ArrowIcon } from "@/shared/ui/ArrowIcon";
-import { BrandTicker } from "@/widgets/BrandTicker";
 import { SITE } from "@/shared/lib/seo";
 import { MSG } from "@/shared/lib/messages";
 import styles from "./Footer.module.scss";
@@ -24,7 +23,7 @@ const COMPANY = [
 
 export function Footer() {
   return (
-    <footer className={styles.footer} aria-label="Подвал">
+    <footer className={styles.footer} aria-label="Подвал" data-footer>
       <div className={styles.head}>
         <div className={styles.brand}>
           <img
@@ -148,9 +147,6 @@ export function Footer() {
         </p>
       </div>
 
-      <div className={styles.tickerWrap}>
-        <BrandTicker />
-      </div>
     </footer>
   );
 }

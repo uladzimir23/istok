@@ -28,6 +28,9 @@
       ],
       "packages/*": [
         "../../packages/*"
+      ],
+      "@istok/pb-schemas": [
+        "../../packages/pb-schemas/src/index"
       ]
     }
   },

@@ -1,4 +1,4 @@
-@use "packages/design-system/mixins" as *;
+@use "shared/design-system/mixins" as *;
 
 // Footer — финальная секция страниц, dark-tone (тот же что был у DarkContacts).
 // Структура: header (brand-mark + big title + CTA) → 5-колоночный grid
@@ -10,7 +10,7 @@
   color: var(--color-bar-foreground, #fff);
   padding-block-start: var(--space-section);
   padding-block-end: 0;
-  padding-inline: clamp(1.25rem, 5vw, 5rem);
+  padding-inline: var(--space-xl);
   display: flex;
   flex-direction: column;
   gap: var(--space-2xl);
@@ -250,12 +250,6 @@
   letter-spacing: 0.04em;
 }
 
-// ── Ticker — full-bleed враппер (выходит за inline-padding футера) ─────
-.tickerWrap {
-  margin-inline: calc(-1 * clamp(1.25rem, 5vw, 5rem));
-  border-block-start: 1px solid rgb(255 255 255 / 0.1);
-  overflow: hidden;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .cta::before,

@@ -2,7 +2,7 @@
 title: ADR-014 — Telegram Bot + TWA as Admin Interface
 description: Заменяем Custom Admin SPA (ADR-011) на grammy-бот + Telegram Web App — приёмник лидов, уведомления менеджеру и CRUD каталога без отдельного логина и URL.
 order: 14
-status: proposed
+status: deprecated
 date: 2026-12-02
 supersedes: ADR-011
 ---

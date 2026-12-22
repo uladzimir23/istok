@@ -25,77 +25,78 @@ order: 0
 Впервые в проекте? → [[Архитектура знаний]] — карта слоёв документации и памяти за
 5 минут чтения.
 
-## Статус (2026-06-26)
+## Статус (2026-12-22)
 
 - ✅ **Phase 0 — SDD-каркас завершён (2026-05-01).**
-  - `CLAUDE.md` создан с видением, redaction policy, workflow.
-  - `.claude/skills/` — 7 базовых скиллов (session-log, git-workflow, redaction,
-    docs-writing, knowledge-graph, multi-audience-docs, snapshot).
-  - `.claude/agents/` — `docs-sync` и `adr-drafter`.
-  - `docs/` по Johnny Decimal — все 17 разделов с README.
-  - Бриф проекта и аудит as-is занесены.
-- ✅ **Phase 1 — ADR-каркас завершён (2026-05-01).** ADR-001..009. Цепочка по хостингу:
-  ADR-006 (VPS) → ADR-008 (GitHub Pages) → **ADR-009 (сервер агентства SYNC)** — актуальное.
-  ADR-001 superseded ADR-005 ещё до имплементации.
-- ✅ **Phase 1 — Имплементация завершена (2026-06-26).** `web/` (Next.js 16, App Router,
-  TS strict, FSD-lite) собрана. 26 MDX-товаров в `content/`, ~18 виджетов, SSG-карточки,
-  robots/sitemap/JsonLd.
-- 🟡 **Хостинг мигрирует с GitHub Pages на сервер агентства (ADR-009).** Репо-обвязка
-  готова: Dockerfile (под `web/`+`content/`), `infra/nginx/`, `deploy.yml` (GHCR + ssh,
-  SHA-пины). Деплой на `new.istokmebel.by` (порт 3007) — ждёт DNS + `DEPLOY_SSH_KEY` +
-  серверных шагов. Карта сервера — в волте `sync-agency-server`.
-- 🟡 **Tilda продолжает работать на `istokmebel.by`.** Не трогаем до cutover'а.
+- ✅ **Phase 1 — ADR-каркас завершён (2026-05-01).** ADR-001..009. Цепочка хостинга:
+  ADR-006 → ADR-008 → **ADR-009 (сервер агентства SYNC)** — актуальное.
+- ✅ **Phase 1 — Имплементация завершена (2026-06-26).** `apps/site/` (Next.js 16, App Router,
+  TS strict, Full FSD — ADR-015). 26 MDX-товаров, ~18 виджетов, SSG-карточки, CI-pipeline.
+- ✅ **DNS-cutover apex завершён (2026-09-18).** `istokmebel.by` и `www.istokmebel.by`
+  переведены на сервер агентства (89.169.54.11), SSL Let's Encrypt. Tilda отключена.
+- ✅ **FSD-lite → Full FSD (ADR-015, 2026-12-09).** Слои `views/` и `features/` добавлены;
+  `app/` реорганизован через route groups `(corporate)/` и `(catalog)/`.
+- ✅ **Phase 2 ADR-каркас завершён (2026-12-22).** ADR-016..018 приняты:
+  - ADR-016 — Layered DS Architecture (3 слоя: SCSS in-site, brand-tokens, design-system React)
+  - ADR-017 — Control Plane App (Vite + React + FSD + React Query)
+  - ADR-018 — packages/pb-schemas (Zod-схемы, shared)
+- ✅ **Specs 001..003 написаны (2026-12-22).** Детальные спеки для Phase 2 имплементации.
+- 🟡 **Phase 2 имплементация — не начата.** Три трека: DS migration, pb-schemas, control-plane.
+- 🟡 **Открытые задачи:** приёмник заявок, портфолио, цены «Элис», визуальный QA.
 
-### ADR landscape (2026-06-26)
+### ADR landscape (2026-12-22)
 
 | ADR | Название | Статус |
 |---|---|---|
 | ADR-001 | PocketBase as Backend | superseded by ADR-005 |
-| ADR-002 | Next.js 16 as Frontend | proposed |
-| ADR-003 | Brand Architecture: One Site Two Brands | proposed |
-| ADR-004 | SCSS Modules as Style Layer | proposed |
-| ADR-005 | Content-as-Code Phase 1 No Backend | proposed |
+| ADR-002 | Next.js 16 as Frontend | accepted |
+| ADR-003 | Brand Architecture: One Site Two Brands | accepted |
+| ADR-004 | SCSS Modules as Style Layer | accepted |
+| ADR-005 | Content-as-Code Phase 1 No Backend | accepted |
 | ADR-006 | Self-hosted Docker VPS Hosting | superseded by ADR-008 |
-| ADR-007 | Flat Repo Structure No Monorepo | proposed |
+| ADR-007 | Flat Repo Structure No Monorepo | superseded by ADR-012 |
 | ADR-008 | GitHub Pages Static Export Hosting | superseded by ADR-009 |
-| ADR-009 | Hetzner Agency Server Hosting | proposed (реализуется) |
-| ADR-010 | PocketBase Activation (Phase 2, static+rebuild) | proposed |
-| ADR-011 | Custom Admin SPA over PocketBase | proposed |
+| ADR-009 | Hetzner Agency Server Hosting | accepted |
+| ADR-010 | PocketBase Activation Phase 2 | accepted |
+| ADR-011 | Custom Admin SPA over PocketBase | **superseded by ADR-017** |
+| ADR-012 | Monorepo apps-packages Bun Workspaces | accepted |
+| ADR-013 | Hosting Migration to Hostfly VPS | accepted |
+| ADR-014 | Telegram Bot + TWA as Admin Interface | **deprecated** |
+| ADR-015 | Full FSD Layer Stack | accepted |
+| ADR-016 | Layered Design System Architecture | accepted |
+| ADR-017 | Control Plane App (Vite + React + FSD) | accepted |
+| ADR-018 | packages/pb-schemas Shared Zod Schemas | accepted |
 
-> Хостинг-цепочка: ADR-006 → ADR-008 → **ADR-009** (актуальный). ADR-009 → `accepted`
-> после первого успешного деплоя на `new.istokmebel.by`.
->
-> **Phase 2 открыта:** ADR-010 активирует PocketBase (БД + админка) по триггеру №1
-> из ADR-005 («редактор фабрики без git»). ADR-011 — кастомная SPA-админка поверх PB
-> для нетехнического редактора фабрики. Модель — static export + rebuild-webhook
-> (хостинг ADR-009 не меняется). Имплементация — после выката статики на сервер.
+### Спринт Phase 2 (старт после 2026-12-22)
 
-### ADR-номера в работе
+Три параллельных трека в порядке зависимостей:
 
-- `ADR-011` — Custom Admin SPA over PocketBase (proposed, superseded by ADR-014)
-- `ADR-014` — Telegram Bot + TWA as Admin Interface (proposed)
-- `ADR-015` — Full FSD Layer Stack (accepted)
+| # | Задача | Спек | Дней | Блокирует |
+|---|---|---|---|---|
+| 1 | `packages/pb-schemas` — Zod-схемы | Spec 003 | 0.5 | control-plane readers |
+| 2 | DS Migration: SCSS in-site + loadPaths | Spec 001 (часть A) | 1 | — |
+| 3 | `packages/brand-tokens` | Spec 001 (часть B) | 1 | — |
+| 4 | `packages/design-system` (React) | Spec 001 (часть C) | 1 | control-plane UI |
+| 5 | control-plane scaffold + auth + Shell | Spec 002 | 1 | pb-schemas, design-system |
+| 6 | control-plane: страницы товаров + проектов | Spec 002 | 1 | pb-schemas работает |
+| 7 | Удалить `apps/admin/` | ADR-017 | 0.1 | control-plane работает |
+
+**Итого: ~5–6 рабочих дней** (треки 1–4 параллельны).
 
 ## Текущий приоритет
 
-✅ **Phase 0, Phase 1 ADR-каркас и Phase 1 имплементация завершены.**
+✅ **Phase 0, Phase 1 (ADR + имплементация) завершены. DNS-cutover завершён.**
 
-⏳ **Поднять `new.istokmebel.by` на сервере (ADR-009):**
-1. **DNS** — A-запись `new.istokmebel.by` → `89.169.54.11`.
-2. **Секрет** `DEPLOY_SSH_KEY` в GitHub-репо istok.
-3. **Сервер** — `/opt/istok/docker-compose.yml`, host-vhost, `certbot --nginx`. Порт 3007
-   (по докам сервера; live не подтверждён — проверить `docker ps` перед деплоем).
+⏳ **Phase 2 — начинаем имплементацию:**
+1. `packages/pb-schemas` (Spec 003) — самая быстрая, разблокирует остальное.
+2. DS Migration (Spec 001) — SCSS переезжает в site, создаём пакеты brand-tokens и design-system.
+3. `apps/control-plane` bootstrap (Spec 002) — Vite SPA + auth + Shell + страницы.
 
-⏳ **Открытые задачи для выхода в прод (`istokmebel.by`):**
-4. **Приёмник заявок** — настроить реальный endpoint (Telegram-бот + Resend email),
-   задать `NEXT_PUBLIC_LEAD_ENDPOINT`.
-5. **Портфолио госзаказа** — страница `/proekty` готова (6 проектов в `content/projects/`,
-   content-as-code). Контент **иллюстративный** — заменить на реальные кейсы от клиента.
-6. **Цены на «Элис»** — от клиента (8 моделей × 3 размера), без них карточки без цен.
-7. **DNS-cutover** — перевести apex `istokmebel.by` с Tilda на сервер после финального QA
-   на `new.istokmebel.by`.
-8. **Визуальный QA брейкпоинтов** — пороги сместились ≤80px после миграции на токен-скейл
-   (ревью DS 2026-06-27); проверить вёрстку на границах sm/md/lg/xl.
+⏳ **Параллельно — открытые задачи для прода:**
+4. **Приёмник заявок** — `NEXT_PUBLIC_LEAD_ENDPOINT`: Telegram-бот + Resend.
+5. **Портфолио госзаказа** — реальные кейсы от клиента в `content/projects/`.
+6. **Цены на «Элис»** — от клиента (8 моделей × 3 размера).
+7. **Визуальный QA брейкпоинтов** — проверить вёрстку на границах sm/md/lg/xl.
 
 ## Ключевые документы
 
@@ -103,25 +104,23 @@ order: 0
 - [[Архитектура знаний]] — карта слоёв.
 - `~/Projects/istok/CLAUDE.md` — видение, стек, redaction.
 
-**Active scope (Phase 1 → cutover):**
+**Active scope (Phase 2):**
 - [[Бриф проекта]] — бренд-архитектура, 3 направления, каталог Элис.
-- [[Сайт as-is]] — что есть на Tilda, что отсутствует.
-- `docs/40 - Architecture/42 - ADR/` — ADR-001..009 (хостинг: ADR-009 актуальный,
-  ADR-006/008 superseded).
+- `docs/40 - Architecture/42 - ADR/` — ADR-001..018.
+- `docs/40 - Architecture/41 - Specs/` — Spec 001..003 (Phase 2 имплементация).
 
 ## Логи сессий
 
 - [[2026-05-01 03-30 ADR-каркас Phase 1]] — SDD-каркас + ADR-001..007 (init)
-- [[2026-06-26 23-24 Сверка docs с кодом, пивот на GitHub Pages]] — Phase 1 имплементация завершена, ADR-008, пивот на GH Pages
+- [[2026-06-26 23-24 Сверка docs с кодом, пивот на GitHub Pages]] — Phase 1 имплементация завершена
+- 2026-12-22 — Phase 2 planning: ADR-016..018, Spec 001..003, .claude harness migration
 
 ## Открытые вопросы (требуют ответа клиента)
 
 1. **Цены на «Элис».** Без них новый сайт остаётся «как Tilda» по контенту.
 2. **Доступы:** есть ли уже Яндекс.Метрика / GA4 / Meta Business / Telegram-бот?
-3. **Театральные кресла — есть ли каталог по ним такой же, как по «Элис»?** Сейчас
-   видны только модели по именам, без размеров/материалов/комплектаций.
-4. **Сертификаты, история компании, кейсы госзаказа** — какие документы можно получить
-   для страницы «О компании» и B2B-портфолио?
+3. **Театральные кресла — каталог?** Сейчас только имена, без размеров/материалов.
+4. **Сертификаты, кейсы госзаказа** — документы для страницы «О компании» и B2B-портфолио.
 
 ## Связанные
 

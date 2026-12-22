@@ -1,0 +1,28 @@
+{
+  "$schema": "https://claude.com/schemas/hooks.json",
+  "_note": "Хуки acme-core plugin. Регистрируются в .claude/settings.json. SessionStart печатает project banner; PreToolUse защищает git commit от plaintext-секретов.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/plugins/acme-core/hooks/session-start.sh"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/plugins/acme-core/hooks/pre-bash-guard.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

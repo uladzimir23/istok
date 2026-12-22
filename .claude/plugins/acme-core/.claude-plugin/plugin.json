@@ -1,0 +1,9 @@
+{
+  "name": "acme-core",
+  "description": "ACME methodology core: skills, commands, agents общие для всех проектов",
+  "version": "0.1.0",
+  "author": { "name": "sync-agency" },
+  "license": "LicenseRef-ACME-SourceAvailable",
+  "defaultEnabled": true,
+  "keywords": ["acme-core", "methodology", "sdd", "docs"]
+}
