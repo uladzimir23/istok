@@ -11,6 +11,7 @@ export const SITE = {
   telegram: "https://t.me/fomz1",
   viber: "viber://add?number=80293037755",
   instagram: "https://instagram.com/istok_etg",
+  instagramMebel: "https://www.instagram.com/istokmebel",
   address: {
     streetAddress: "ул. Зелёная, д. 31",
     addressLocality: "Березино",

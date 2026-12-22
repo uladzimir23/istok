@@ -66,9 +66,14 @@ export function Footer() {
           </p>
           <p className={styles.colMeta}>
             <a href={SITE.instagram} target="_blank" rel="noopener noreferrer">
-              Instagram
+              Instagram · Кресла
             </a>
             {" · "}
+            <a href={SITE.instagramMebel} target="_blank" rel="noopener noreferrer">
+              Instagram · Мебель
+            </a>
+          </p>
+          <p className={styles.colMeta}>
             <a href={SITE.telegram} target="_blank" rel="noopener noreferrer">
               Telegram
             </a>
