@@ -13,6 +13,7 @@
     "pb:seed": "bun scripts/pb/seed.ts",
     "pb:export": "bun scripts/pb/export.ts",
     "pb:seed-from-snapshot": "bun scripts/pb/seed-from-snapshot.ts",
+    "pb:gen-schemas": "bun scripts/pb/gen-schemas.ts",
     "generate:catalog": "bun scripts/generate-catalog.ts",
     "generate:catalog-html": "bun scripts/generate-html-catalog.ts"
   },
