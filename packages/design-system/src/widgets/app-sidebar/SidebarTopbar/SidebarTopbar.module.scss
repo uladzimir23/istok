@@ -1,0 +1,108 @@
+// SidebarTopbar — collapse-chevron + version + ⌘K row at sidebar top.
+
+.topbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 6px;
+  gap: 4px;
+}
+
+.collapseBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  isolation: isolate;
+  transition:
+    color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    transform var(--dur) var(--ease);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    transform: scale(0.6);
+    opacity: 0;
+    transition:
+      transform var(--dur) var(--ease),
+      opacity var(--dur-fast) var(--ease);
+    z-index: -1;
+  }
+  svg {
+    width: 14px;
+    height: 14px;
+    transition: transform var(--dur) var(--ease);
+    position: relative;
+    z-index: 1;
+  }
+}
+.collapseBtn:hover {
+  color: var(--ink);
+  border-color: var(--hairline);
+}
+.collapseBtn:hover::before {
+  transform: scale(1);
+  opacity: 1;
+}
+.collapseBtn:hover svg {
+  transform: translateX(-1px);
+}
+.collapseBtn[data-flipped]:hover svg { transform: translateX(1px) rotate(180deg); }
+.collapseBtn:active { transform: scale(0.92); }
+.collapseBtn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.collapseBtn[data-flipped] svg { transform: rotate(180deg); }
+
+.version {
+  flex: 1;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  letter-spacing: 0.02em;
+  transition: color var(--dur-fast) var(--ease);
+}
+.topbar:hover .version { color: var(--ink-muted); }
+
+.kbdBtn {
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 4px;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  flex-shrink: 0;
+  isolation: isolate;
+  transition: transform var(--dur-fast) var(--ease);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    transform: scale(0.6);
+    opacity: 0;
+    transition:
+      transform var(--dur) var(--ease),
+      opacity var(--dur-fast) var(--ease);
+    z-index: -1;
+  }
+}
+.kbdBtn:hover::before { transform: scale(1); opacity: 1; }
+.kbdBtn:active { transform: scale(0.94); }
+.kbdBtn:focus-visible { outline: none; box-shadow: var(--focus-ring); }

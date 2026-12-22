@@ -1,0 +1,50 @@
+// ═══════════════════════════════════════════════════════════════════
+// UA · MCP — Design tokens aggregator (SoT для всех apps).
+//
+// Source canon: design/brand-lab-clean.html.
+// 6 palettes × 2 themes, 3 font stacks, 3 radius sets, 5 hover motions,
+// 3 densities, 3 elevation levels — переключаются через data-* атрибуты
+// на <html>. Дефолты: warm · light · soft · subtle · cozy · editorial · soft.
+//
+// Публичный API — один импорт `@istok/design-system/tokens`.
+//
+// Порядок @use важен:
+//   1. Base scales — no dependencies (typography, spacing, radius, density,
+//      motion, z-index, layout)
+//   2. Color — определяет palette (--accent, --accent-tint, --card, etc.)
+//   3. Focus + frosted — depend on color-defined semantics
+//   4. Elevation — override palette-defined --shadow-*
+//   5. Hover-motion — depend on motion + color
+//   6. Legacy — depend on color, компоненты постепенно мигрируют прочь
+//
+// Расширения — новые файлы + новый @use здесь.
+// Не rename existing tokens — только add.
+// ═══════════════════════════════════════════════════════════════════
+
+// Base scales — no deps
+@use 'typography';
+@use 'spacing';
+@use 'radius';
+@use 'density';
+@use 'motion';
+@use 'z-index';
+@use 'layout';
+
+// Color — определяет palette semantics
+@use 'color';
+
+// Network brand colors — per-adapter identity tokens (--net-applovin etc.)
+@use 'networks';
+
+// Depend on color
+@use 'focus';
+@use 'frosted';
+
+// Overrides palette-defined shadows
+@use 'elevation';
+
+// Depend on motion + color
+@use 'hover-motion';
+
+// Legacy aliases (bridge)
+@use 'legacy';

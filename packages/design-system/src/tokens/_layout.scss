@@ -1,0 +1,49 @@
+// ═══════════════════════════════════════════════════════════════════
+// Layout tokens — canonical sizes для shell'ов.
+// Breakpoint mixin'ы — в _breakpoints.scss отдельно.
+// ═══════════════════════════════════════════════════════════════════
+
+:root {
+  --content-max:   1240px;
+  /* Legacy: --sidebar-width переименован в --nav-sidebar-w чтобы не
+     конфликтовать с per-instance var'ом у layout/Sidebar primitive.
+     Alias оставлен временно на случай сторонних consumer'ов. */
+  --nav-sidebar-w: 240px;
+  --sidebar-width: var(--nav-sidebar-w);
+
+  /* ── App shell sidebar rail (ADR-055) ──────────────────────────────
+     Используются в apps/control-plane/src/app/Layout/*. --sidebar-rail
+     переключается через useSidebar hook (data-sidebar attribute на
+     <html>). Peek-overlay не меняет --sidebar-rail — это fixed-positioned
+     поверх in-flow rail. */
+  --sidebar-rail-collapsed:   60px;
+  --sidebar-rail-expanded:    240px;
+  --sidebar-rail:             var(--sidebar-rail-expanded);
+  --sidebar-item-h:           32px;
+  --sidebar-icon-size:        16px;
+  // Peek (hover-expanded) uses SAME width as pinned expanded for visual
+  // consistency — no width jump between hover-peek and toggle-open.
+  --sidebar-peek-width:       var(--sidebar-rail-expanded);
+  --sidebar-peek-delay-open:   80ms;
+  --sidebar-peek-delay-close: 160ms;
+
+  /* Mobile-safe топ-бар для burger + brand + user avatar */
+  --top-bar-h: 60px;
+
+  /* Breakpoint values — для reference (для @media используй bp mixin'ы) */
+  --bp-sm:  640px;   /* small phones */
+  --bp-md:  768px;   /* large phones / small tablets — mobile ends */
+  --bp-lg:  1024px;  /* tablets landscape / small laptops — desktop starts */
+  --bp-xl:  1280px;  /* desktop */
+  --bp-2xl: 1536px;  /* large desktop */
+}
+
+/* ── Sidebar rail switch via <html data-sidebar> ─────────────────────
+   useSidebar() hook проставляет этот атрибут. CSS сам переключает
+   --sidebar-rail → shell grid-template-columns реагирует через transition. */
+[data-sidebar='collapsed'] {
+  --sidebar-rail: var(--sidebar-rail-collapsed);
+}
+[data-sidebar='expanded'] {
+  --sidebar-rail: var(--sidebar-rail-expanded);
+}

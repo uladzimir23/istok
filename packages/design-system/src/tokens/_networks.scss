@@ -1,0 +1,24 @@
+// ═══════════════════════════════════════════════════════════════════
+// Network brand colors — per-adapter identity tokens.
+//
+// Используем в NetworksTable / DashboardOverview / Charts для визуальной
+// dedup'а между сетями. Значения из Dashboard prototype (2026-09-28)
+// подобраны так чтобы:
+//  - контрастировали друг с другом на equal-brightness axis
+//  - хорошо смотрелись как chart bars / dot indicators / netlogo backgrounds
+//  - работали и в light, и в dark themes без изменения (константы, не token'ы)
+//
+// Расширения — добавлять для новых сетей (tiktok-business, moloco, ...)
+// сохраняя distinctness с existing palette.
+// ═══════════════════════════════════════════════════════════════════
+
+:root {
+  --net-applovin:  #FFCB3D; // gold — warmth associated with high volume
+  --net-unity:     #F98B78; // coral — playable/creative-forward
+  --net-mintegral: #A9C7F2; // sky — measured/analytical
+  --net-meta:      #C9CBF1; // lavender — social/audience
+  --net-google:    #A9DCC4; // mint — programmatic/scale
+  --net-tiktok:    #FE2C55; // TikTok pink
+  --net-liftoff:   #7B61FF; // liftoff purple (placeholder)
+  --net-moloco:    #2ECC71; // moloco green (placeholder)
+}

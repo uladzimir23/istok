@@ -1,0 +1,15 @@
+// ═══════════════════════════════════════════════════════════════════
+// Frosted surface tokens — для элементов над градиентным bg (main paper).
+// Использует var(--card), поэтому @use ПОСЛЕ color.scss в aggregator'е.
+// ═══════════════════════════════════════════════════════════════════
+
+:root {
+  --frosted-bg:           color-mix(in srgb, var(--card) 28%, transparent);
+  --frosted-blur:         blur(2px);
+  // Medium variant — filter aside, sticky panels.
+  --frosted-bg-medium:    color-mix(in srgb, var(--card) 72%, transparent);
+  --frosted-blur-medium:  blur(6px) saturate(1.4);
+  // Strong variant for sidebar + dropdown menus (visible blur).
+  --frosted-bg-strong:    color-mix(in srgb, var(--card) 52%, transparent);
+  --frosted-blur-strong:  blur(12px) saturate(1.8);
+}

@@ -1,0 +1,45 @@
+// DeltaBadge — mini pill с trend arrow (+12% ↑, -9% ↓).
+// Используется рядом с hero-числом KpiTile или в table row.
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  line-height: var(--lh-normal);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sm {
+  padding: 1px 6px;
+  font-size: 11px;
+  gap: 2px;
+}
+
+.md {
+  font-size: 12px;
+}
+
+.arrow {
+  font-size: 0.9em;
+  line-height: 1;
+}
+
+.positive {
+  color: var(--ok);
+  background: var(--ok-tint);
+}
+
+.negative {
+  color: var(--danger);
+  background: var(--danger-tint);
+}
+
+.neutral {
+  color: var(--ink-muted);
+  background: var(--surface);
+}

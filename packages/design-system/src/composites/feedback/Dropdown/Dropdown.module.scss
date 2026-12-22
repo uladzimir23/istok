@@ -1,0 +1,217 @@
+// Dropdown — control-plane local fork. Modern styles baked in.
+// Blue-tint hover pill scheme (matches sidebar NavItem var(--blue) 5%/15%).
+
+.wrapper {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.triggerWrap {
+  display: flex;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+}
+
+// Nav variant — simple hairline border for sidebar triggers.
+.triggerWrapNav {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+}
+
+// Field variant — input-like border/shadow for form selects.
+.triggerWrapField {
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--field-shadow);
+  outline: 3px solid transparent;
+  outline-offset: 0;
+  transition:
+    background-color var(--dur-slow) var(--ease),
+    border-color var(--dur-slow) var(--ease),
+    box-shadow var(--dur-slow) var(--ease),
+    outline-color var(--dur-slow) var(--ease);
+}
+.triggerWrapField:hover {
+  background: var(--surface);
+  border-color: var(--hairline-soft);
+  box-shadow: var(--field-shadow-hover);
+}
+.triggerWrapField:focus-within {
+  border-color: var(--hairline);
+  box-shadow: var(--field-shadow-hover);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 220px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  background: var(--frosted-bg-medium);
+  backdrop-filter: var(--frosted-blur-medium);
+  -webkit-backdrop-filter: var(--frosted-blur-medium);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 600;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px) scale(0.96);
+  transform-origin: top left;
+  transition:
+    opacity var(--dur) var(--ease-io),
+    transform var(--dur) var(--ease-io);
+}
+
+.menu[data-open] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.menu[data-align='end'] { left: auto; right: 0; transform-origin: top right; }
+
+.menu[data-side='top'] {
+  top: auto;
+  bottom: calc(100% + 4px);
+  transform: translateY(6px) scale(0.96);
+  transform-origin: bottom left;
+}
+.menu[data-side='top'][data-align='end'] { transform-origin: bottom right; }
+.menu[data-side='top'][data-open] { transform: translateY(0) scale(1); }
+
+// ── Item — blue-pill hover (matches sidebar NavItem + Button scheme).
+// No scale: fade-in only. Pill is `::before` behind content (z-index: -1,
+// isolate on parent) so icon/text stay crisp.
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: var(--sidebar-item-h, 32px);
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--ink-strong);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: start;
+  isolation: isolate;
+  transition: color var(--dur-fast) var(--ease-io);
+}
+
+.item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--blue) 5%, transparent);
+  box-shadow:
+    var(--shadow-md),
+    inset 0 0 5px 5px color-mix(in srgb, var(--blue-dark) 2%, transparent);
+  border-radius: inherit;
+  opacity: 0;
+  transform: scale(0.9);
+  transform-origin: center;
+  transition:
+    transform var(--dur) var(--ease-io),
+    opacity var(--dur-fast) var(--ease-io);
+  z-index: -1;
+}
+.item:hover::before,
+.item:focus-visible::before {
+  opacity: 1;
+  transform: scale(1);
+}
+.item:active::before { transform: scale(0.98); }
+.item:focus-visible { outline: none; }
+
+.item svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--ink-muted);
+  transition: color var(--dur-fast) var(--ease-io);
+}
+.item:hover svg,
+.item:focus-visible svg {
+  color: var(--ink-strong);
+}
+
+.itemLabel {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item[data-danger] {
+  color: var(--danger);
+}
+.item[data-danger]::before {
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+  box-shadow:
+    var(--shadow-md),
+    inset 0 0 5px 5px color-mix(in srgb, var(--danger) 2%, transparent);
+}
+.item[data-danger] svg { color: var(--danger); }
+
+.item[data-active] {
+  color: var(--ink-strong);
+}
+.item[data-active]::before {
+  background: color-mix(in srgb, var(--blue) 15%, transparent);
+  box-shadow:
+    var(--shadow-md),
+    inset 0 0 5px 5px color-mix(in srgb, var(--blue-dark) 2%, transparent);
+  opacity: 1;
+  transform: scale(1);
+}
+
+.itemMeta {
+  margin-left: auto;
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.01em;
+  flex: 0 0 auto;
+}
+
+.separator {
+  height: 1px;
+  background: var(--hairline);
+  margin: 3px 2px;
+}
+
+// Matches sidebar NavSection.heading — 9px mono uppercase, ink-faint —
+// so the dropdown reads as a continuation of the sidebar, not a different surface.
+.heading {
+  padding: 8px 10px 3px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu, .item, .item::before { transition: none; }
+}

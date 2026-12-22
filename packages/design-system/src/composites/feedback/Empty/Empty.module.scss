@@ -1,0 +1,57 @@
+// Empty — brand-lab .empty-variant canon.
+
+.empty {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: var(--space-6) var(--space-4);
+  background: var(--card);
+  text-align: center;
+}
+
+.icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-3);
+}
+.icon svg { width: 24px; height: 24px; }
+
+.accent .icon {
+  background: var(--accent-tint);
+  border-color: color-mix(in srgb, var(--accent) 25%, transparent);
+  color: var(--accent);
+}
+
+.danger .icon {
+  background: var(--danger-tint);
+  border-color: color-mix(in srgb, var(--danger) 25%, transparent);
+  color: var(--danger);
+}
+
+.title {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--ink-strong);
+}
+
+.description {
+  margin: 0 auto var(--space-4);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  color: var(--ink-muted);
+  max-width: 32ch;
+  line-height: 1.55;
+}
+
+.action {
+  display: inline-flex;
+  gap: 8px;
+}

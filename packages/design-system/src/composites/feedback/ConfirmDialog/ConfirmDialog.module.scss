@@ -1,0 +1,56 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  text-align: center;
+}
+
+.icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink-muted);
+  background: var(--surface);
+}
+.icon svg {
+  width: 22px;
+  height: 22px;
+}
+.icon[data-variant='danger'] {
+  color: var(--danger);
+  background: var(--danger-tint);
+}
+.icon[data-variant='warn'] {
+  color: var(--warn);
+  background: var(--warn-tint);
+}
+.icon[data-variant='info'] {
+  color: var(--accent);
+  background: var(--accent-tint);
+}
+
+.desc {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  color: var(--ink-muted);
+  line-height: 1.55;
+  max-width: 44ch;
+}
+
+.hint {
+  margin: 0;
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--hairline);
+  line-height: 1.5;
+  max-width: 44ch;
+}

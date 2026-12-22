@@ -1,0 +1,64 @@
+// Breadcrumb — brand-lab .breadcrumb canon.
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  color: var(--ink-muted);
+}
+
+.breadcrumb :global(a) {
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding: 3px 8px;
+  border-radius: max(0px, calc(var(--radius-md) - 3px));
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+.breadcrumb :global(a:hover) {
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.sep {
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  pointer-events: none;
+}
+.sep svg { width: 12px; height: 12px; }
+
+// Current item — играет роль page title (ADR-047 pilot 2026-10-03: когда убран
+// отдельный PageHeader с list pages, breadcrumb current становится заголовком).
+.current {
+  color: var(--ink-strong);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.2;
+  padding: 3px 8px;
+}
+.current :global(em) {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.home {
+  padding: 4px 6px !important;
+  display: inline-flex !important;
+  align-items: center;
+}
+.home svg { width: 14px; height: 14px; }
+
+.crumbSegment {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

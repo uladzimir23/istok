@@ -1,0 +1,37 @@
+// Tabs — brand-lab .tabs canon.
+
+.list {
+  display: flex;
+  border-bottom: 1px solid var(--hairline);
+  gap: 0;
+  margin-bottom: var(--space-4);
+  overflow-x: auto;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+.trigger {
+  padding: 8px 14px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-bottom: -1px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.trigger:hover { color: var(--ink); }
+
+.trigger[data-active],
+.trigger[aria-selected='true'] {
+  color: var(--ink-strong);
+  border-bottom-color: var(--accent);
+}
+
+.panel {
+  padding-top: var(--space-3);
+}

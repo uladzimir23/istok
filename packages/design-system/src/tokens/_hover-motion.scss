@@ -1,0 +1,57 @@
+// ═══════════════════════════════════════════════════════════════════
+// Hover motion — brand-lab canon.
+// В отличие от других _*.scss, здесь **CSS-правила**, не только tokens.
+// Активируются через [data-hover='lift' | 'glow' | 'scale' | 'none'].
+// ═══════════════════════════════════════════════════════════════════
+
+/* Baseline transitions на всех interactive surfaces */
+.card-block, .comp, .kpi,
+button, .oauth-btn,
+[class*='btn'], [class*='card'] {
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+/* ═ LIFT — приподнимает + soft shadow ═ */
+[data-hover='lift'] button:hover:not(:disabled):not([data-nohover]):not([class*='collapseBtn']),
+[data-hover='lift'] [class*='btn']:hover:not(:disabled):not([data-nohover]),
+[data-hover='lift'] [class*='oauthBtn']:hover:not(:disabled):not([data-nohover]),
+[data-hover='lift'] [class*='card']:hover:not([data-nohover]),
+[data-hover='lift'] [class*='kpi']:hover:not([data-nohover]) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ═ GLOW — soft accent-tint ring ═ */
+[data-hover='glow'] button:hover:not(:disabled):not([data-nohover]):not([class*='collapseBtn']),
+[data-hover='glow'] [class*='btn']:hover:not(:disabled):not([data-nohover]),
+[data-hover='glow'] [class*='oauthBtn']:hover:not(:disabled):not([data-nohover]) {
+  box-shadow:
+    0 0 0 4px var(--accent-tint),
+    0 0 24px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+[data-hover='glow'] input:focus,
+[data-hover='glow'] select:focus,
+[data-hover='glow'] textarea:focus {
+  box-shadow:
+    0 0 0 4px var(--accent-tint),
+    0 0 20px color-mix(in srgb, var(--accent) 30%, transparent) !important;
+}
+
+/* ═ SCALE — intentionally no-op globally.
+   Historically applied scale+::before overlay to every button/card. Removed:
+   the pseudo-element couldn't scale with its host (it's an in-flow absolute),
+   and the `background: currentColor` tint fought with per-component pills.
+   Scale/press is now owned per-component (see shared/ui/_primitives/Button,
+   shared/ui/_overlays/Dropdown, widgets/shell/app-sidebar/*).
+   Still safe to set [data-hover='scale'] — it's a no-op selector. */
+
+/* ═ NONE — kill all hovers ═ */
+[data-hover='none'] * {
+  transform: none !important;
+  box-shadow: none !important;
+  transition: none !important;
+}

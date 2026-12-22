@@ -1,5 +1,41 @@
 import { useQuery } from "@tanstack/react-query";
+import {
+  Badge,
+  DataTable,
+  type DataTableColumn,
+  Empty,
+  PageHeader,
+  Spinner,
+} from "@istok/design-system";
+import type { Product } from "@istok/pb-schemas";
 import { getProducts } from "@/shared/lib/readers/products";
+
+const COLUMNS: DataTableColumn<Product>[] = [
+  {
+    key: "name",
+    header: "Название",
+    render: (p) => p.name,
+    sortable: true,
+    sortAccessor: (p) => p.name,
+  },
+  {
+    key: "category",
+    header: "Категория",
+    render: (p) => p.category,
+    sortable: true,
+    sortAccessor: (p) => p.category,
+  },
+  {
+    key: "published",
+    header: "Статус",
+    render: (p) =>
+      p.published ? (
+        <Badge variant="ok">Опубликован</Badge>
+      ) : (
+        <Badge variant="warn">Черновик</Badge>
+      ),
+  },
+];
 
 export function ProductsPage() {
   const { data, isLoading, error } = useQuery({
@@ -7,30 +43,26 @@ export function ProductsPage() {
     queryFn: getProducts,
   });
 
-  if (isLoading) return <p>Загрузка...</p>;
-  if (error) return <p style={{ color: "red" }}>Ошибка: {String(error)}</p>;
-
   return (
-    <div>
-      <h1 style={{ fontSize: 20, fontWeight: 700, marginBottom: 16 }}>Товары</h1>
-      <table style={{ width: "100%", borderCollapse: "collapse" }}>
-        <thead>
-          <tr>
-            {["Название", "Категория", "Опубликован"].map((h) => (
-              <th key={h} style={{ textAlign: "left", padding: "8px 12px", borderBottom: "2px solid #e5e7eb" }}>{h}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {data?.map((p) => (
-            <tr key={p.slug}>
-              <td style={{ padding: "8px 12px", borderBottom: "1px solid #f3f4f6" }}>{p.name}</td>
-              <td style={{ padding: "8px 12px", borderBottom: "1px solid #f3f4f6" }}>{p.category}</td>
-              <td style={{ padding: "8px 12px", borderBottom: "1px solid #f3f4f6" }}>{p.published ? "✓" : "—"}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <>
+      <PageHeader
+        title="Товары"
+        subtitle={data ? `${data.length} позиций` : undefined}
+      />
+
+      {isLoading && <Spinner size="lg" />}
+      {error && <p style={{ color: "var(--danger)" }}>Ошибка: {String(error)}</p>}
+      {data && data.length === 0 && (
+        <Empty title="Товаров нет" description="Добавьте товары через PocketBase." />
+      )}
+      {data && data.length > 0 && (
+        <DataTable
+          rows={data}
+          columns={COLUMNS}
+          rowKey={(p) => p.slug}
+          pageSize={25}
+        />
+      )}
+    </>
   );
 }

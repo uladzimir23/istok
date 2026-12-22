@@ -1,0 +1,304 @@
+// AppSidebar shell (ADR-055 Phase B+C — restored .inner overlay pattern).
+//
+// Архитектура:
+//   .sidebar (outer) — grid child, position: relative, ВСЕГДА width 100%
+//     = var(--sidebar-rail) (60 или 240). Grid cell не меняется от peek.
+//   .inner  — position: absolute inset: 0, width 100% в rail. На :hover
+//     width → 280px + box-shadow. Transition плавный через --dur + ease.
+//
+// Текст/лейблы: fade через opacity 0→1 + max-width 0→auto, скоординировано
+// с inner transition. В rail лейблы visibility:hidden + width 0 (icons
+// центрированы, место не занимают). В peek — видны с stagger-delay.
+//
+// Grid cell at --sidebar-rail never changes on hover → контент НЕ reflows.
+// Peek — чисто визуальный overlay через z-index.
+
+.sidebar {
+  position: relative;
+  grid-area: sidebar;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  isolation: isolate;
+  box-sizing: border-box;
+  z-index: var(--z-sidebar-rail, 20);
+}
+
+.inner {
+  position: absolute;
+  // Floating pill: 4px margin all sides + rounded corners.
+  // Centering math: margin(4) + inner-pad(8) + link-pad(6) + tile(24)/2 = 30 = rail/2
+  top: 4px;
+  left: 4px;
+  bottom: 4px;
+  width: calc(100% - 8px);
+  background: var(--frosted-bg-strong);
+  backdrop-filter: var(--frosted-blur-strong);
+  -webkit-backdrop-filter: var(--frosted-blur-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 8px 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 18px;
+  transition:
+    width var(--dur) var(--ease-io),
+    background var(--dur) var(--ease-io),
+    box-shadow var(--dur) var(--ease-io);
+}
+
+// Top row — [CollapseToggle | AccountPicker] at top of sidebar.
+.topRow {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 -8px; // bleed to inner edges
+  padding: 10px;
+}
+
+// ── Peek (collapsed + hover) ─────────────────────────────────────────
+// Inner expands from 60 → 280 absolute (sidebar outer still 60 in grid).
+// Sidebar z-index raised to float above content without reflow.
+.sidebar[data-collapsed='true']:hover {
+  z-index: var(--z-sidebar-peek, 30);
+}
+// Peek — on hover OR when any dropdown/menu trigger inside sidebar is open.
+// :has() keeps peek open while AccountPicker dropdown or any accordion is active,
+// so sidebar doesn't collapse out from under the open menu.
+// Only width changes here; bg/border/shadow live in the shared hover rule below
+// so expanded sidebar gets the same visual bump without width reflow.
+.sidebar[data-collapsed='true']:hover .inner,
+.sidebar[data-collapsed='true']:has(:global([aria-haspopup='menu'][aria-expanded='true'])) .inner {
+  width: calc(var(--sidebar-peek-width, 280px) - 4px);
+  transition: width var(--dur) var(--ease-io);
+}
+
+// Shared hover visual bump — applies in BOTH expanded and collapsed+peek.
+// Pulls the sidebar one layer closer to the user: slightly bluer frosted bg,
+// deeper drop shadow with a soft blue cast, and a hairline inset border that
+// crisps the floating pill edge against the dot-field.
+.sidebar:hover .inner,
+.sidebar:has(:global([aria-haspopup='menu'][aria-expanded='true'])) .inner {
+  background:
+    linear-gradient(color-mix(in srgb, var(--blue) 1.2%, transparent), color-mix(in srgb, var(--blue) 1.2%, transparent)),
+    var(--frosted-bg-strong);
+  box-shadow:
+    0 6px 14px -8px color-mix(in srgb, var(--blue-dark) 8%, rgba(0, 0, 0, 0.04)),
+    0 1px 3px -1px rgba(0, 0, 0, 0.03),
+    inset 0 0 0 1px color-mix(in srgb, var(--blue-dark) 2.5%, transparent);
+  transition:
+    background var(--dur) var(--ease-io),
+    box-shadow var(--dur) var(--ease-io);
+}
+
+// Same selector-expansion for all rail→peek flip rules (text fade, chevron
+// hide, QuickSearch grow, etc). We alias ':hover' with ':has()' by splitting.
+.sidebar[data-collapsed='true']:has(:global([aria-haspopup='menu'][aria-expanded='true'])) {
+  z-index: var(--z-sidebar-peek, 50);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline) transparent;
+  &::-webkit-scrollbar { width: 6px; }
+  &::-webkit-scrollbar-thumb { background: var(--hairline); border-radius: 3px; }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// RAIL-MODE (collapsed + NOT hover) — hide text with smooth fade
+// ═══════════════════════════════════════════════════════════════════
+
+// Textual bits: smooth opacity + visibility fade. max-width shrinks so layout
+// doesn't reserve space in rail. All with --ease-io (no bounce), symmetric.
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='label']),
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='heading']),
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='count']),
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='text']),
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='info']),
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='eyebrow']),
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='statusLabel']),
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='statusEndpoint']),
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='version']) {
+  opacity: 0;
+  visibility: hidden;
+  max-width: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-fast) var(--ease-io),
+    visibility 0s linear var(--dur-fast),
+    max-width var(--dur) var(--ease-io);
+}
+// Peek — fade back in; opacity transitions AFTER sidebar has started expanding.
+.sidebar[data-collapsed='true']:hover :global([class*='label']),
+.sidebar[data-collapsed='true']:hover :global([class*='heading']),
+.sidebar[data-collapsed='true']:hover :global([class*='count']),
+.sidebar[data-collapsed='true']:hover :global([class*='text']),
+.sidebar[data-collapsed='true']:hover :global([class*='info']),
+.sidebar[data-collapsed='true']:hover :global([class*='eyebrow']),
+.sidebar[data-collapsed='true']:hover :global([class*='statusLabel']),
+.sidebar[data-collapsed='true']:hover :global([class*='statusEndpoint']),
+.sidebar[data-collapsed='true']:hover :global([class*='version']) {
+  opacity: 1;
+  visibility: visible;
+  max-width: 300px;
+  transition:
+    opacity var(--dur) var(--ease-io) calc(var(--sidebar-peek-delay-open, 80ms) + 40ms),
+    visibility 0s linear var(--sidebar-peek-delay-open, 80ms),
+    max-width var(--dur) var(--ease-io) var(--sidebar-peek-delay-open, 80ms);
+}
+
+// Rail: inside .head slot, hide heading text (divider line always visible per NavSection default).
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='heading']) {
+  display: none;
+}
+
+// Rail: pill works same as expanded (slide-in on hover, static on active).
+
+// Icons stay in FIXED positions regardless of state — no teleport on hover-leave.
+// Padding = (--sidebar-rail-collapsed − 28px tile) / 2 = (60 - 28) / 2 = 16px
+// → icon centered in 60px rail, same left position in 280px peek.
+// Labels appear/disappear to the right (max-width + opacity).
+// Scoped to .sidebar to avoid matching global [class*='link'].
+
+// Uniform padding (6px) on all rows — no state-specific override.
+// Inner padding 10px + link padding 6px + tile 28px = 60px rail (centered).
+.sidebar :global([class*='link']) {
+  padding: 6px 10px 6px 6px;
+}
+.sidebar :global([class*='switcher']) {
+  padding: 6px 10px 6px 6px;
+}
+.sidebar :global([class*='statusPill']) {
+  padding: 6px 10px 6px 6px;
+}
+
+// Rail: hide kbdBtn (⌘K); only collapse-chevron remains in metaRow
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='kbdBtn']) {
+  display: none;
+}
+
+// Rail: collapse gap on flex rows — hidden labels still reserve gap space,
+// pushing icons rightward and clipping them in 60px rail.
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='link']),
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='trigger']),
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='btn']),
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='statusPill']) {
+  gap: 0;
+}
+
+// Rail: hide QuickSearch kbd + placeholder; AccountPicker becomes icon-only.
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='kbd']),
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='placeholder']) {
+  display: none;
+}
+// Rail: hide AccountPicker.
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='picker']) {
+  display: none;
+}
+// Rail: QuickSearch btn — 32x32 square icon-only button, centered, borderless.
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='wrap']) :global([class*='btn']) {
+  width: var(--sidebar-item-h, 32px);
+  min-width: var(--sidebar-item-h, 32px);
+  max-width: var(--sidebar-item-h, 32px);
+  margin: 0 auto;
+  padding: 0;
+  justify-content: center;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+
+// Note: inner padding is now uniform (10px) in both states — no override.
+// Icons center via math: inner-pad(10) + link-pad(6) + tile(28) + link-pad(6) + inner-pad(10) = 60px rail.
+
+// Rail: force childrenWrap collapsed. Only override grid-template-rows (which
+// transitions via SidebarAccordion's --dur-slow + --ease-io). Don't zero
+// margin/padding — those are clipped by overflow:hidden anyway and animating
+// them would require extra transition props. Grid-rows animation carries the
+// collapse smoothly in sync with the sidebar width animation.
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='childrenWrap']) {
+  grid-template-rows: minmax(0, 0fr) !important;
+}
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='chevron']) {
+  display: none;
+}
+
+// Rail: per-item tooltip via ::after (NavItem.module.scss sets up ::after;
+// we enable visibility here). overflow: visible on inner so tooltip escapes.
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) .inner {
+  overflow: visible;
+}
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) .nav {
+  overflow-y: auto;
+  overflow-x: visible;
+}
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='link'])::after {
+  display: block;
+}
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='link']):hover::after,
+.sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='link']):focus-visible::after {
+  opacity: 1;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// MOBILE / TABLET (<1024px) — off-canvas drawer
+// ═══════════════════════════════════════════════════════════════════
+@media (max-width: 1023px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100dvh;
+    width: min(85vw, 320px);
+    z-index: var(--z-modal, 500);
+    transform: translateX(-100%);
+    transition: transform var(--dur-slow, 320ms) var(--ease);
+    box-shadow: var(--shadow-md);
+  }
+  .sidebar[data-mobile-open='true'] {
+    transform: translateX(0);
+  }
+  .inner {
+    position: relative;
+    width: 100%;
+    border-right: 0;
+    box-shadow: none;
+  }
+  // Mobile ignores collapsed rail-mode — always behaves as expanded drawer.
+  .sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='label']),
+  .sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='heading']),
+  .sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='text']),
+  .sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='info']),
+  .sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='eyebrow']),
+  .sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='statusLabel']),
+  .sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='version']) {
+    opacity: 1;
+    max-width: none;
+  }
+  .sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='link']) {
+    padding: 6px 10px;
+    justify-content: flex-start;
+  }
+  .sidebar[data-collapsed='true']:not(:hover):not(:has(:global([aria-haspopup='menu'][aria-expanded='true']))) :global([class*='divider']) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar, .inner, :global([class*='label']), :global([class*='text']) {
+    transition: none !important;
+  }
+}

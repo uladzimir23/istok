@@ -1,0 +1,24 @@
+// ═══════════════════════════════════════════════════════════════════
+// Z-index scale — semantic layers.
+// Использовать var'ы, не magic-numbers, чтобы layer'ы не наезжали.
+// ═══════════════════════════════════════════════════════════════════
+
+:root {
+  --z-below:    -1;
+  --z-base:      0;
+  --z-raised:   10;
+  --z-dropdown: 100;
+  --z-sticky:   200;
+  --z-overlay:  400;
+  --z-modal:    500;
+  --z-toast:   1000;
+
+  /* ── App shell stack (ADR-055) ──────────────────────────────────────
+     Semantic names для sidebar/peek/topbar/tooltip stack. Избегаем
+     коллизий между peek-overlay (должен быть выше контента, но ниже
+     modal/tooltip) и прочими слоями. */
+  --z-topbar:           20;
+  --z-sidebar-rail:     40;
+  --z-sidebar-peek:     50;
+  --z-tooltip:         700;
+}

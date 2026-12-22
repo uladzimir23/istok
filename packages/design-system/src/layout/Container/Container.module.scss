@@ -1,0 +1,9 @@
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  padding-inline: var(--container-pad-x);
+}
+
+.centered {
+  margin-inline: auto;
+}

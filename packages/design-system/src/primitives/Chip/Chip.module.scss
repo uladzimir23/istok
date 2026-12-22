@@ -1,0 +1,163 @@
+// Chip — dot ↔ pill morph on activate. Transparent at rest, blue fill
+// when active. Count stays visible in both states (muted → white-ish).
+
+$ease-morph: cubic-bezier(0.65, 0, 0.35, 1);
+
+.chip {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  border: 0;
+  // Левый слот = 20px (14px icon-slot + 6px gap). Dot/icon центрируются
+  // в этом слоте → совпадают при переключении active/idle и при наличии
+  // svg иконки как children. Было padding-left = chip-pad-x + 12; dot на
+  // left: 16px → центр dot'а (18px) ≠ центру иконки (21px) = асимметрия.
+  padding: var(--chip-pad-y, 8px) var(--chip-pad-x, 14px) var(--chip-pad-y, 8px) calc(var(--chip-pad-x, 14px) + 20px);
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm, 13px);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: fit-content;
+  &[data-block] { width: 100%; }
+  line-height: 1;
+  transition:
+    color var(--dur-fast) var(--ease-io),
+    padding-left var(--dur-slow) $ease-morph;
+  -webkit-tap-highlight-color: transparent;
+}
+
+// Dot ↔ pill morph via ::before — single element doing double duty.
+// Dot центр = chip-pad-x + 7 (center of 14px slot). Left = center - 2
+// (half dot width) → chip-pad-x + 5.
+.chip::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: calc(var(--chip-pad-x, 14px) + 5px);
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  opacity: 1;
+  background: color-mix(in srgb, var(--ink) 20%, transparent);
+  border-radius: var(--radius-full, 999px);
+  transform: translateY(-50%);
+  transition:
+    width            var(--dur-slow) $ease-morph,
+    height           var(--dur-slow) $ease-morph,
+    left             var(--dur-slow) $ease-morph,
+    top              var(--dur-slow) $ease-morph,
+    transform        var(--dur-slow) $ease-morph,
+    background-color var(--dur-fast) var(--ease-io),
+    opacity          var(--dur-fast) var(--ease-io);
+}
+
+
+// SVG transition — used when icon is passed as children (nav tabs).
+.chip svg {
+  transition:
+    transform var(--dur) var(--ease-io),
+    opacity   var(--dur) var(--ease-io);
+}
+
+// Make icon + text sit inline when icon is inside the content span.
+.chip:has(svg) > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.chip:not(:has(svg)):not([data-active]):hover { color: var(--blue); }
+.chip:not(:has(svg)):not([data-active]):hover::before { background: color-mix(in srgb, var(--ink) 40%, transparent); }
+.chip:active { transform: scale(0.96); }
+
+// Active — pill fully expanded; ::before provides fill (same pattern as NavItem + icon chip).
+.chip[data-active] {
+  color: var(--blue);
+  font-weight: 500;
+  padding-left: var(--chip-pad-x, 14px);
+}
+.chip[data-active]::before {
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  opacity: 1;
+  transform: none;
+  background: color-mix(in srgb, var(--blue) 15%, transparent);
+  box-shadow:
+    var(--shadow-md),
+    inset 0 0 5px 5px color-mix(in srgb, var(--blue-dark) 2%, transparent);
+  border-radius: var(--radius-md);
+}
+
+// ── Icon chip variant ─────────────────────────────────────────────────
+// When an SVG icon is passed as children: reduced padding, dot hidden at rest.
+// Active: matches NavItem active::before pattern (blue 15% + shadow).
+// Icon-chip: icon рендерится как inline child. Padding-left = chip-pad-x
+// → icon начинается в chip-pad-x, его центр = chip-pad-x + 7
+// (icon 14px wide, center at left + 7). Это совпадает с центром dot'а
+// non-icon версии (dot at chip-pad-x + 5, width 4, center at chip-pad-x + 7).
+// Gap 6px (из .chip base) делает текст после иконки на той же x-позиции
+// что текст в non-icon chip после dot-слота.
+.chip:has(svg) { padding-left: var(--chip-pad-x, 14px); }
+.chip[data-active]:has(svg) {
+  padding-left: var(--chip-pad-x, 14px);
+  background: transparent; // ::before provides the fill, like NavItem
+}
+
+.chip:has(svg)::before {
+  opacity: 0;
+  transform: translateY(-50%) scale(0.3);
+}
+.chip[data-active]:has(svg)::before {
+  opacity: 1;
+  background: color-mix(in srgb, var(--blue) 15%, transparent);
+  box-shadow:
+    var(--shadow-md),
+    inset 0 0 5px 5px color-mix(in srgb, var(--blue-dark) 2%, transparent);
+}
+
+// Hover: icon shrinks + fades, dot scales up.
+.chip:has(svg):not([data-active]):hover { color: var(--blue); }
+.chip:has(svg):not([data-active]):hover svg { transform: scale(0.3); opacity: 0; }
+.chip:has(svg):not([data-active]):hover::before {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.5);
+  background: color-mix(in srgb, var(--ink) 35%, transparent);
+}
+
+// Row variant — horizontal tab bar context; compact pill, dot closer to edge.
+.chip[data-row] {
+  width: fit-content;
+  padding: var(--space-1);
+}
+.chip[data-row]::before { left: 6px; }
+
+.chip[data-disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.count {
+  font-family: var(--font-mono);
+  color: var(--ink-faint);
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  transition: color var(--dur-fast) var(--ease-io);
+}
+.chip[data-active]:not(:has(svg)) .count { color: color-mix(in srgb, var(--blue) 60%, transparent); }
+.chip[data-active]:has(svg) .count { color: color-mix(in srgb, #fff 70%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .chip, .chip::before { transition: none; }
+}

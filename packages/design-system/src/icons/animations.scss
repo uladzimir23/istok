@@ -1,0 +1,221 @@
+// Icon hover animations — brand-lab canonical.
+//
+// Триггеры (два способа, оба работают одновременно):
+//   1. hover на самой иконке:      <IconBell />
+//   2. hover на любом родителе с классом `.hoverIcon`:
+//        <button class="hoverIcon"><IconBell /> Notifications</button>
+//
+// Импорт: `@use '@istok/design-system/icons.scss';`
+// (обычно один раз в global.scss приложения)
+
+// ── Timing ─────────────────────────────────────────────────────────
+$dur-fast: 300ms;
+$dur-med:  500ms;
+$dur-slow: 700ms;
+$ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+// ── Keyframes ──────────────────────────────────────────────────────
+
+@keyframes iconRing {
+  0%   { transform: rotate(0); }
+  15%  { transform: rotate(15deg); }
+  30%  { transform: rotate(-12deg); }
+  45%  { transform: rotate(8deg); }
+  60%  { transform: rotate(-5deg); }
+  75%  { transform: rotate(3deg); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes iconSpin {
+  from { transform: rotate(0); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes iconPulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes iconSlideRight {
+  0%   { transform: translateX(0); }
+  50%  { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes iconSlideDown {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(3px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes iconSlideUp {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-3px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes iconOpen {
+  0%   { transform: translate(0, 0); }
+  50%  { transform: translate(2px, -2px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes iconBounceDown {
+  0%, 100% { transform: translateY(0); }
+  30%      { transform: translateY(-3px); }
+  60%      { transform: translateY(3px); }
+}
+
+@keyframes iconBounceUp {
+  0%, 100% { transform: translateY(0); }
+  30%      { transform: translateY(3px); }
+  60%      { transform: translateY(-3px); }
+}
+
+@keyframes iconWobble {
+  0%   { transform: rotate(0); }
+  25%  { transform: rotate(-6deg); }
+  50%  { transform: rotate(6deg); }
+  75%  { transform: rotate(-3deg); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes iconLid {
+  // Only the lid (первый path) поднимается — реализовано ниже через :nth-child(1).
+  0%   { transform: translateY(0) rotate(0); }
+  50%  { transform: translateY(-2px) rotate(-8deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
+
+@keyframes iconDraw {
+  from { stroke-dashoffset: var(--stroke-len, 40); }
+  to   { stroke-dashoffset: 0; }
+}
+
+// ── Trigger selectors ──────────────────────────────────────────────
+// Триггеры: icon:hover ИЛИ .hoverIcon:hover у родителя.
+// transform-box: fill-box — трансформация относительно svg bounds
+// (иначе transform-origin в % ломается для inline SVG).
+
+// ── Bell ring — origin у "язычка" (низ) ────────────────────────────
+svg[data-anim="ring"] {
+  transform-box: fill-box;
+  transform-origin: 50% 20%;
+  will-change: transform;
+}
+svg[data-anim="ring"]:hover,
+.hoverIcon:hover svg[data-anim="ring"] {
+  animation: iconRing $dur-med var(--ease);
+}
+
+// ── Spin ───────────────────────────────────────────────────────────
+svg[data-anim="spin"] {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+svg[data-anim="spin"]:hover,
+.hoverIcon:hover svg[data-anim="spin"] {
+  animation: iconSpin $dur-slow var(--ease);
+}
+
+// ── Pulse ──────────────────────────────────────────────────────────
+svg[data-anim="pulse"] {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+svg[data-anim="pulse"]:hover,
+.hoverIcon:hover svg[data-anim="pulse"] {
+  animation: iconPulse $dur-med $ease-out-back;
+}
+
+// ── Slides ─────────────────────────────────────────────────────────
+svg[data-anim="slide-right"] {
+  will-change: transform;
+}
+svg[data-anim="slide-right"]:hover,
+.hoverIcon:hover svg[data-anim="slide-right"] {
+  animation: iconSlideRight $dur-fast var(--ease);
+}
+
+svg[data-anim="slide-down"] {
+  will-change: transform;
+}
+svg[data-anim="slide-down"]:hover,
+.hoverIcon:hover svg[data-anim="slide-down"] {
+  animation: iconSlideDown $dur-fast var(--ease);
+}
+
+svg[data-anim="slide-up"] {
+  will-change: transform;
+}
+svg[data-anim="slide-up"]:hover,
+.hoverIcon:hover svg[data-anim="slide-up"] {
+  animation: iconSlideUp $dur-fast var(--ease);
+}
+
+// ── External link — "выпрыгивает" ──────────────────────────────────
+svg[data-anim="open"] {
+  will-change: transform;
+}
+svg[data-anim="open"]:hover,
+.hoverIcon:hover svg[data-anim="open"] {
+  animation: iconOpen $dur-fast var(--ease);
+}
+
+// ── Bounce down/up (Download/Upload) ───────────────────────────────
+svg[data-anim="bounce-down"]:hover,
+.hoverIcon:hover svg[data-anim="bounce-down"] {
+  animation: iconBounceDown $dur-med var(--ease);
+}
+svg[data-anim="bounce-up"]:hover,
+.hoverIcon:hover svg[data-anim="bounce-up"] {
+  animation: iconBounceUp $dur-med var(--ease);
+}
+
+// ── Wobble ─────────────────────────────────────────────────────────
+svg[data-anim="wobble"] {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+svg[data-anim="wobble"]:hover,
+.hoverIcon:hover svg[data-anim="wobble"] {
+  animation: iconWobble $dur-med var(--ease);
+}
+
+// ── Trash lid — targets the первый <path> (крышка) ─────────────────
+// IconTrash структура: <path d="M3 6h18M8 6V4...M19 6l-2 14..." /> — single path.
+// Так что применяем на весь svg с origin вверху (крышка "открывается").
+svg[data-anim="lid"] {
+  transform-box: fill-box;
+  transform-origin: 50% 30%;
+  will-change: transform;
+}
+svg[data-anim="lid"]:hover,
+.hoverIcon:hover svg[data-anim="lid"] {
+  animation: iconLid $dur-med var(--ease);
+}
+
+// ── Draw (Check/Save) — line-draw эффект ───────────────────────────
+svg[data-anim="draw"] path {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 0;
+  will-change: stroke-dashoffset;
+}
+svg[data-anim="draw"]:hover path,
+.hoverIcon:hover svg[data-anim="draw"] path {
+  animation: iconDraw $dur-slow var(--ease);
+}
+
+// ── Prefers-reduced-motion — вырубает всё разом ────────────────────
+@media (prefers-reduced-motion: reduce) {
+  svg[data-anim]:hover,
+  .hoverIcon:hover svg[data-anim],
+  svg[data-anim]:hover path,
+  .hoverIcon:hover svg[data-anim] path {
+    animation: none !important;
+  }
+}

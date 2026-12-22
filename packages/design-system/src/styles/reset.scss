@@ -1,0 +1,108 @@
+// Minimal reset (brand-lab-clean.html canon + FSD adaptations).
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  overscroll-behavior: none;
+  transition: background .2s ease, color .2s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+// App shells (control-plane's Layout etc.) opt-in через .app-scroll-lock
+// на <html> — chrome-style фикс viewport, внутри свои scroll-контейнеры.
+html.app-scroll-lock,
+html.app-scroll-lock body,
+html.app-scroll-lock #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+// На mobile/tablet — снимаем viewport-lock, scroll идёт естественно на body.
+// Внутренние shell'ы (Layout) переходят в block-flow (см. Layout.module.scss).
+@media (max-width: 1023px) {
+  html.app-scroll-lock,
+  html.app-scroll-lock body,
+  html.app-scroll-lock #root {
+    height: auto;
+    overflow: visible;
+  }
+}
+
+// Убираем дефолтные margin — все spacing через компоненты
+h1, h2, h3, h4, h5, h6, p, ul, ol, dl, blockquote, figure {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+// iOS Safari: font-size < 16px триггерит auto-zoom при focus.
+// На mobile форсируем 16px через max() — не уменьшает и не ломает
+// компактные варианты, только страхует от zoom.
+@media (max-width: 767px) {
+  input, select, textarea {
+    font-size: max(16px, 1em);
+  }
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  color: var(--ink);
+  background: var(--surface);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+// Focus-visible — единый ring через token для интерактивов кроме form-inputs
+// (у input/select/textarea свой outline-based ring, не режущийся overflow).
+:focus { outline: none; }
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  position: relative;
+  z-index: 2;
+}
+// Reset для form controls — у них собственный ring через outline
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  box-shadow: none;
+}

@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@istok/design-system": "workspace:*",
     "@istok/pb-schemas": "workspace:*",
     "@tanstack/react-query": "^5",
     "@tanstack/react-query-persist-client": "^5",

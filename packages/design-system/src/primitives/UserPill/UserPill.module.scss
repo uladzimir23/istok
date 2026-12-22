@@ -1,0 +1,49 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  color: var(--ink);
+  line-height: 1;
+}
+
+// brand-lab: .user-pill .avatar → 22×22 / 10px. TSX рендерит Avatar как первый ребёнок.
+.pill > :first-child {
+  width: 22px;
+  height: 22px;
+  font-size: 10px;
+}
+
+.name {
+  font-weight: 500;
+  color: var(--ink);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// В mobile card-mode pill сам сжимается и elipses имя+email аккуратно,
+// вместо word-break на слоги (см. DataTable/Table @media <768).
+@media (max-width: 767px) {
+  .pill {
+    max-width: 100%;
+    overflow: hidden;
+  }
+}

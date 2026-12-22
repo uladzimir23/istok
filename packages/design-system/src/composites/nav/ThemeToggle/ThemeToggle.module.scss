@@ -1,0 +1,84 @@
+.wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+}
+
+.btn:hover {
+  background: var(--surface);
+  border-color: var(--ink-muted);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform var(--dur-slow) var(--ease-spring),
+    opacity var(--dur-fast) var(--ease);
+}
+.icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.iconSun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+.iconMoon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
+}
+
+.btn[data-effective='dark'] .iconSun {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+.btn[data-effective='light'] .iconMoon {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+// Маленькая метка "SYS" если preference=system
+.sysDot {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 1.5px solid var(--paper);
+  pointer-events: none;
+}

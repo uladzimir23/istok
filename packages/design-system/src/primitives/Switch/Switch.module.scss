@@ -1,0 +1,57 @@
+// Switch / Toggle — brand-lab .toggle canon.
+// track = 40×22, knob = 16×16 с 3px inset, translate 18 при checked.
+
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.track {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+  background: var(--hairline);
+  border-radius: var(--radius-full, 999px);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  background: var(--card);
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+  transition: transform 150ms var(--ease);
+  pointer-events: none;
+}
+
+.track[aria-checked='true'] {
+  background: var(--accent);
+
+  .thumb {
+    transform: translateX(18px);
+  }
+}
+
+.track:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.wrapper:has(.track:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

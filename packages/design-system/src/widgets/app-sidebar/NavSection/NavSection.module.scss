@@ -1,0 +1,51 @@
+// NavSection — group heading + items + head slot (heading | divider).
+// `head` is a single container with both:
+//   - .heading (text) — visible in expanded/peek, hidden in rail
+//   - .divider (hairline) — hidden in expanded/peek, visible in rail
+// Visibility switching done from AppSidebar.module.scss by state attributes.
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: relative;
+}
+
+// head: row flex with heading (natural width) + divider (fills remainder).
+// Both visible in expanded; in rail heading hides (AppSidebar.scss) and only
+// divider line shows across the rail.
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.heading {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.divider {
+  flex: 1;
+  height: 1px;
+  background: var(--hairline);
+  min-width: 0;
+}
+
+// First section: hide the entire head slot (CF-pattern). First nav item
+// sits directly under QuickSearch, no heading, no divider above.
+.section:first-of-type .head { display: none; }
+
+// Dim entire section — heading muted, items уже затушены через item.dim.
+.sectionDim {
+  .heading { opacity: 0.5; }
+  .divider { opacity: 0.4; }
+}

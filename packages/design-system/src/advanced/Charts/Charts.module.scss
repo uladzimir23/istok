@@ -1,0 +1,267 @@
+// Charts — brand-lab §CHARTS (SVG). Palette-aware через currentColor / var(--*).
+// Container + header + inline SVG + legend.
+
+.wrap {
+  padding: 22px 24px;
+  min-width: 0;
+  background: var(--card);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    0 1px 1px rgba(23, 24, 26, 0.03),
+    0 8px 24px -12px rgba(23, 24, 26, 0.1);
+  animation: chartRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  display: flex;
+  flex-direction: column;
+}
+@keyframes chartRise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-3);
+  gap: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink-strong);
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding: 2px 8px;
+  background: var(--surface);
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.gridline {
+  stroke: var(--hairline);
+}
+
+.lineArea {
+  animation: lineFade 1s cubic-bezier(0.22, 1, 0.36, 1) both 0.2s;
+}
+.linePath {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: lineDraw 1.4s cubic-bezier(0.22, 1, 0.36, 1) both 0.2s;
+}
+.lineLastDot {
+  animation: dotPulse 1.6s ease-in-out infinite 1.6s;
+}
+@keyframes lineFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes lineDraw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+.bar {
+  animation: barGrow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both 0.4s;
+  transform-origin: center bottom;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+.bar:hover {
+  opacity: 0.75;
+}
+@keyframes barGrow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.legend {
+  display: flex;
+  gap: 14px;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+  flex-wrap: wrap;
+}
+.legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legendDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+// ── Donut ──────────────────────────────────────────────────────────
+.donutWrap {
+  position: relative;
+  padding: 22px 24px;
+  min-width: 0;
+  background: var(--card);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    0 1px 1px rgba(23, 24, 26, 0.03),
+    0 8px 24px -12px rgba(23, 24, 26, 0.1);
+  animation: chartRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  display: flex;
+  flex-direction: column;
+}
+.donutLegend {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  li {
+    display: grid;
+    grid-template-columns: 10px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--hairline);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+    transition: color var(--dur-fast) var(--ease);
+  }
+  li:last-child { border-bottom: 0; }
+  li:hover { color: var(--ink-strong); }
+}
+.donutLegendLabel {
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.donutLegendValue {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-strong);
+  font-size: 13px;
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+}
+.donutLegendPct {
+  color: var(--ink-faint);
+  font-size: 10px;
+  letter-spacing: var(--tracking-wide);
+}
+.donutValue {
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  color: var(--ink-strong);
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.donutLabel {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+// ── Empty state ────────────────────────────────────────────────────
+.empty {
+  min-height: 140px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+// ── GaugeChart (semicircular progress gauge, matches prototype) ────
+.gauge {
+  position: relative;
+  margin: 22px auto 4px;
+  width: min(100%, 240px);
+}
+.gaugeSvg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.gaugeTrack {
+  stroke: var(--hairline);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.gaugeFill {
+  animation: gaugeSweep 1.2s cubic-bezier(0.22, 1, 0.36, 1) both 0.3s;
+}
+@keyframes gaugeSweep {
+  from { stroke-dasharray: 0 100; }
+}
+.gaugeLabel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  text-align: center;
+}
+.gaugeValue {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink-strong);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.gaugeValue small {
+  font-size: 0.5em;
+  color: var(--ink-faint);
+  margin-left: 2px;
+  font-weight: 400;
+}
+.gaugeCap {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-top: 4px;
+}
+
+
+.donutArc {
+  animation: donutDraw 0.9s cubic-bezier(0.22, 1, 0.36, 1) both 0.3s;
+}
+@keyframes donutDraw {
+  from { opacity: 0; stroke-dashoffset: 0; stroke-dasharray: 0 1000; }
+}
+

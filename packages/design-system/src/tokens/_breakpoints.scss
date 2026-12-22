@@ -1,0 +1,39 @@
+// ═══════════════════════════════════════════════════════════════════
+// Breakpoint mixins — используй в module.scss через `@use`:
+//
+//   @use '@istok/design-system/tokens/breakpoints' as bp;
+//
+//   .foo {
+//     padding: 16px;
+//     @include bp.mobile { padding: 8px; }
+//   }
+//
+// Дублируется в hooks/useBreakpoint.ts (для React-логики).
+// Единственный источник истины по значениям — tokens.scss.
+// ═══════════════════════════════════════════════════════════════════
+
+$sm:  640px;
+$md:  768px;
+$lg:  1024px;
+$xl:  1280px;
+$xxl: 1536px;
+
+// ── Named ranges ───────────────────────────────────────────────
+@mixin mobile  { @media (max-width: #{$md - 1}px) { @content; } }        // <768
+@mixin tablet  { @media (min-width: $md) and (max-width: #{$lg - 1}px) { @content; } } // 768..1023
+@mixin desktop { @media (min-width: $lg) { @content; } }                 // >=1024
+@mixin wide    { @media (min-width: $xl) { @content; } }                 // >=1280
+@mixin ultra   { @media (min-width: $xxl) { @content; } }                // >=1536
+
+// ── Directional ────────────────────────────────────────────────
+@mixin below($bp) { @media (max-width: #{$bp - 1}px) { @content; } }
+@mixin above($bp) { @media (min-width: $bp) { @content; } }
+@mixin between($from, $to) { @media (min-width: $from) and (max-width: #{$to - 1}px) { @content; } }
+
+// ── Common combos ──────────────────────────────────────────────
+@mixin mobile-and-tablet { @media (max-width: #{$lg - 1}px) { @content; } } // <1024
+@mixin tablet-and-desktop { @media (min-width: $md) { @content; } }         // >=768
+
+// ── Interaction hints ──────────────────────────────────────────
+@mixin touch    { @media (hover: none) and (pointer: coarse) { @content; } }
+@mixin hoverable { @media (hover: hover) and (pointer: fine) { @content; } }

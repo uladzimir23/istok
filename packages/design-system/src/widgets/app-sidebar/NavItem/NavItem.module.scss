@@ -1,0 +1,225 @@
+// NavItem — single nav link (ADR-055 Phase B+C+).
+// State matrix:
+//   idle:          color ink-muted, no bg, flat icon
+//   hover:         scale-in bg pill, ink text, icon scale(1.08)
+//   pressed:       scale(0.98) micro-press
+//   focus-visible: focus-ring
+//   active-route:  bg accent-tint, blue text, left-accent slides in from left
+//
+// Icons are MONOCHROME (ink-muted / ink / ink-strong) — no per-group tint.
+// data-nohover opts out of global [data-hover='scale'].
+
+.link {
+  position: relative;
+  box-sizing: border-box;
+  height: var(--sidebar-item-h, 32px);
+  min-height: var(--sidebar-item-h, 32px);
+  max-height: var(--sidebar-item-h, 32px);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-md);
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  background-color: transparent;
+  transition: color var(--dur-fast) var(--ease);
+  isolation: isolate;
+}
+
+// ── Hover pill — scale-in from center ───────────────────────────────
+.link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--blue) 5%, transparent);
+  box-shadow:
+    var(--shadow-md),
+    inset 0 0 5px 5px color-mix(in srgb, var(--blue-dark) 2%, transparent);
+  border-radius: var(--radius-md);
+  transform: scale(0.85);
+  opacity: 0;
+  transform-origin: center;
+  transition:
+    transform var(--dur) var(--ease),
+    opacity var(--dur-fast) var(--ease);
+  z-index: -1;
+}
+.link:hover::before {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.link:hover {
+  color: var(--ink);
+}
+.link:hover .iconTile {
+  color: var(--ink);
+  transform: scale(1.08);
+}
+
+.link:active {
+  transform: scale(0.98);
+  transition-duration: var(--dur-fast);
+}
+
+.link:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  z-index: 2;
+}
+
+// Active-route — fixed pill + animated left-accent that slides in from left.
+.active {
+  color: var(--blue);
+  font-weight: 500;
+}
+.active::before {
+  background: color-mix(in srgb, var(--blue) 15%, transparent);
+  box-shadow:
+    var(--shadow-md),
+    inset 0 0 5px 5px color-mix(in srgb, var(--blue-dark) 2%, transparent);
+  transform: scale(1);
+  opacity: 1;
+}
+.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--blue);
+  animation: slideInLeft var(--dur) var(--ease);
+}
+.active .iconTile {
+  color: var(--blue);
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-4px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+// Button reset for accordion group (NavItem renders <button> when has children)
+button.link {
+  background: transparent;
+  border: 0;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+// ── Icon (mono, no tile bg) ─────────────────────────────────────────
+.iconTile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  transition:
+    color var(--dur-fast) var(--ease),
+    transform var(--dur) var(--ease);
+
+  svg {
+    width: var(--sidebar-icon-size, 20px);
+    height: var(--sidebar-icon-size, 20px);
+    flex-shrink: 0;
+    transition: transform var(--dur) var(--ease);
+  }
+}
+
+.label {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  position: relative;
+  z-index: 1;
+}
+
+.count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  position: relative;
+  z-index: 1;
+}
+
+// ── Accordion group ─────────────────────────────────────────────────
+.group {
+  display: contents;
+}
+.chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  color: var(--ink-faint);
+  transition: transform var(--dur) var(--ease);
+  position: relative;
+  z-index: 1;
+}
+.chevron[data-expanded] {
+  transform: rotate(90deg);
+  color: var(--ink);
+}
+// childrenWrap/children/childSlot styles moved to _shared/SidebarAccordion.
+// Only the nested-item-specific override remains here:
+// hide iconTile inside accordion children (CF-pattern — parent category
+// + left-rail indent carry the context).
+:global([class*='children']) .iconTile { display: none; }
+
+// ── Rail-mode CSS tooltip (via ::after on data-label) ───────────────
+// Shows label on hover/focus-visible in rail. AppSidebar flips rail overflow
+// to visible so tooltip escapes. We use a second pseudo (::after) above the
+// slide-pill (::before). Rail disables ::before slide-pill (just tile stays).
+.link {
+  &::after {
+    // Only in rail-mode AppSidebar.module.scss enables this via display:block
+    content: attr(data-label);
+    position: absolute;
+    left: calc(100% + 14px);
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 4px 8px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: var(--radius-md);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease) var(--sidebar-peek-delay-open, 80ms);
+    z-index: var(--z-tooltip, 700);
+    box-shadow: var(--shadow-sm);
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link, .link::before, .iconTile, .iconTile svg, .chevron, .active::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.link, .link:hover, .link:visited, .link:focus { text-decoration: none; }
+
+// Dim state — WIP / placeholder items.
+.link.dim {
+  opacity: 0.45;
+  &:hover { opacity: 0.75; }
+  .iconTile { filter: saturate(0.5); }
+}

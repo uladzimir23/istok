@@ -1,0 +1,80 @@
+// ListboxItem — option row + empty state.
+// Popup container → ListboxDropdown.module.scss.
+
+.item {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: max(0px, calc(var(--radius-lg) - 4px));
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.item[data-active='true'],
+.item[data-selected='true'] {
+  color: var(--ink-strong);
+}
+
+.item[data-selected='true'] {
+  font-weight: 500;
+}
+
+.item[data-disabled='true'] {
+  color: var(--ink-faint);
+  cursor: not-allowed;
+}
+
+.itemCheck {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--blue);
+}
+
+.itemLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemHint {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-faint);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+// ── Empty state ──────────────────────────────────────────────────────
+.empty {
+  padding: 20px;
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--ink-faint);
+}
+
+.empty small {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+// Muted variant (clear-all и т.п.)
+.itemMuted .itemLabel {
+  color: var(--ink-muted);
+}

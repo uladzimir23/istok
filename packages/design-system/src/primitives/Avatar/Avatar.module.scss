@@ -1,0 +1,37 @@
+// Avatar — brand-lab canon (.avatar + .avatar-sm/-lg).
+// Circle, Fraunces serif для инициалов, accent bg.
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  user-select: none;
+  border: 1px solid var(--card);
+  line-height: 1;
+}
+
+// Sizes из brand-lab (default 32, sm 24, lg 44)
+.avatar[data-size='xs'] { width: 20px; height: 20px; font-size: 9px; }
+.avatar[data-size='sm'] { width: 24px; height: 24px; font-size: 11px; }
+.avatar[data-size='md'] { width: 32px; height: 32px; font-size: 14px; }
+.avatar[data-size='lg'] { width: 44px; height: 44px; font-size: 18px; }
+.avatar[data-size='xl'] { width: 60px; height: 60px; font-size: 22px; }
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// Avatar stack (наложенные аватары)
+.stack {
+  display: inline-flex;
+}
+.stack .avatar + .avatar { margin-left: -8px; }

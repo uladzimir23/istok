@@ -1,25 +1,84 @@
-import { NavLink, Outlet } from "react-router";
+import { useState } from "react";
+import { Outlet, useLocation } from "react-router";
+import {
+  AppSidebar,
+  IconMenu,
+  IconX,
+  Logo,
+  useSidebar,
+} from "@istok/design-system";
 import { useAuth } from "./auth";
+import { NAV_GROUPS } from "./nav-config";
+import styles from "./Shell.module.scss";
 
 export function Shell() {
   const { logout } = useAuth();
+  const location = useLocation();
+  const sidebar = useSidebar({ defaultCollapsed: false });
 
   return (
-    <div style={{ display: "flex", minHeight: "100vh" }}>
-      <nav style={{ width: 220, padding: "24px 16px", borderRight: "1px solid #e5e7eb", display: "flex", flexDirection: "column", gap: 8 }}>
-        <div style={{ fontWeight: 700, fontSize: 16, marginBottom: 16 }}>Исток — Панель</div>
-        <NavLink to="/products" style={({ isActive }) => ({ fontWeight: isActive ? 700 : 400 })}>
-          Товары
-        </NavLink>
-        <NavLink to="/projects" style={({ isActive }) => ({ fontWeight: isActive ? 700 : 400 })}>
-          Проекты
-        </NavLink>
-        <button onClick={logout} style={{ marginTop: "auto", cursor: "pointer" }}>
-          Выйти
-        </button>
-      </nav>
-      <main style={{ flex: 1, padding: 32 }}>
-        <Outlet />
+    <div
+      className={styles.shell}
+      data-collapsed={sidebar.collapsed || undefined}
+      data-mobile-open={sidebar.mobileOpen || undefined}
+    >
+      {sidebar.mobileOpen && (
+        <button
+          type="button"
+          className={styles.scrim}
+          aria-label="Закрыть меню"
+          onClick={sidebar.closeMobile}
+        />
+      )}
+
+      <AppSidebar
+        navGroups={NAV_GROUPS}
+        collapsed={sidebar.collapsed}
+        mobileOpen={sidebar.mobileOpen}
+        onToggleCollapse={sidebar.toggle}
+        topSlot={
+          <div className={styles.brand}>
+            <Logo size={20} className={styles.brandLogo} />
+            {!sidebar.collapsed && <span>Исток</span>}
+          </div>
+        }
+        footerSlot={
+          <div className={styles.footerCol}>
+            <button
+              type="button"
+              className={styles.logoutBtn}
+              onClick={logout}
+            >
+              {!sidebar.collapsed && "Выйти"}
+            </button>
+          </div>
+        }
+        showRecents={false}
+      />
+
+      <main className={styles.main}>
+        <div className={styles.mobileBar}>
+          <button
+            type="button"
+            className={styles.burger}
+            aria-label={sidebar.mobileOpen ? "Закрыть меню" : "Открыть меню"}
+            aria-expanded={sidebar.mobileOpen}
+            onClick={sidebar.toggleMobile}
+          >
+            {sidebar.mobileOpen ? <IconX size={18} /> : <IconMenu size={18} />}
+          </button>
+          <div className={styles.mobileBrand}>
+            <Logo size={18} />
+            <span>Исток — Панель</span>
+          </div>
+        </div>
+
+        <div
+          className={styles.content}
+          key={location.pathname}
+        >
+          <Outlet />
+        </div>
       </main>
     </div>
   );

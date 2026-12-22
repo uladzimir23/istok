@@ -1,0 +1,23 @@
+// ═══════════════════════════════════════════════════════════════════
+// Radius scale + variants.
+// Дефолт = fresh (2026-10-04 bump: более округлая spatial эстетика).
+// Overrides через [data-radius='sharp' | 'soft' | 'round' | 'fresh'].
+//
+// - sharp — 0px, brutalist / editorial
+// - soft — 3/6/10/14, legacy default (до 2026-09-28)
+// - round — 8/16/24/32, playful (= fresh default)
+// - fresh — 12/16/24/32, spatial (modern SaaS look, Linear-adjacent)
+// ═══════════════════════════════════════════════════════════════════
+
+:root {
+  --radius-sm:   12px;
+  --radius-md:   16px;
+  --radius-lg:   20px;
+  --radius-xl:   24px;
+  --radius-full: 999px;
+}
+
+[data-radius='sharp'] { --radius-sm: 0;    --radius-md: 0;    --radius-lg: 0;    --radius-xl: 0;    --radius-full: 0; }
+[data-radius='soft']  { --radius-sm: 6px;  --radius-md: 10px; --radius-lg: 14px; --radius-xl: 20px; --radius-full: 999px; }
+[data-radius='round'] { --radius-sm: 8px;  --radius-md: 16px; --radius-lg: 24px; --radius-xl: 32px; --radius-full: 999px; }
+[data-radius='fresh'] { --radius-sm: 12px; --radius-md: 16px; --radius-lg: 20px; --radius-xl: 24px; --radius-full: 999px; }

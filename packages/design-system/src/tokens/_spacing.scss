@@ -1,0 +1,20 @@
+// ═══════════════════════════════════════════════════════════════════
+// Spacing scale (brand-lab canon).
+// 8-step scale + legacy aliases для обратной совместимости.
+// ═══════════════════════════════════════════════════════════════════
+
+:root {
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  20px;
+  --space-5:  28px;
+  --space-6:  40px;
+  --space-7:  64px;
+  --space-8:  96px;
+
+  /* Legacy aliases — некоторые компоненты пока смотрят на них */
+  --space-10: var(--space-6);
+  --space-12: var(--space-7);
+  --space-16: var(--space-8);
+}

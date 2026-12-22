@@ -1,0 +1,90 @@
+/**
+ * DS utility classes — for common inline-style replacements.
+ *
+ * Импорт (project-side):
+ *   @use "@istok/design-system/styles/utilities";
+ * или:
+ *   import "@istok/design-system/src/styles/utilities.scss";
+ *
+ * Философия: не Tailwind. Только те utilities, которые реально повторяются
+ * в 3+ местах кодбазы. См. audit ADR-014.
+ */
+
+// ── Grid helpers ───────────────────────────────────────────────────
+:global(.fullWidth) { grid-column: 1 / -1; }
+:global(.spanAll)   { grid-column: 1 / -1; } // alias
+:global(.span2)     { grid-column: span 2; }
+:global(.span3)     { grid-column: span 3; }
+
+// ── Flex helpers ───────────────────────────────────────────────────
+:global(.flexRow) {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+:global(.flexRowGap2) {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+:global(.flexRowBetween) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+:global(.flexCol) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+// ── Typography ─────────────────────────────────────────────────────
+:global(.hint) {
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+:global(.mono) {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--ink);
+}
+:global(.monoMuted) {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+}
+:global(.dash) { color: var(--ink-faint); }
+:global(.strong) { font-weight: 500; color: var(--ink-strong); }
+
+// ── Spacing ────────────────────────────────────────────────────────
+:global(.mt1) { margin-top: var(--space-1); }
+:global(.mt2) { margin-top: var(--space-2); }
+:global(.mt3) { margin-top: var(--space-3); }
+:global(.mt4) { margin-top: var(--space-4); }
+:global(.mb1) { margin-bottom: var(--space-1); }
+:global(.mb2) { margin-bottom: var(--space-2); }
+:global(.mb3) { margin-bottom: var(--space-3); }
+:global(.mb4) { margin-bottom: var(--space-4); }
+
+// ── Display ────────────────────────────────────────────────────────
+:global(.hidden) { display: none !important; }
+:global(.srOnly) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// ── Truncation ─────────────────────────────────────────────────────
+:global(.truncate) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

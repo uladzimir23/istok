@@ -1,0 +1,80 @@
+// AppHeader — mobile-only top-bar. Desktop has no chrome header anymore
+// (breadcrumb → PageHeader, lastSync + user → sidebar footer, theme/notif → /settings).
+// Hidden by default, revealed by the <1023px media query below.
+
+.mobileTopBar { display: none; }
+
+.brandName {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--ink-strong);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 1023px) {
+  .mobileTopBar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-3);
+    height: var(--top-bar-h);
+    background: var(--surface);
+    border-bottom: 1px solid var(--hairline);
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    box-sizing: border-box;
+  }
+  .mobileBurger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    color: var(--ink);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .mobileBurger svg { width: 18px; height: 18px; }
+  .mobileTopBrand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .mobileTopBrand .brandName {
+    font-size: 16px;
+  }
+  .mobileTopActions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-shrink: 0;
+  }
+  .mobileSearchBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease);
+  }
+  .mobileSearchBtn:hover { background: var(--surface); color: var(--ink); }
+}

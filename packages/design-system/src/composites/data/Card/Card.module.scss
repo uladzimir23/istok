@@ -1,0 +1,83 @@
+// Card / .card-block — brand-lab canon (§SCREENS/Dashboard).
+// Layout: header (title + subtitle + optional trailing) | body (padded) | footer.
+// eyebrow оставлен для legacy-use — но canonical брэнд-лаба использует title.
+
+.card {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--frosted-bg);
+  backdrop-filter: var(--frosted-blur);
+  -webkit-backdrop-filter: var(--frosted-blur);
+  overflow: hidden;
+}
+
+// Header — только если есть eyebrow/title/subtitle
+.header {
+  padding: var(--card-pad);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.headerMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  font-weight: 400;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: var(--space-2);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--fs-h3);
+  color: var(--ink-strong);
+  letter-spacing: var(--tracking-tight);
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.body {
+  padding: var(--card-pad);
+}
+
+.bodyTight { padding: 0; }
+
+.body > * + * { margin-top: var(--space-3); }
+
+.footer {
+  padding: var(--space-3) var(--card-pad);
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}
+
+// ── Variants ─────────────────────────────────────────────────────
+.cardSurface {
+  background: color-mix(in srgb, var(--surface) 45%, transparent);
+  border-color: var(--hairline-soft);
+}
+
+.cardAccent {
+  background: color-mix(in srgb, var(--surface) 45%, transparent);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}

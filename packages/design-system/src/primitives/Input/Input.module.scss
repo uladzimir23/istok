@@ -1,0 +1,143 @@
+// Input / Textarea — control-plane fork (bare control, no label/hint/error rendering).
+// FormField wrapper handles label / hint / error layout.
+
+// Wrap просто обёртка чтобы TSX единый — псевдоэлемент не используется.
+.inputWrap {
+  display: block;
+  width: 100%;
+}
+
+// brand-lab canon (§COMPONENTS/Inputs) + hover bg + outline-based ring
+// (outline не режется overflow:hidden у контейнеров, box-shadow — режется).
+.input {
+  padding: var(--input-pad-y) var(--input-pad-x);
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  outline: 3px solid transparent;
+  outline-offset: 0;
+  box-shadow: var(--field-shadow);
+  transition:
+    background-color var(--dur-slow) var(--ease),
+    border-color var(--dur-slow) var(--ease),
+    outline-color var(--dur-slow) var(--ease),
+    box-shadow var(--dur-slow) var(--ease);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.input::placeholder { color: var(--ink-faint); }
+
+// Hover — bg темнеет, border softer, shadow появляется
+.input:hover:not(:disabled):not(:focus) {
+  background: var(--surface);
+  border-color: var(--hairline-soft);
+  box-shadow: var(--field-shadow-hover);
+}
+
+// Focus: blue border + blue-tint outline
+.input:focus,
+.input:focus-visible {
+  border-color: var(--blue);
+  outline-color: color-mix(in srgb, var(--blue) 12%, transparent);
+}
+
+.input:disabled {
+  background: var(--surface);
+  color: var(--ink-muted);
+  cursor: not-allowed;
+}
+
+// Autofill fix — убираем browser blue/yellow tint у password managers
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus,
+.input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 100px var(--card) inset !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  caret-color: var(--ink);
+  border-radius: var(--radius-sm);
+  transition: background-color 9999s ease-out;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.5;
+}
+
+.inputError { border-color: var(--danger); }
+.inputError:focus,
+.inputError:focus-visible {
+  border-color: var(--danger);
+  outline-color: var(--danger-tint);
+}
+
+// ─── Input group (prefix / suffix addons) — brand-lab .input-group ───
+.inputGroup {
+  display: inline-flex;
+  width: 100%;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--card);
+  outline: 3px solid transparent;
+  outline-offset: 0;
+  box-shadow: var(--field-shadow);
+  transition:
+    background-color var(--dur-slow) var(--ease),
+    border-color var(--dur-slow) var(--ease),
+    outline-color var(--dur-slow) var(--ease),
+    box-shadow var(--dur-slow) var(--ease);
+  box-sizing: border-box;
+}
+.inputGroup:hover:not(:focus-within) {
+  background: var(--surface);
+  border-color: var(--hairline-soft);
+  box-shadow: var(--field-shadow-hover);
+}
+.inputGroup:focus-within {
+  border-color: var(--blue);
+  outline-color: color-mix(in srgb, var(--blue) 12%, transparent);
+}
+
+.inputGroup.inputError { border-color: var(--danger); }
+.inputGroup.inputError:focus-within {
+  border-color: var(--danger);
+  outline-color: var(--danger-tint);
+}
+
+.addon {
+  padding: 8px 12px;
+  background: var(--surface);
+  border-right: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.addonSuffix {
+  border-right: 0;
+  border-left: 1px solid var(--hairline);
+}
+
+.inputGroup .input {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none !important;
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+}
+
+.inputGroup .input:focus {
+  box-shadow: none !important;
+  border: 0;
+}

@@ -7,11 +7,16 @@ export default defineConfig({
   resolve: {
     alias: { "@": path.resolve(__dirname, "src") },
   },
+  css: {
+    preprocessorOptions: {
+      scss: { silenceDeprecations: ["legacy-js-api"] },
+    },
+  },
   server: {
     port: 5173,
     fs: { allow: ["../../"] },
   },
   optimizeDeps: {
-    exclude: ["@istok/pb-schemas"],
+    exclude: ["@istok/pb-schemas", "@istok/design-system"],
   },
 });

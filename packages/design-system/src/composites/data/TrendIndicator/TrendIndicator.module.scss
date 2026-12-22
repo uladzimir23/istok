@@ -1,0 +1,26 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+
+  &[data-tone='ok']     { color: var(--ok); }
+  &[data-tone='danger'] { color: var(--danger); }
+  &[data-tone='flat']   { color: var(--ink-faint); }
+}
+
+.arrow {
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+.value {
+  font-weight: 600;
+}
+
+.label {
+  color: var(--ink-faint);
+  font-weight: 400;
+}

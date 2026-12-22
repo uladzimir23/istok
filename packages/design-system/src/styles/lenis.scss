@@ -1,0 +1,49 @@
+// Lenis smooth-scroll — global CSS overrides.
+//
+// Import path: `@istok/design-system/lenis`.
+// Must load AFTER reset.scss (overrides its scroll-behavior).
+//
+// Bug-fixes bundled:
+//   1. `scroll-behavior: auto` — browser native smooth-scroll ломает
+//      RAF-loop Lenis'а (двойная анимация). Force auto для html + для
+//      элементов внутри `.lenis-smooth`.
+//   2. `html.lenis` height auto — Lenis добавляет .lenis класс на <html>
+//      при init, некоторые reset'ы заставляют html.height=100%, что
+//      конфликтует с внутренним scroll-контейнером Lenis'а.
+//   3. `[data-lenis-prevent]` — контейнеры (диалоги, dropdown'ы, overflow
+//      блоки) должны скроллиться натив. Свой `overscroll-behavior: contain`
+//      предотвращает scroll-chain'инг на body.
+//   4. `.lenis-stopped` — когда Lenis.stop() (например при открытии
+//      Dialog'а) — html теряет overflow-scrollbar и контент "прыгает".
+//      Padding-right (scrollbar width) стабилизирует layout.
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+html.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+html.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+// Native-scroll островки внутри Lenis-managed <body>.
+// Использование: <div data-lenis-prevent> для модалок, dropdown'ов
+// и любых scroll'ов, которые НЕ должны smoothed.
+[data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+// Когда Lenis.stop() (обычно при открытии диалога) — фиксируем layout.
+// var(--scrollbar-width) должен быть выставлен JS'ом (см. useLenis hook).
+html.lenis-stopped {
+  overflow: hidden;
+  padding-right: var(--scrollbar-width, 0);
+}

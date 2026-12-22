@@ -1,0 +1,127 @@
+// Select — trigger + field (list/item стили в Listbox/).
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.required::after {
+  content: ' *';
+  color: var(--accent);
+}
+
+.hint {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+}
+
+.errorText {
+  color: var(--danger);
+}
+
+.select {
+  position: relative;
+  isolation: isolate;
+}
+
+// Hidden native <select> — для form submissions (рендерится только при name prop).
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+  pointer-events: none;
+}
+
+// ── Trigger button ────────────────────────────────────────────────
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: var(--input-pad-y) var(--input-pad-x);
+  background-color: var(--card);
+  border: 1px solid var(--hairline-soft);
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  outline: 3px solid transparent;
+  outline-offset: 0;
+  transition:
+    background-color var(--dur-slow) var(--ease),
+    border-color var(--dur-slow) var(--ease),
+    outline-color var(--dur-slow) var(--ease);
+  box-sizing: border-box;
+}
+
+.trigger:hover:not(:disabled):not([data-open='true']) {
+  background-color: var(--surface);
+  border-color: var(--hairline);
+}
+
+.trigger:focus-visible,
+.select[data-open='true'] .trigger {
+  border-color: var(--accent);
+  outline-color: var(--accent-tint);
+}
+
+.trigger:disabled {
+  cursor: not-allowed;
+  background-color: var(--surface);
+  color: var(--ink-muted);
+}
+
+.trigger[data-size='sm'] {
+  padding-top: 5px;
+  padding-bottom: 5px;
+  font-size: var(--fs-xs);
+}
+
+.trigger[data-size='lg'] {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  font-size: var(--fs-body);
+}
+
+.trigger[data-error] {
+  border-color: var(--danger);
+}
+.trigger[data-error]:focus-visible {
+  outline-color: var(--danger-tint);
+}
+
+.trigger[data-empty] .value {
+  color: var(--ink-faint);
+}
+
+.value {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chev {
+  display: inline-flex;
+  color: var(--ink-muted);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.select[data-open='true'] .chev {
+  transform: rotate(180deg);
+}

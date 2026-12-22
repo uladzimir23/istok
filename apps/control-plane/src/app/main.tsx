@@ -4,6 +4,7 @@ import { RouterProvider } from "react-router";
 import { QueryProvider } from "./QueryProvider";
 import { AuthProvider } from "./auth";
 import { router } from "./router";
+import "@istok/design-system/styles";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

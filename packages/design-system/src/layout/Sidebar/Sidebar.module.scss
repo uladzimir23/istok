@@ -1,0 +1,42 @@
+@use '../../tokens/breakpoints' as bp;
+
+.sidebar {
+  display: grid;
+  gap: var(--sidebar-gap);
+}
+
+.pos-left {
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+}
+
+.pos-right {
+  grid-template-columns: minmax(0, 1fr) var(--sidebar-width);
+
+  .side { order: 2; }
+  .main { order: 1; }
+}
+
+.side {
+  min-width: 0;
+}
+
+.main {
+  min-width: 0;
+}
+
+.collapse-sm { @include bp.below(640px) {
+  grid-template-columns: 1fr;
+  .side, .main { order: unset; }
+} }
+.collapse-md { @include bp.below(768px) {
+  grid-template-columns: 1fr;
+  .side, .main { order: unset; }
+} }
+.collapse-lg { @include bp.below(1024px) {
+  grid-template-columns: 1fr;
+  .side, .main { order: unset; }
+} }
+.collapse-xl { @include bp.below(1280px) {
+  grid-template-columns: 1fr;
+  .side, .main { order: unset; }
+} }

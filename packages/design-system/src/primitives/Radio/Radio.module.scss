@@ -1,0 +1,54 @@
+// Radio — brand-lab .radio canon.
+
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.radio input {
+  display: none;
+}
+
+.dot {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  background: var(--card);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+
+.dot::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+.radio input:checked ~ .dot::after {
+  opacity: 1;
+}
+.radio input:checked ~ .dot {
+  border-color: var(--ink);
+}
+
+.radio input:disabled ~ .dot {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.label {
+  line-height: 1.4;
+}

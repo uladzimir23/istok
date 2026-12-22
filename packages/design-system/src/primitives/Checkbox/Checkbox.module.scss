@@ -1,0 +1,55 @@
+// Checkbox — brand-lab .check canon.
+// Скрытый native input + custom box + свг-галка (viewBox 24 stroke 3).
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.check input {
+  display: none;
+}
+
+.box {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  background: var(--card);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease);
+  flex-shrink: 0;
+}
+
+.box svg {
+  width: 10px;
+  height: 10px;
+  stroke: var(--paper);
+  opacity: 0;
+}
+
+.check input:checked ~ .box {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.check input:checked ~ .box svg {
+  opacity: 1;
+}
+
+.check input:disabled ~ .box {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.label {
+  line-height: 1.4;
+}

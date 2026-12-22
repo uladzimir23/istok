@@ -1,0 +1,20 @@
+// ═══════════════════════════════════════════════════════════════════
+// UA·MCP — Shared font loader (source of truth).
+//
+// Загружает все 8 семейств поверх Google Fonts одним request'ом.
+// Используется в connection`ах:
+//   editorial → Fraunces + Inter + JetBrains Mono
+//   modern    → Instrument Serif + Geist + Geist Mono
+//   classic   → EB Garamond + IBM Plex Sans + IBM Plex Mono
+//
+// Consumer'ы:
+//   • control-plane (Vite index.html): импортируется через global.scss
+//   • landing (Astro): импортируется в Layout.astro global styles
+//   • prototypes: копируют URL из const FONTS_URL в src/index.ts
+//
+// Изменять URL — ТОЛЬКО тут. Все apps подхватят через @use.
+// ═══════════════════════════════════════════════════════════════════
+
+// Google Fonts — combined URL со всеми 8 семействами и weights,
+// используемыми data-font вариантами (editorial | modern | classic).
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Inter:wght@300..600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,400..600;1,400..500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');

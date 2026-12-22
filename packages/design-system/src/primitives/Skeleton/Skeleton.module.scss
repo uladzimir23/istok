@@ -1,0 +1,22 @@
+// Skeleton — brand-lab canon (.skeleton).
+// Плавающий gradient anim через background-position.
+
+.skeleton {
+  display: block;
+  background: linear-gradient(90deg, var(--surface) 25%, var(--hairline) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: skel 1.4s infinite ease-in-out;
+  border-radius: 4px;
+}
+
+.skeleton[data-variant='text']    { height: 12px; border-radius: 4px; }
+.skeleton[data-variant='heading'] { height: 1.5em; border-radius: 4px; width: 60%; }
+.skeleton[data-variant='circle']  { border-radius: 50%; aspect-ratio: 1; }
+.skeleton[data-variant='rect']    { border-radius: var(--radius-md); }
+.skeleton[data-variant='avatar']  { width: 32px; height: 32px; border-radius: 50%; }
+.skeleton[data-variant='line']    { height: 12px; margin-bottom: 8px; }
+
+@keyframes skel {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

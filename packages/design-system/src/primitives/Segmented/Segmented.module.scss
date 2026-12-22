@@ -1,0 +1,126 @@
+.segmented {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  gap: 2px;
+  padding: var(--seg-pad, 3px);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+}
+
+// ── Sliders (thumbs) ──────────────────────────────────────────────
+// Active — с card-фоном + shadow, скользит по value.
+// Hover  — субтильный тинт под курсором/фокусом, скользит + fade in/out.
+// Обо-два позиционируются inline transform+width из JS.
+.thumbActive,
+.thumbHover {
+  position: absolute;
+  top: var(--seg-pad, 3px);
+  bottom: var(--seg-pad, 3px);
+  left: 0;
+  pointer-events: none;
+  border-radius: max(0px, calc(var(--radius-md) - var(--seg-pad, 3px)));
+  will-change: transform, width;
+}
+
+.thumbActive {
+  z-index: 0;
+  background: var(--card);
+  box-shadow: var(--shadow-sm);
+  // при первом маунте transitions отключены (см. [data-ready])
+}
+
+// Hover thumb всегда рендерится: сидит поверх active в idle → невидимый оверлей;
+// на hover уезжает на цель → subtle highlight; на leave возвращается на active.
+.thumbHover {
+  z-index: 1; // выше active (пусть тинт добавляется поверх)
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+.thumbHover[data-away] {
+  opacity: 1;
+}
+
+// Транзишены появляются только после первого измерения — чтоб thumb'ы
+// не "прыгали" из (0,0) в первую активную позицию при маунте.
+// Softer spring — меньше overshoot чем canonical --ease-spring (1.56 → 1.2).
+$seg-ease: cubic-bezier(0.34, 1.2, 0.64, 1);
+
+.segmented[data-ready] .thumbActive {
+  transition:
+    transform var(--dur-slow) #{$seg-ease},
+    width var(--dur-slow) #{$seg-ease};
+}
+.segmented[data-ready] .thumbHover {
+  transition:
+    transform var(--dur-slow) #{$seg-ease},
+    width var(--dur-slow) #{$seg-ease},
+    opacity var(--dur-fast) var(--ease);
+}
+
+// В момент first-appearance (idle → hover) блокируем transform/width transition
+// на 1 frame → пилюля fade'ится на месте курсора, не слайдится от active'а.
+// На следующем hover-move slide возвращается.
+.segmented[data-ready] .thumbHover[data-just-shown] {
+  transition: opacity var(--dur-fast) var(--ease);
+}
+
+// ── Segment buttons ──────────────────────────────────────────────
+.seg {
+  position: relative;
+  z-index: 1;
+  padding: var(--seg-item-y, 5px) var(--seg-item-x, 12px);
+  background: transparent;
+  border: 0;
+  border-radius: max(0px, calc(var(--radius-md) - var(--seg-pad, 3px)));
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs, 12px);
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.seg[aria-pressed='true'] {
+  color: var(--ink);
+}
+
+.seg:hover:not([aria-pressed='true']),
+.seg:focus-visible:not([aria-pressed='true']) {
+  color: var(--ink);
+}
+
+.seg:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// MOBILE (<768) — flex-wrap chip-mode. Thumb-slider отключаем (не
+// работает с wrap), активный сегмент подсвечивается фоном напрямую.
+// ═══════════════════════════════════════════════════════════════════
+@media (max-width: 767px) {
+  .segmented {
+    display: flex;
+    gap: 4px;
+    max-width: 100%;
+  }
+  .thumbActive,
+  .thumbHover {
+    display: none;
+  }
+  .seg {
+    flex: 0 0 auto;
+    padding: var(--seg-item-y, 5px) var(--seg-item-x, 10px);
+    border-radius: max(0px, calc(var(--radius-md) - var(--seg-pad, 3px)));
+    background: transparent;
+    transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  }
+  .seg[aria-pressed='true'] {
+    background: var(--card);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink-strong);
+  }
+}

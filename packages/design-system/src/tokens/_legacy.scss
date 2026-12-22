@@ -1,0 +1,22 @@
+// ═══════════════════════════════════════════════════════════════════
+// LEGACY ALIASES — временный мостик пока компоненты мигрируют на новые
+// токены. Удалить после того как все примитивы переписаны под canon.
+//
+// Использует var(--accent), var(--accent-tint), var(--danger), etc. —
+// поэтому @use ПОСЛЕ color.scss в aggregator'е.
+// ═══════════════════════════════════════════════════════════════════
+
+:root {
+  --accent-pale:    var(--accent-tint);
+  --accent-soft:    color-mix(in srgb, var(--accent) 40%, var(--ink-faint));
+  --accent-hover:   color-mix(in srgb, var(--accent) 88%, #FFFFFF);
+  --accent-pressed: color-mix(in srgb, var(--accent) 78%, #000000);
+  --danger-pale:    var(--danger-tint);
+  --danger-hover:   color-mix(in srgb, var(--danger) 88%, #FFFFFF);
+  --ok-pale:        var(--ok-tint);
+  --warn-pale:      var(--warn-tint);
+  --neutral:        var(--ink-faint);
+  --shadow-hover:   var(--shadow-sm);
+  --shadow-modal:   var(--shadow-md);
+  --doc-eyebrow:    'document';
+}

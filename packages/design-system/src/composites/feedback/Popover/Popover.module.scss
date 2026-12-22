@@ -1,0 +1,39 @@
+// Popover — brand-lab .menu canon (без items — контейнер для контента).
+
+.wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.content {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: var(--card-pad);
+  z-index: var(--z-dropdown);
+  min-width: 200px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition: opacity var(--dur-slow) var(--ease-io), transform var(--dur-slower) var(--ease-spring);
+}
+
+.content[data-open] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.content[data-align='center'] {
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  &[data-open] { transform: translateX(-50%) translateY(0); }
+}
+.content[data-align='end'] {
+  left: auto;
+  right: 0;
+}

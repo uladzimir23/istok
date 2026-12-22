@@ -1,0 +1,116 @@
+// Sheet — brand-lab .notif-drawer canon (right slide-in panel).
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  // Theme-aware — как в Dialog: --paper (light в light-theme, dark в dark-theme).
+  background: color-mix(in srgb, var(--paper) 35%, transparent);
+  z-index: var(--z-overlay);
+  animation: sheet-fade-in var(--dur-slow) var(--ease-io);
+}
+
+.panel {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  background: var(--card);
+  border-left: 1px solid var(--hairline);
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.15);
+  width: var(--sheet-width, 360px);
+  max-width: 92vw;
+  overflow-y: auto;
+  z-index: calc(var(--z-overlay) + 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.panel[data-side='right'] {
+  right: 0;
+  animation: sheet-slide-right var(--dur-slow) var(--ease);
+}
+.panel[data-side='left'] {
+  left: 0;
+  border-left: 0;
+  border-right: 1px solid var(--hairline);
+  box-shadow: 20px 0 60px rgba(0, 0, 0, 0.15);
+  animation: sheet-slide-left var(--dur-slow) var(--ease);
+}
+
+.panel[data-size='sm'] { --sheet-width: 280px; }
+.panel[data-size='lg'] { --sheet-width: 520px; }
+.panel[data-size='xl'] { --sheet-width: 720px; }
+
+.header {
+  padding: var(--card-pad);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.headerMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--ink-strong);
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.body {
+  flex: 1;
+  padding: var(--card-pad);
+  overflow-y: auto;
+}
+
+.footer {
+  padding: 10px var(--card-pad);
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.close {
+  padding: 4px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: var(--ink-muted);
+  border-radius: max(0px, calc(var(--radius-md) - 3px));
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.close:hover { background: var(--surface); color: var(--ink); }
+.close svg { width: 14px; height: 14px; }
+
+@keyframes sheet-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes sheet-slide-right {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+@keyframes sheet-slide-left {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}

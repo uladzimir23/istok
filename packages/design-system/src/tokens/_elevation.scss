@@ -1,0 +1,27 @@
+// ═══════════════════════════════════════════════════════════════════
+// Elevation variants — override --shadow-sm / --shadow-md.
+// Активируются через [data-elevation='none' | 'lift'] на <html>.
+// Дефолт — palette-defined shadow (см. _color.scss).
+// ═══════════════════════════════════════════════════════════════════
+
+// ── Field-control shadow tokens (Input / PasswordInput / Dropdown trigger) ──
+// QuickSearch-btn pattern: subtle press shadow at rest, lift on hover.
+:root {
+  --field-shadow:       0 1px 0 rgba(23, 24, 26, 0.02);
+  --field-shadow-hover: 0 2px 6px rgba(23, 24, 26, 0.06);
+}
+
+[data-elevation='none'] {
+  --shadow-sm: none;
+  --shadow-md: none;
+}
+
+[data-elevation='lift'] {
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+
+[data-elevation='lift'][data-theme='dark'] {
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.7);
+}

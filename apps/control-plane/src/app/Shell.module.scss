@@ -1,0 +1,208 @@
+// Shell layout — CSS grid, sidebar + main area.
+// Uses DS AppSidebar which expects grid-area: sidebar + CSS var --sidebar-rail.
+
+.shell {
+  --sidebar-rail: var(--sidebar-rail-expanded, 240px);
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--sidebar-rail) 1fr;
+  grid-template-rows: 1fr;
+  grid-template-areas: "sidebar main";
+  height: 100dvh;
+  max-height: 100dvh;
+  background: transparent;
+  overflow: hidden;
+  overscroll-behavior: none;
+  transition: grid-template-columns var(--dur, 0.2s) var(--ease-io, ease);
+
+  &[data-collapsed] {
+    --sidebar-rail: var(--sidebar-rail-collapsed, 60px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell { transition: none; }
+}
+
+// ── Brand (topSlot) ────────────────────────────────────────────
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink-strong, #111);
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 4px 8px;
+}
+
+.brandLogo {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+// ── Footer ─────────────────────────────────────────────────────
+.footerCol {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 4px;
+  min-width: 0;
+}
+
+.logoutBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2, 0.5rem);
+  padding: 6px 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md, 10px);
+  cursor: pointer;
+  min-width: 0;
+  width: 100%;
+  text-align: left;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-family: var(--font-sans);
+  transition: background 120ms ease, color 120ms ease;
+
+  &:hover {
+    background: color-mix(in srgb, var(--danger, #dc2626) 8%, transparent);
+    color: var(--danger, #dc2626);
+  }
+}
+
+// ── Main area ────────────────────────────────────────────────────
+.main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  background: var(--paper, #fff);
+}
+
+.content {
+  padding: var(--space-5, 1.25rem) var(--space-6, 1.5rem);
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5, 1.25rem);
+  min-height: 0;
+}
+
+// ── Mobile bar ───────────────────────────────────────────────────
+.mobileBar {
+  display: none;
+}
+
+.burger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink-strong);
+  cursor: pointer;
+  padding: 0;
+  transition: background var(--dur-fast, 0.15s) var(--ease-io, ease);
+
+  &:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+  &:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+}
+
+.mobileBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-strong);
+  white-space: nowrap;
+}
+
+.scrim {
+  display: none;
+}
+
+// ── Mobile breakpoint ─────────────────────────────────────────────
+@media (max-width: 1023px) {
+  .shell {
+    display: block;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+  }
+
+  .shell > :global(aside) {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(var(--sidebar-rail-expanded, 280px), 85vw);
+    z-index: 100;
+    transform: translateX(-100%);
+    transition: transform var(--dur, 0.2s) var(--ease-io, ease);
+    box-shadow: var(--shadow-md);
+  }
+
+  .shell[data-mobile-open] > :global(aside) {
+    transform: translateX(0);
+  }
+
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: color-mix(in srgb, var(--ink) 50%, transparent);
+    backdrop-filter: blur(2px);
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .main {
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .mobileBar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    background: var(--paper);
+    border-bottom: 1px solid var(--hairline-subtle);
+    flex-shrink: 0;
+  }
+
+  .content {
+    padding: var(--space-3, 0.75rem);
+    gap: var(--space-3, 0.75rem);
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @media (max-width: 1023px) {
+    .shell > :global(aside) { transition: none; }
+  }
+}

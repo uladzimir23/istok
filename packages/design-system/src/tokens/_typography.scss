@@ -1,0 +1,55 @@
+// ═══════════════════════════════════════════════════════════════════
+// Typography tokens — font stacks + type scale + tracking + variants.
+//
+// Дефолт = editorial (Fraunces + Inter + JetBrains Mono).
+// Overrides через [data-font='modern' | 'classic'] на <html>.
+// ═══════════════════════════════════════════════════════════════════
+
+:root {
+  /* ─── Font stacks (default = editorial) ─────────────────────── */
+  --font-serif: 'Fraunces', 'Georgia', serif;
+  --font-sans:  'Inter', -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:  'JetBrains Mono', ui-monospace, monospace;
+
+  /* Legacy alias */
+  --font-body: var(--font-sans);
+
+  /* ─── Type scale ────────────────────────────────────────────── */
+  --fs-display: clamp(48px, 5vw, 92px);
+  --fs-h1:      clamp(30px, 3.4vw, 48px);
+  --fs-h2:      24px;
+  --fs-h3:      18px;
+  --fs-body:    15px;
+  --fs-sm:      13px;
+  --fs-xs:      11px;
+  --fs-eyebrow: 11px;
+  --fs-h4:      16px;
+  --fs-lg:      17px;
+
+  /* ─── Tracking (letter-spacing) ─────────────────────────────── */
+  --tracking-wide:     0.14em;
+  --tracking-tight:    -0.015em;
+  --tracking-eyebrow:  0.22em;
+  --tracking-badge:    0.16em;
+  --tracking-table-th: 0.18em;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   FONT variants — переключаются через [data-font='...'] на <html>.
+   ═══════════════════════════════════════════════════════════════════ */
+
+[data-font='editorial'] {
+  --font-serif: 'Fraunces', 'Georgia', serif;
+  --font-sans:  'Inter', -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:  'JetBrains Mono', ui-monospace, monospace;
+}
+[data-font='modern'] {
+  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
+  --font-sans:  'Geist', -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:  'Geist Mono', ui-monospace, monospace;
+}
+[data-font='classic'] {
+  --font-serif: 'EB Garamond', 'Georgia', serif;
+  --font-sans:  'IBM Plex Sans', -apple-system, sans-serif;
+  --font-mono:  'IBM Plex Mono', ui-monospace, monospace;
+}

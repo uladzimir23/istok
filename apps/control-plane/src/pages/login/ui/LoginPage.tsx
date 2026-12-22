@@ -2,11 +2,20 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useNavigate } from "react-router";
+import {
+  Button,
+  Callout,
+  FormCard,
+  FormField,
+  Input,
+  Logo,
+} from "@istok/design-system";
 import { useAuth } from "@/app/auth";
+import styles from "./LoginPage.module.scss";
 
 const schema = z.object({
-  email: z.string().email(),
-  password: z.string().min(1),
+  email: z.string().email("Введите корректный email"),
+  password: z.string().min(1, "Введите пароль"),
 });
 type FormData = z.infer<typeof schema>;
 
@@ -27,22 +36,52 @@ export function LoginPage() {
   }
 
   return (
-    <div style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "100vh" }}>
-      <form onSubmit={handleSubmit(onSubmit)} style={{ display: "flex", flexDirection: "column", gap: 12, width: 300 }}>
-        <h1 style={{ fontSize: 20, fontWeight: 700 }}>Исток — Панель управления</h1>
-        <div>
-          <input {...register("email")} type="email" placeholder="Email" style={{ width: "100%", padding: "8px 12px", border: "1px solid #d1d5db" }} />
-          {errors.email && <p style={{ color: "red", fontSize: 12 }}>{errors.email.message}</p>}
+    <div className={styles.root}>
+      <div className={styles.card}>
+        <div className={styles.brand}>
+          <Logo size={32} />
+          <h1 className={styles.title}>Исток — Панель управления</h1>
         </div>
-        <div>
-          <input {...register("password")} type="password" placeholder="Пароль" style={{ width: "100%", padding: "8px 12px", border: "1px solid #d1d5db" }} />
-          {errors.password && <p style={{ color: "red", fontSize: 12 }}>{errors.password.message}</p>}
-        </div>
-        {errors.root && <p style={{ color: "red", fontSize: 12 }}>{errors.root.message}</p>}
-        <button type="submit" disabled={isLoading} style={{ padding: "10px", cursor: "pointer" }}>
-          {isLoading ? "Вход..." : "Войти"}
-        </button>
-      </form>
+
+        <form onSubmit={handleSubmit(onSubmit)} noValidate>
+          <FormCard>
+            <FormField label="Email" error={errors.email?.message}>
+              <Input
+                {...register("email")}
+                type="email"
+                placeholder="admin@istokmebel.by"
+                autoComplete="email"
+                data-invalid={!!errors.email || undefined}
+              />
+            </FormField>
+            <FormField label="Пароль" error={errors.password?.message}>
+              <Input
+                {...register("password")}
+                type="password"
+                placeholder="••••••••"
+                autoComplete="current-password"
+                data-invalid={!!errors.password || undefined}
+              />
+            </FormField>
+          </FormCard>
+
+          {errors.root && (
+            <Callout variant="danger" style={{ marginTop: 12 }}>
+              {errors.root.message}
+            </Callout>
+          )}
+
+          <Button
+            type="submit"
+            variant="primary"
+            block
+            loading={isLoading}
+            style={{ marginTop: 16 }}
+          >
+            Войти
+          </Button>
+        </form>
+      </div>
     </div>
   );
 }

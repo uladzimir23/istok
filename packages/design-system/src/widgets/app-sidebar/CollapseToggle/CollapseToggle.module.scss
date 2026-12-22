@@ -1,0 +1,58 @@
+// CollapseToggle — styled like NavItem.link.active (full-width pill, icon only).
+
+.toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--sidebar-item-h, 36px);
+  height: var(--sidebar-item-h, 36px);
+  flex-shrink: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  cursor: pointer;
+  isolation: isolate;
+  transition:
+    color var(--dur-fast) var(--ease);
+
+  // Pill bg — scale-in on hover (like NavItem).
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--blue) 5%, transparent);
+    box-shadow:
+      var(--shadow-md),
+      inset 0 0 5px 5px color-mix(in srgb, var(--blue-dark) 2%, transparent);
+    border-radius: var(--radius-sm);
+    transform: scale(0.85);
+    opacity: 0;
+    transform-origin: center;
+    transition:
+      transform var(--dur) var(--ease),
+      opacity var(--dur-fast) var(--ease);
+    z-index: -1;
+  }
+
+  svg {
+    width: var(--sidebar-icon-size, 16px);
+    height: var(--sidebar-icon-size, 16px);
+    transition: transform var(--dur) var(--ease);
+    position: relative;
+    z-index: 1;
+  }
+}
+.toggle:hover {
+  color: var(--ink);
+}
+.toggle:hover::before {
+  transform: scale(1);
+  opacity: 1;
+}
+.toggle:active { transform: scale(0.98); }
+.toggle:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.toggle[data-flipped] svg { transform: scaleX(-1); }
+.toggle[data-flipped]:hover svg { transform: scaleX(-1); }

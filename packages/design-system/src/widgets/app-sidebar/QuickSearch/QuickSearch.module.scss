@@ -1,0 +1,85 @@
+// QuickSearch — minimal pill opening cmdk. Softer look vs previous boxy version.
+
+.wrap {
+  flex-shrink: 0;
+  padding: 0 0 12px;
+}
+
+.btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--sidebar-item-h, 32px);
+  min-height: var(--sidebar-item-h, 32px);
+  max-height: var(--sidebar-item-h, 32px);
+  padding: 0 10px;
+  line-height: 1;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  color: var(--ink-faint);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  text-align: left;
+  box-shadow: 0 1px 0 rgba(23, 24, 26, 0.02);
+  transition:
+    border-color var(--dur) var(--ease-io),
+    color var(--dur) var(--ease-io),
+    background-color var(--dur) var(--ease-io),
+    box-shadow var(--dur) var(--ease-io),
+    width var(--dur) var(--ease-io),
+    min-width var(--dur) var(--ease-io),
+    max-width var(--dur) var(--ease-io),
+    padding var(--dur) var(--ease-io),
+    margin var(--dur) var(--ease-io);
+}
+.btn:hover {
+  border-color: var(--hairline-soft);
+  color: var(--ink);
+  background-color: var(--surface);
+  box-shadow: 0 2px 6px rgba(23, 24, 26, 0.06);
+}
+.btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+// Icon — pulse + tilt on hover (shrink → grow w/ spring bounce + wobble).
+.icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--ink-faint);
+  transition: color var(--dur) var(--ease-io);
+  transform-origin: center;
+}
+.btn:hover .icon {
+  color: var(--ink);
+  animation: iconPulse 560ms var(--ease-spring) both;
+}
+
+@keyframes iconPulse {
+  0%   { scale: 1;    rotate: 0deg; }
+  28%  { scale: 0.72; rotate: -8deg; }
+  58%  { scale: 1.18; rotate: 6deg; }
+  80%  { scale: 0.96; rotate: -2deg; }
+  100% { scale: 1;    rotate: 0deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover .icon { animation: none; }
+}
+
+.placeholder {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kbd {
+  flex-shrink: 0;
+  opacity: 0.75;
+}

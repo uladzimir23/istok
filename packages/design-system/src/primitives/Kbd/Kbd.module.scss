@@ -1,0 +1,13 @@
+.kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink);
+  line-height: 1.4;
+  box-shadow: var(--shadow-sm);
+}

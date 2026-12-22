@@ -1,0 +1,34 @@
+// ═══════════════════════════════════════════════════════════════════
+// Density tokens — padding scales для интерактивов и layout'а.
+// Дефолт = cozy. Overrides через [data-density='compact' | 'spacious'].
+// ═══════════════════════════════════════════════════════════════════
+
+:root {
+  --btn-pad-y: 8px;
+  --btn-pad-x: 16px;
+  --input-pad-y: 8px;
+  --input-pad-x: 12px;
+  --card-pad: 20px;
+  --field-gap: 12px;
+  --row-pad-y: 10px;
+  --row-pad-x: 14px;
+  --table-pad-y: 10px;
+  --table-pad-x: 12px;
+}
+
+[data-density='compact'] {
+  --btn-pad-y: 5px; --btn-pad-x: 12px;
+  --input-pad-y: 6px; --input-pad-x: 10px;
+  --card-pad: 14px;
+  --field-gap: 8px;
+  --row-pad-y: 7px; --row-pad-x: 10px;
+  --table-pad-y: 7px; --table-pad-x: 10px;
+}
+[data-density='spacious'] {
+  --btn-pad-y: 12px; --btn-pad-x: 24px;
+  --input-pad-y: 12px; --input-pad-x: 16px;
+  --card-pad: 32px;
+  --field-gap: 18px;
+  --row-pad-y: 14px; --row-pad-x: 18px;
+  --table-pad-y: 14px; --table-pad-x: 16px;
+}

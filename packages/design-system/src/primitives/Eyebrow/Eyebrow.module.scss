@@ -1,0 +1,22 @@
+// Eyebrow — метка над заголовком/секцией. Ключевой tone-setting паттерн _pdf-kit.
+.eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-eyebrow);
+  font-weight: 400;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.faint  { color: var(--ink-faint); }
+.muted  { color: var(--ink-muted); }
+.accent { color: var(--accent); }
+
+// С линией снизу — для оформления page-header'ов
+.rule {
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: var(--space-6);
+}

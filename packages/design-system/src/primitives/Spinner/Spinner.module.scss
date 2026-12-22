@@ -1,0 +1,20 @@
+// Spinner — brand-lab canon (.loading-spinner + .btn-loading spin).
+
+.spinner {
+  display: inline-block;
+  width: var(--spinner-size, 20px);
+  height: var(--spinner-size, 20px);
+  border: 2px solid var(--hairline);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+.spinner[data-size='xs'] { --spinner-size: 14px; border-width: 1.5px; }
+.spinner[data-size='sm'] { --spinner-size: 16px; }
+.spinner[data-size='md'] { --spinner-size: 20px; }
+.spinner[data-size='lg'] { --spinner-size: 28px; border-width: 3px; }
+.spinner[data-size='xl'] { --spinner-size: 40px; border-width: 3px; }
+
+@keyframes spin { to { transform: rotate(360deg); } }

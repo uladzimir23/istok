@@ -1,0 +1,5 @@
+// UA · MCP — bundle-import: tokens + reset + base body defaults.
+// Использование: `import '@istok/design-system/styles';`
+
+@use '../tokens/tokens.scss';
+@use './reset.scss';

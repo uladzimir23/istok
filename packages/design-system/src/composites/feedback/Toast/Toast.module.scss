@@ -1,0 +1,85 @@
+// Toast — brand-lab .toast canon (§COMPONENTS/Feedback).
+// Sonner Toaster обёрнут в этот wrapper; классы применяются через toastOptions.
+
+.wrapper {
+  --width: 380px;
+  font-family: var(--font-sans);
+}
+
+.toast {
+  display: grid !important;
+  grid-template-columns: 20px 1fr auto !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  padding: 12px 14px !important;
+  background: var(--card) !important;
+  border: 1px solid var(--hairline) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-md) !important;
+  font-size: var(--fs-sm) !important;
+  color: var(--ink) !important;
+  border-left: 3px solid transparent !important;
+}
+
+.toast svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+
+.title {
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink-strong);
+  margin-bottom: 2px;
+}
+
+.description {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.close {
+  padding: 2px !important;
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--ink-faint) !important;
+  cursor: pointer !important;
+  align-self: flex-start !important;
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 4px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.close:hover {
+  color: var(--ink) !important;
+  background: var(--surface) !important;
+}
+
+// ── Variant color-strokes ────────────────────────────────────────
+.info    { border-left-color: var(--accent) !important; .title { color: var(--accent); } }
+.ok      { border-left-color: var(--ok) !important;     .title { color: var(--ok); } }
+.warn    { border-left-color: var(--warn) !important;   .title { color: var(--warn); } }
+.danger  { border-left-color: var(--danger) !important; .title { color: var(--danger); } }
+
+// ═══════════════════════════════════════════════════════════════════
+// MOBILE — снизу, full-width, respect safe-area insets на iOS.
+// ═══════════════════════════════════════════════════════════════════
+@media (max-width: 767px) {
+  :global([data-sonner-toaster]) {
+    top: auto !important;
+    right: 12px !important;
+    bottom: max(12px, env(safe-area-inset-bottom, 12px)) !important;
+    left: 12px !important;
+    width: auto !important;
+  }
+  :global([data-sonner-toaster] [data-sonner-toast]) {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}

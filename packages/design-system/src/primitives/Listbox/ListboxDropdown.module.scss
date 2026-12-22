@@ -1,0 +1,72 @@
+// ListboxDropdown — popup container + sliding thumbs.
+// Item styles → ListboxItem.module.scss.
+
+.list {
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 4px;
+  max-height: 280px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transform-origin: top center;
+  animation: listbox-in var(--dur-slower) var(--ease-spring);
+}
+
+// Non-portal: absolute positioned (Combobox без portal).
+.list[data-portal='false'] {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: var(--z-dropdown);
+}
+
+@keyframes listbox-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+// ── Sliding thumbs (active + hover) ──────────────────────────────────
+.thumb,
+.thumbHover {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 0;
+  pointer-events: none;
+  border-radius: max(0px, calc(var(--radius-lg) - 4px));
+  will-change: transform, height;
+}
+
+.thumb {
+  background: color-mix(in srgb, var(--blue) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--blue) 18%, transparent);
+  z-index: 0;
+}
+
+.thumbHover {
+  z-index: 1;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+.thumbHover[data-away='true'] { opacity: 1; }
+
+.list[data-thumb-ready='true'] .thumb,
+.list[data-thumb-ready='true'] .thumbHover {
+  transition:
+    transform var(--dur-slow) cubic-bezier(0.34, 1.2, 0.64, 1),
+    height var(--dur-slow) cubic-bezier(0.34, 1.2, 0.64, 1);
+}
+.list[data-thumb-ready='true'] .thumbHover {
+  transition:
+    transform var(--dur-slow) cubic-bezier(0.34, 1.2, 0.64, 1),
+    height var(--dur-slow) cubic-bezier(0.34, 1.2, 0.64, 1),
+    opacity var(--dur-fast) var(--ease);
+}

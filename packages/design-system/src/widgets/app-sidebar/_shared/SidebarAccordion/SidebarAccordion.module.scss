@@ -1,0 +1,44 @@
+// SidebarAccordion — shared styles for collapsible lists in sidebar.
+// AppSidebar.scss rail-mode selectors target [class*='childrenWrap'] and
+// [class*='children'] substrings — keep these class names stable.
+
+// Wrapper collapses via grid-template-rows minmax(0, 0fr → 1fr). minmax(0, ...)
+// forces 0 min row size so child's intrinsic/margin size cannot grow the row.
+// overflow:hidden belt-and-suspenders for any residual leak.
+.childrenWrap {
+  display: grid;
+  grid-template-rows: minmax(0, 0fr);
+  overflow: hidden;
+  transition: grid-template-rows var(--dur-slow) var(--ease-io);
+}
+.childrenWrap[data-expanded] {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+// Children — indented, with left-rail. Always rendered; opacity+transform on
+// slots drives per-item stagger reveal (closed: items fade/slide out; open: in).
+.children {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 2px 0 2px 20px;
+  padding: 2px 0 2px 10px;
+  border-left: 1px solid var(--hairline);
+}
+
+// Each child slot — staggered fade+slide via inline --i.
+.childSlot {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity var(--dur) var(--ease-io),
+    transform var(--dur) var(--ease-io);
+  transition-delay: calc(var(--i, 0) * 20ms); // close: quick cascade
+}
+.childrenWrap[data-expanded] .childSlot {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(var(--i, 0) * 50ms + 60ms); // open: slower stagger after wrap starts expanding
+}

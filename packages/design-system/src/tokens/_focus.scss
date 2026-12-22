@@ -1,0 +1,11 @@
+// ═══════════════════════════════════════════════════════════════════
+// Focus ring — единый token для focus-visible на интерактивах.
+// Использует var(--accent-tint) + var(--accent), поэтому @use ПОСЛЕ
+// color.scss в aggregator'е.
+// ═══════════════════════════════════════════════════════════════════
+
+:root {
+  --focus-ring:
+    0 0 0 3px var(--accent-tint),
+    0 0 0 4px color-mix(in srgb, var(--accent) 40%, transparent);
+}
