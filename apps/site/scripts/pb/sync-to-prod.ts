@@ -9,8 +9,10 @@ import PocketBase from "pocketbase";
 
 const LOCAL = process.env.LOCAL_PB_URL ?? "http://127.0.0.1:8092";
 const PROD  = process.env.PROD_PB_URL  ?? "https://admin.istokmebel.by";
-const EMAIL = process.env.PROD_EMAIL   ?? "istok-mebel@mail.ru";
-const PASS  = process.env.PROD_PASS    ?? "CNJEd0Itsh4gqHu3Pg";
+const EMAIL = process.env.PROD_EMAIL;
+const PASS  = process.env.PROD_PASS;
+
+if (!EMAIL || !PASS) throw new Error("PROD_EMAIL и PROD_PASS обязательны");
 
 const local = new PocketBase(LOCAL);
 const prod  = new PocketBase(PROD);
@@ -100,7 +102,10 @@ async function syncCollection(collection: string, photoField: string, multiPhoto
 }
 
 async function main() {
-  await local.collection("_superusers").authWithPassword("istok-mebel@mail.ru", "CNJEd0Itsh4gqHu3Pg");
+  const LOCAL_EMAIL = process.env.LOCAL_EMAIL;
+  const LOCAL_PASS  = process.env.LOCAL_PASS;
+  if (!LOCAL_EMAIL || !LOCAL_PASS) throw new Error("LOCAL_EMAIL и LOCAL_PASS обязательны");
+  await local.collection("_superusers").authWithPassword(LOCAL_EMAIL, LOCAL_PASS);
   console.log(`✓ Local auth OK`);
   await prod.collection("_superusers").authWithPassword(EMAIL, PASS);
   console.log(`✓ Prod auth OK → ${PROD}`);
