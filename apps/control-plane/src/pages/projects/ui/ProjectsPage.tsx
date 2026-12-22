@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import {
   Badge,
+  Callout,
   DataTable,
   type DataTableColumn,
   Empty,
@@ -59,7 +60,11 @@ export function ProjectsPage() {
       />
 
       {isLoading && <Spinner size="lg" />}
-      {error && <p style={{ color: "var(--danger)" }}>Ошибка: {String(error)}</p>}
+      {error && (
+        <Callout variant="danger" label="Не удалось загрузить проекты">
+          {String(error)}
+        </Callout>
+      )}
       {data && data.length === 0 && (
         <Empty title="Проектов нет" description="Добавьте проекты через PocketBase." />
       )}

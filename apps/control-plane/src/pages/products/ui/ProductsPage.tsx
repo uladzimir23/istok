@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import {
   Badge,
+  Callout,
   DataTable,
   type DataTableColumn,
   Empty,
@@ -51,7 +52,11 @@ export function ProductsPage() {
       />
 
       {isLoading && <Spinner size="lg" />}
-      {error && <p style={{ color: "var(--danger)" }}>Ошибка: {String(error)}</p>}
+      {error && (
+        <Callout variant="danger" label="Не удалось загрузить товары">
+          {String(error)}
+        </Callout>
+      )}
       {data && data.length === 0 && (
         <Empty title="Товаров нет" description="Добавьте товары через PocketBase." />
       )}

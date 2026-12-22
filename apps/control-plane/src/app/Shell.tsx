@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Outlet, useLocation } from "react-router";
 import {
   AppSidebar,
@@ -9,12 +8,15 @@ import {
 } from "@istok/design-system";
 import { useAuth } from "./auth";
 import { NAV_GROUPS } from "./nav-config";
+import { usePbHealth } from "@/shared/lib/usePbHealth";
+import { PbStatus } from "@/widgets/pb-status/PbStatus";
 import styles from "./Shell.module.scss";
 
 export function Shell() {
   const { logout } = useAuth();
   const location = useLocation();
   const sidebar = useSidebar({ defaultCollapsed: false });
+  const health = usePbHealth();
 
   return (
     <div
@@ -44,6 +46,7 @@ export function Shell() {
         }
         footerSlot={
           <div className={styles.footerCol}>
+            <PbStatus health={health} collapsed={sidebar.collapsed} />
             <button
               type="button"
               className={styles.logoutBtn}
@@ -73,10 +76,7 @@ export function Shell() {
           </div>
         </div>
 
-        <div
-          className={styles.content}
-          key={location.pathname}
-        >
+        <div className={styles.content} key={location.pathname}>
           <Outlet />
         </div>
       </main>
