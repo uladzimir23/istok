@@ -1,14 +1,23 @@
-import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   Badge,
+  Button,
   Callout,
   DataTable,
   type DataTableColumn,
   Empty,
   PageHeader,
   Spinner,
+  confirm,
+  toast,
 } from "@istok/design-system";
-import { getProjects, type ProjectRow } from "@/shared/lib/readers/projects";
+import {
+  getProjects,
+  deleteProject,
+  type ProjectRow,
+} from "@/shared/lib/readers/projects";
+import { ProjectSheet } from "./ProjectSheet";
 
 const COLUMNS: DataTableColumn<ProjectRow>[] = [
   {
@@ -64,10 +73,32 @@ const COLUMNS: DataTableColumn<ProjectRow>[] = [
 ];
 
 export function ProjectsPage() {
+  const qc = useQueryClient();
+  const [editing, setEditing] = useState<ProjectRow | null>(null);
+
   const { data, isLoading, error } = useQuery({
     queryKey: ["projects"],
     queryFn: getProjects,
   });
+
+  const deleteMutation = useMutation({
+    mutationFn: deleteProject,
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["projects"] });
+      toast.success("Проект удалён");
+    },
+    onError: () => toast.error("Не удалось удалить проект"),
+  });
+
+  const handleDelete = async (row: ProjectRow) => {
+    const ok = await confirm({
+      title: `Удалить «${row.raw["objectType"]}, ${row.raw["city"]}»?`,
+      description: "Это действие необратимо.",
+      variant: "danger",
+      confirmLabel: "Удалить",
+    });
+    if (ok) deleteMutation.mutate(String(row.raw["id"]));
+  };
 
   const invalidCount = data?.filter((r) => r.errors.length > 0).length ?? 0;
 
@@ -102,8 +133,20 @@ export function ProjectsPage() {
           columns={COLUMNS}
           rowKey={(row) => String(row.raw["id"])}
           pageSize={25}
+          onRowClick={setEditing}
+          actionsRender={(row) => (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={(e) => { e.stopPropagation(); handleDelete(row); }}
+            >
+              Удалить
+            </Button>
+          )}
         />
       )}
+
+      <ProjectSheet row={editing} onClose={() => setEditing(null)} />
     </>
   );
 }

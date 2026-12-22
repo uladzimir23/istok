@@ -1,14 +1,23 @@
-import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   Badge,
+  Button,
   Callout,
   DataTable,
   type DataTableColumn,
   Empty,
   PageHeader,
   Spinner,
+  confirm,
+  toast,
 } from "@istok/design-system";
-import { getProducts, type ProductRow } from "@/shared/lib/readers/products";
+import {
+  getProducts,
+  deleteProduct,
+  type ProductRow,
+} from "@/shared/lib/readers/products";
+import { ProductSheet } from "./ProductSheet";
 
 const COLUMNS: DataTableColumn<ProductRow>[] = [
   {
@@ -54,10 +63,32 @@ const COLUMNS: DataTableColumn<ProductRow>[] = [
 ];
 
 export function ProductsPage() {
+  const qc = useQueryClient();
+  const [editing, setEditing] = useState<ProductRow | null>(null);
+
   const { data, isLoading, error } = useQuery({
     queryKey: ["products"],
     queryFn: getProducts,
   });
+
+  const deleteMutation = useMutation({
+    mutationFn: deleteProduct,
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["products"] });
+      toast.success("Товар удалён");
+    },
+    onError: () => toast.error("Не удалось удалить товар"),
+  });
+
+  const handleDelete = async (row: ProductRow) => {
+    const ok = await confirm({
+      title: `Удалить «${String(row.raw["name"])}»?`,
+      description: "Это действие необратимо. Товар будет удалён из PocketBase.",
+      variant: "danger",
+      confirmLabel: "Удалить",
+    });
+    if (ok) deleteMutation.mutate(String(row.raw["id"]));
+  };
 
   const invalidCount = data?.filter((r) => r.errors.length > 0).length ?? 0;
 
@@ -92,8 +123,20 @@ export function ProductsPage() {
           columns={COLUMNS}
           rowKey={(row) => String(row.raw["id"])}
           pageSize={25}
+          onRowClick={setEditing}
+          actionsRender={(row) => (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={(e) => { e.stopPropagation(); handleDelete(row); }}
+            >
+              Удалить
+            </Button>
+          )}
         />
       )}
+
+      <ProductSheet row={editing} onClose={() => setEditing(null)} />
     </>
   );
 }

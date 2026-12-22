@@ -21,3 +21,25 @@ export async function getProducts(): Promise<ProductRow[]> {
     return { raw: record, parsed: null, errors };
   });
 }
+
+export interface ProductPatch {
+  name?: string;
+  summary?: string;
+  priceByn?: number | null;
+  published?: boolean;
+  badge?: "new" | "hit" | "order-only" | null;
+}
+
+export async function updateProduct(id: string, patch: ProductPatch): Promise<void> {
+  await pb.collection("products").update(id, patch);
+}
+
+export async function uploadProductPhotos(id: string, files: File[]): Promise<void> {
+  const form = new FormData();
+  for (const f of files) form.append("photos", f);
+  await pb.collection("products").update(id, form);
+}
+
+export async function deleteProduct(id: string): Promise<void> {
+  await pb.collection("products").delete(id);
+}

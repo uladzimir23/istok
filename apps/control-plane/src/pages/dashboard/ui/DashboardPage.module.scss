@@ -1,0 +1,72 @@
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.section {
+  margin-top: 8px;
+}
+
+.sectionTitle {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+  margin: 0 0 12px;
+}
+
+.empty {
+  color: var(--text-3);
+  font-size: 13px;
+  margin: 0;
+}
+
+.leadList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.leadRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm, 4px);
+  background: var(--surface-1);
+  font-size: 13px;
+
+  &:hover { background: var(--surface-2); }
+}
+
+.leadMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.leadName {
+  font-weight: 500;
+  color: var(--text-1);
+}
+
+.leadPhone {
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.leadRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.leadDate {
+  color: var(--text-3);
+  font-size: 12px;
+  min-width: 70px;
+  text-align: right;
+}

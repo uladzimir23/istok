@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router";
+import { ToastProvider } from "@istok/design-system";
 import { QueryProvider } from "./QueryProvider";
 import { AuthProvider } from "./auth";
 import { router } from "./router";
@@ -11,6 +12,7 @@ createRoot(document.getElementById("root")!).render(
     <QueryProvider>
       <AuthProvider>
         <RouterProvider router={router} />
+        <ToastProvider />
       </AuthProvider>
     </QueryProvider>
   </StrictMode>,

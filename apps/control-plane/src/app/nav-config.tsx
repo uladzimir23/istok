@@ -1,5 +1,6 @@
 import {
   IconHome,
+  IconMail,
   IconLayers,
   IconBriefcase,
   IconGear,
@@ -10,7 +11,13 @@ export const NAV_GROUPS: NavGroupConfig[] = [
   {
     heading: "Главная",
     items: [
-      { to: "/", label: "Главная", icon: <IconHome size={14} />, end: true },
+      { to: "/", label: "Обзор", icon: <IconHome size={14} />, end: true },
+    ],
+  },
+  {
+    heading: "CRM",
+    items: [
+      { to: "/leads", label: "Заявки", icon: <IconMail size={14} /> },
     ],
   },
   {

@@ -22,3 +22,25 @@ export async function getProjects(): Promise<ProjectRow[]> {
     return { raw: record, parsed: null, errors };
   });
 }
+
+export interface ProjectPatch {
+  objectType?: string;
+  city?: string;
+  year?: number;
+  summary?: string;
+  published?: boolean;
+}
+
+export async function updateProject(id: string, patch: ProjectPatch): Promise<void> {
+  await pb.collection("projects").update(id, patch);
+}
+
+export async function uploadProjectPhoto(id: string, file: File): Promise<void> {
+  const form = new FormData();
+  form.append("photo", file);
+  await pb.collection("projects").update(id, form);
+}
+
+export async function deleteProject(id: string): Promise<void> {
+  await pb.collection("projects").delete(id);
+}
