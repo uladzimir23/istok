@@ -1,0 +1,39 @@
+{
+  "$schema": "https://claude.com/schemas/plugin-marketplace.json",
+  "name": "istok-plugins",
+  "owner": {
+    "name": "sync-agency"
+  },
+  "description": "Claude plugins для проекта istok (istokmebel.by): методология, PDF-рендер, secret-guard, истоковская специфика.",
+  "version": "0.1.0",
+  "plugins": [
+    {
+      "name": "acme-core",
+      "description": "Методология ACME: SDD-first · git-workflow · docs-writing · knowledge-graph · redaction · reuse-entry · session-log. 13 commands (/commit, /new-adr, /log, /new-spec, /ratify-adr, /execute-adr, /supersede-adr, /deprecate-adr, /index-adr, /review, /where, /new-postmortem, /new-runbook) + 4 agents (adr-drafter, spec-drafter, docs-sync, skills-audit) + hooks (SessionStart, PreToolUse guards).",
+      "source": "./plugins/acme-core",
+      "version": "0.1.0",
+      "defaultEnabled": true
+    },
+    {
+      "name": "pdf-kit",
+      "description": "Markdown → PDF рендер (mermaid + Chrome print). Skills: render-pdf, new-report, fix-mermaid, add-tool. Commands: /render, /new-report. Agent: report-writer. Bundle: render.sh + prerender-mermaid.py + report.css.",
+      "source": "./plugins/pdf-kit",
+      "version": "0.1.0",
+      "defaultEnabled": true
+    },
+    {
+      "name": "git-safety",
+      "description": "Git + секреты: secret-scan (gitleaks/grep) + md-drift + bundled tool/ (check-secrets.sh, check-md-drift.sh, lefthook.yml.example) для автоматизации pre-commit.",
+      "source": "./plugins/git-safety",
+      "version": "0.1.0",
+      "defaultEnabled": true
+    },
+    {
+      "name": "istok-core",
+      "description": "Истоковская специфика: pocketbase (ADR-010 static-rebuild pattern), scss-modules (ADR-004), snapshot, multi-audience-docs (dept-lenses).",
+      "source": "./plugins/istok-core",
+      "version": "0.1.0",
+      "defaultEnabled": true
+    }
+  ]
+}
