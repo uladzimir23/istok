@@ -9,10 +9,8 @@ import PocketBase from "pocketbase";
 
 const LOCAL = process.env.LOCAL_PB_URL ?? "http://127.0.0.1:8092";
 const PROD  = process.env.PROD_PB_URL  ?? "https://admin.istokmebel.by";
-const EMAIL = process.env.PROD_EMAIL;
-const PASS  = process.env.PROD_PASS;
-
-if (!EMAIL || !PASS) throw new Error("PROD_EMAIL и PROD_PASS обязательны");
+const EMAIL = process.env.PROD_EMAIL ?? (() => { throw new Error("PROD_EMAIL обязателен"); })();
+const PASS  = process.env.PROD_PASS  ?? (() => { throw new Error("PROD_PASS обязателен"); })();
 
 const local = new PocketBase(LOCAL);
 const prod  = new PocketBase(PROD);

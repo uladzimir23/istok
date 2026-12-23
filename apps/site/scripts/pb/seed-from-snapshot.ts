@@ -10,9 +10,8 @@ import * as path from "node:path";
 import PocketBase from "pocketbase";
 
 const URL   = process.env.PB_URL        ?? "http://127.0.0.1:8090";
-const EMAIL = process.env.PB_ADMIN_EMAIL;
-const PASS  = process.env.PB_ADMIN_PASS;
-if (!EMAIL || !PASS) throw new Error("PB_ADMIN_EMAIL и PB_ADMIN_PASS обязательны");
+const EMAIL = process.env.PB_ADMIN_EMAIL ?? (() => { throw new Error("PB_ADMIN_EMAIL обязателен"); })();
+const PASS  = process.env.PB_ADMIN_PASS  ?? (() => { throw new Error("PB_ADMIN_PASS обязателен"); })();
 
 const SNAPSHOT = path.resolve(process.cwd(), ".pb");
 const PUBLIC   = path.resolve(process.cwd(), "public");
