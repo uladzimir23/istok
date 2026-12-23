@@ -18,8 +18,11 @@ const nextConfig: NextConfig = {
     loadPaths: [path.resolve(__dirname, "src")],
   },
 
+  // turbopack.root needed for `next dev` (Turbopack default for dev).
+  // Production build uses --webpack flag (Dockerfile), so this is dev-only.
+  turbopack: {
+    root: path.resolve(__dirname, "../.."),
+  },
 };
-// Note: turbopack.root was removed — Turbopack in production breaks next/font/google
-// (Turbopack build). transpilePackages handles @istok/pb-schemas via webpack.
 
 export default nextConfig;

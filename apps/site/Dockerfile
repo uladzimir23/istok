@@ -53,7 +53,7 @@ ENV PATH="/app/apps/site/node_modules/.bin:/app/node_modules/.bin:${PATH}"
 ARG NEXT_PUBLIC_PB_URL
 ENV NEXT_PUBLIC_PB_URL=$NEXT_PUBLIC_PB_URL
 # cwd = /app/apps/site → next.config.ts: output:"export" → /app/apps/site/out.
-RUN next build
+RUN next build --webpack
 
 # ─── Stage 4: serve (nginx:alpine раздаёт static export) ─────────────────────
 FROM nginx:alpine AS runner
