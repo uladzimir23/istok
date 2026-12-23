@@ -4,8 +4,14 @@
 
 # ─── Stage 1: deps (bun — bun.lock fidelity) ────────────────────────────────
 FROM oven/bun:1.3-alpine AS deps
-WORKDIR /app/apps/site
-COPY apps/site/package.json apps/site/bun.lock* ./
+WORKDIR /app
+# Root workspace manifest + lockfile are required so Bun can resolve workspace:* deps.
+COPY package.json bun.lock* ./
+COPY apps/site/package.json ./apps/site/
+COPY apps/admin/package.json ./apps/admin/
+COPY apps/control-plane/package.json ./apps/control-plane/
+COPY packages/design-system/package.json ./packages/design-system/
+COPY packages/pb-schemas/package.json ./packages/pb-schemas/
 RUN bun install --frozen-lockfile --ignore-scripts
 
 # ─── Stage 2: export (PB → JSON snapshots + download photos) ─────────────────
@@ -15,6 +21,8 @@ FROM oven/bun:1.3-alpine AS exporter
 WORKDIR /app/apps/site
 COPY apps/site/ /app/apps/site/
 COPY --from=deps /app/apps/site/node_modules ./node_modules
+# pb-schemas is a workspace symlink in node_modules → needs the real package at /app/packages/pb-schemas
+COPY packages/pb-schemas /app/packages/pb-schemas
 ARG PB_URL=http://127.0.0.1:8090
 # Гарантируем наличие папки даже если у товаров нет фото (COPY --from= не терпит absent source)
 RUN mkdir -p public/images/pb
