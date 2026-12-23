@@ -23,8 +23,9 @@ COPY apps/site/ /app/apps/site/
 COPY --from=deps /app/apps/site/node_modules ./node_modules
 # pocketbase is hoisted to root by Bun (shared by site/admin/control-plane); copy both levels
 COPY --from=deps /app/node_modules /app/node_modules
-# pb-schemas is a workspace symlink in node_modules → needs the real package at /app/packages/pb-schemas
+# pb-schemas source (dockerignore strips node_modules from build ctx) + its own node_modules (zod)
 COPY packages/pb-schemas /app/packages/pb-schemas
+COPY --from=deps /app/packages/pb-schemas/node_modules /app/packages/pb-schemas/node_modules
 ARG PB_URL=http://127.0.0.1:8090
 # Гарантируем наличие папки даже если у товаров нет фото (COPY --from= не терпит absent source)
 RUN mkdir -p public/images/pb
