@@ -58,7 +58,10 @@ export const Product = z.object({
   name: z.string().min(1),
   summary: z.string().max(220).optional().default(""),
   sizes: z.array(ProductSize).min(1),
-  weight: z.number().positive().optional(),
+  weight: z.preprocess(
+    (v) => (v === 0 || v === null ? undefined : v),
+    z.number().positive().optional(),
+  ),
   materials: z.array(z.string()).default([]),
   colors: z
     .array(z.object({ name: z.string(), hex: z.string().regex(/^#[0-9A-Fa-f]{6}$/) }))
@@ -67,7 +70,10 @@ export const Product = z.object({
   sections: z.array(ProductSection).default([]),
   gallery: z.array(MediaItem).min(1),
   hero: MediaItem,
-  priceByn: z.number().int().positive().optional(),
+  priceByn: z.preprocess(
+    (v) => (v === 0 || v === null ? undefined : v),
+    z.number().int().positive().optional(),
+  ),
   pricingTiers: z.array(PricingTier).default([]),
   badge: z.enum(["new", "hit", "order-only"]).optional(),
   published: z.boolean().default(true),
