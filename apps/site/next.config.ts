@@ -18,12 +18,8 @@ const nextConfig: NextConfig = {
     loadPaths: [path.resolve(__dirname, "src")],
   },
 
-  // turbopack.root = корень монорепо (apps/site + packages/*).
-  // Нужен чтобы Turbopack видел packages/pb-schemas через tsconfig paths.
-  // В Docker: /app; локально: корень монорепо.
-  turbopack: {
-    root: path.resolve(__dirname, "../.."),
-  },
 };
+// Note: turbopack.root was removed — Turbopack in production breaks next/font/google
+// (Turbopack build). transpilePackages handles @istok/pb-schemas via webpack.
 
 export default nextConfig;
