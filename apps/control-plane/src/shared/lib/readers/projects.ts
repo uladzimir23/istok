@@ -23,12 +23,22 @@ export async function getProjects(): Promise<ProjectRow[]> {
   });
 }
 
+export async function getProject(id: string): Promise<ProjectRow> {
+  const record = await pb.collection("projects").getOne(id);
+  const result = Project.safeParse(record);
+  if (result.success) return { raw: record, parsed: result.data, errors: [] };
+  const errors = result.error.issues.map((i) => `[${i.path.join(".")}] ${i.message}`);
+  return { raw: record, parsed: null, errors };
+}
+
 export interface ProjectPatch {
   objectType?: string;
   city?: string;
   year?: number;
   summary?: string;
   published?: boolean;
+  order?: number;
+  delivered?: string;
 }
 
 export async function updateProject(id: string, patch: ProjectPatch): Promise<void> {

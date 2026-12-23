@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { KpiCard, Badge, PageHeader, Spinner } from "@istok/design-system";
+import { KpiCard, Badge, Spinner } from "@istok/design-system";
+import { PageHeader } from "@/widgets/page-header";
 import { getProducts } from "@/shared/lib/readers/products";
 import { getProjects } from "@/shared/lib/readers/projects";
 import { getLeads } from "@/shared/lib/readers/leads";

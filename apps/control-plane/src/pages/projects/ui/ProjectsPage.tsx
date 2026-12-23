@@ -1,5 +1,5 @@
-import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "react-router";
 import {
   Badge,
   Button,
@@ -7,17 +7,17 @@ import {
   DataTable,
   type DataTableColumn,
   Empty,
-  PageHeader,
   Spinner,
   confirm,
   toast,
 } from "@istok/design-system";
+import { PageHeader } from "@/widgets/page-header";
+import { Hero } from "@/shared/ui/Hero";
 import {
   getProjects,
   deleteProject,
   type ProjectRow,
 } from "@/shared/lib/readers/projects";
-import { ProjectSheet } from "./ProjectSheet";
 
 const COLUMNS: DataTableColumn<ProjectRow>[] = [
   {
@@ -74,7 +74,7 @@ const COLUMNS: DataTableColumn<ProjectRow>[] = [
 
 export function ProjectsPage() {
   const qc = useQueryClient();
-  const [editing, setEditing] = useState<ProjectRow | null>(null);
+  const navigate = useNavigate();
 
   const { data, isLoading, error } = useQuery({
     queryKey: ["projects"],
@@ -105,8 +105,15 @@ export function ProjectsPage() {
   return (
     <>
       <PageHeader
+        eyebrow="Контент"
         title="Проекты"
-        subtitle={data ? `${data.length} проектов` : undefined}
+        meta={data ? `${data.length} проектов` : undefined}
+      />
+
+      <Hero
+        eyebrow="Контент"
+        title="Проекты"
+        meta={data ? `${data.length} проектов` : undefined}
       />
 
       {isLoading && <Spinner size="lg" />}
@@ -133,7 +140,7 @@ export function ProjectsPage() {
           columns={COLUMNS}
           rowKey={(row) => String(row.raw["id"])}
           pageSize={25}
-          onRowClick={setEditing}
+          onRowClick={(row) => navigate(`/projects/${row.raw["id"]}`)}
           actionsRender={(row) => (
             <Button
               variant="ghost"
@@ -146,7 +153,6 @@ export function ProjectsPage() {
         />
       )}
 
-      <ProjectSheet row={editing} onClose={() => setEditing(null)} />
     </>
   );
 }

@@ -1,61 +1,324 @@
-.toolbar {
+// ── Three-column layout ───────────────────────────────────────────
+.layout {
+  display: flex;
+  gap: var(--space-3, 0.75rem);
+  align-items: start;
+  padding: 0 var(--space-3, 0.75rem) var(--space-3, 0.75rem);
+}
+
+// ── Sticky nav panels wrapper ─────────────────────────────────────
+.navPanels {
+  display: flex;
+  gap: var(--space-3, 0.75rem);
+  align-items: start;
+  flex-shrink: 0;
+  position: sticky;
+  top: 64px;
+  align-self: start;
+}
+
+// ── Shared panel base ─────────────────────────────────────────────
+.panel {
+  padding: var(--space-3, 0.75rem);
+  background: var(--frosted-bg);
+  backdrop-filter: var(--frosted-blur);
+  -webkit-backdrop-filter: var(--frosted-blur);
+  border-radius: var(--radius-xl, 16px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 0.5rem);
+  overflow: hidden;
+  transition: background var(--dur, 0.15s), box-shadow var(--dur, 0.15s);
+
+  &:hover {
+    background:
+      linear-gradient(
+        color-mix(in srgb, var(--blue, #0055ff) 1.5%, transparent),
+        color-mix(in srgb, var(--blue, #0055ff) 1.5%, transparent)
+      ),
+      var(--frosted-bg);
+    box-shadow:
+      0 6px 14px -8px color-mix(in srgb, var(--blue-dark, #0040cc) 8%, rgba(0, 0, 0, 0.04)),
+      0 1px 3px -1px rgba(0, 0, 0, 0.03),
+      inset 0 0 0 1px color-mix(in srgb, var(--blue-dark, #0040cc) 2.5%, transparent);
+  }
+}
+
+.statusPanel {
+  min-width: 160px;
+  width: fit-content;
+  max-width: 220px;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.leadsPanel {
+  width: 260px;
+  flex-shrink: 0;
+  max-height: var(--panel-max-h, calc(100dvh - 88px));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+// ── Third column: detail ──────────────────────────────────────────
+.detailPanel {
+  flex: 1;
+  min-width: 0;
+}
+
+// ── Panel header label ────────────────────────────────────────────
+.panelLabelRow {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 16px;
-  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px 2px;
+  border-bottom: 1px solid var(--hairline);
 }
 
-.actions {
-  margin-left: auto;
+.panelLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
 }
 
-.statusRow {
+.addBtn {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: var(--blue, #0055ff);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity var(--dur-fast) var(--ease-io);
+
+  &:hover { opacity: 1; }
+}
+
+// ── Scroll-fade wrapper ───────────────────────────────────────────
+.fadeWrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.scrollArrow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--card, #fff);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  color: var(--ink-muted);
+  cursor: pointer;
+  z-index: 3;
+  padding: 0;
+  transition: color var(--dur, 0.15s), border-color var(--dur, 0.15s), box-shadow var(--dur, 0.15s);
+
+  &:hover {
+    color: var(--ink-strong);
+    border-color: color-mix(in srgb, var(--ink) 20%, transparent);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.scrollArrowUp   { top: 2px; }
+.scrollArrowDown { bottom: 2px; }
+
+.navList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+// ── Empty state ───────────────────────────────────────────────────
+.panelEmpty {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-faint);
+  padding: var(--space-2, 0.5rem);
+  text-align: center;
+}
+
+// ── Lead list item ────────────────────────────────────────────────
+.leadItem {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
-}
-
-.statusLabel {
-  color: var(--text-3);
-}
-
-.statusBtn {
-  padding: 4px 10px;
-  border-radius: var(--radius-sm, 4px);
-  border: 1px solid var(--border-1);
-  background: transparent;
-  color: var(--text-2);
-  font-size: 12px;
+  width: 100%;
+  padding: 6px var(--space-2, 0.5rem);
+  border-radius: var(--radius-md, 8px);
+  background: none;
+  border: none;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  text-align: start;
+  transition: background var(--dur, 0.15s);
 
-  &:hover { background: var(--surface-2); }
-
-  &[data-active] {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
+  &:hover {
+    background: color-mix(in srgb, var(--ink) 4%, transparent);
   }
 
-  &:disabled { opacity: 0.5; cursor: not-allowed; }
+  &[data-active] {
+    background: color-mix(in srgb, var(--blue, #0055ff) 10%, transparent);
+  }
 }
 
-.phone {
-  color: var(--accent);
+.leadDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--ink-faint);
+
+  &[data-status="new"]      { background: var(--warn, #ca8a04); }
+  &[data-status="progress"] { background: var(--ink-muted); }
+  &[data-status="done"]     { background: var(--ok, #16a34a); }
+}
+
+.leadInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.leadName {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  .leadItem[data-active] & { color: var(--blue, #0055ff); }
+}
+
+.leadMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.leadPhone {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.leadDate {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+// ── Lead hero card ────────────────────────────────────────────────
+.leadHero {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 20px;
+  min-height: 100px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius-lg, 16px);
+  background: var(--surface);
+  margin-bottom: var(--space-3, 0.75rem);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--ink) 8%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+    pointer-events: none;
+  }
+}
+
+.leadHeroBody {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.leadHeroEyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.leadHeroName {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(22px, 3vw, 36px);
+  color: var(--ink-strong);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.leadHeroMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.leadHeroPhone {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
   text-decoration: none;
-  font-size: 13px;
 
-  &:hover { text-decoration: underline; }
+  &:hover { color: var(--ink); }
 }
 
-.slug {
-  font-family: var(--font-mono, monospace);
+.leadHeroSlug {
+  font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--text-2);
-}
-
-.muted {
-  color: var(--text-4, var(--text-3));
+  color: var(--ink-faint);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  border-radius: var(--radius-sm, 4px);
+  padding: 1px 6px;
 }

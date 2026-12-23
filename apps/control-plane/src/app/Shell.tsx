@@ -76,7 +76,7 @@ export function Shell() {
           </div>
         </div>
 
-        <div className={styles.content} key={location.pathname}>
+        <div className={styles.content} key={location.pathname.split("/")[1]} data-layout-content>
           <Outlet />
         </div>
       </main>

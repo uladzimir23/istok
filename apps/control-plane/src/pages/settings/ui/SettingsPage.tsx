@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Button, Callout, PageHeader } from "@istok/design-system";
+import { Button, Callout } from "@istok/design-system";
+import { PageHeader } from "@/widgets/page-header";
 import styles from "./SettingsPage.module.scss";
 
 type RebuildState = "idle" | "pending" | "ok" | "error";

@@ -1,0 +1,494 @@
+// ── Product hero card ─────────────────────────────────────────────
+.productHero {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 20px;
+  min-height: 120px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius-lg, 16px);
+  background: var(--surface);
+  margin-bottom: var(--space-3, 0.75rem);
+}
+
+.productHero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--ink) 8%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+
+.productHeroBody {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.productHeroEyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.productHeroName {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(22px, 3vw, 40px);
+  color: var(--ink-strong);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.productHeroMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.productHeroSlug {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-faint);
+  letter-spacing: 0.03em;
+}
+
+.productHeroRight {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+.productHeroPrice {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink-strong);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.productHeroThumb {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-md, 8px);
+  object-fit: cover;
+  border: 1px solid var(--hairline);
+}
+
+.productHeroThumbEmpty {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-md, 8px);
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  border: 1px dashed var(--hairline);
+}
+
+.productHeroActions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-top: 6px;
+}
+
+.heroActionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm, 4px);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--ink-faint);
+  text-decoration: none;
+  transition: background var(--dur, 0.15s), color var(--dur, 0.15s);
+
+  &:hover {
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+    color: var(--ink);
+  }
+}
+
+// ── Three-column layout ───────────────────────────────────────────
+.layout {
+  display: flex;
+  gap: var(--space-3, 0.75rem);
+  align-items: start;
+  padding: 0 var(--space-3, 0.75rem) var(--space-3, 0.75rem);
+}
+
+// ── Sticky nav panels wrapper (cat + prod) ────────────────────────
+.navPanels {
+  display: flex;
+  gap: var(--space-3, 0.75rem);
+  align-items: start;
+  flex-shrink: 0;
+  position: sticky;
+  top: 64px;
+  align-self: start;
+}
+
+// ── Shared panel base ─────────────────────────────────────────────
+.panel {
+  padding: var(--space-3, 0.75rem);
+  background: var(--frosted-bg);
+  backdrop-filter: var(--frosted-blur);
+  -webkit-backdrop-filter: var(--frosted-blur);
+  border-radius: var(--radius-xl, 16px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 0.5rem);
+  overflow: hidden;
+  transition: background var(--dur, 0.15s), box-shadow var(--dur, 0.15s);
+
+  &:hover {
+    background:
+      linear-gradient(
+        color-mix(in srgb, var(--blue, #0055ff) 1.5%, transparent),
+        color-mix(in srgb, var(--blue, #0055ff) 1.5%, transparent)
+      ),
+      var(--frosted-bg);
+    box-shadow:
+      0 6px 14px -8px color-mix(in srgb, var(--blue-dark, #0040cc) 8%, rgba(0, 0, 0, 0.04)),
+      0 1px 3px -1px rgba(0, 0, 0, 0.03),
+      inset 0 0 0 1px color-mix(in srgb, var(--blue-dark, #0040cc) 2.5%, transparent);
+  }
+}
+
+.catPanel {
+  min-width: 180px;
+  width: fit-content;
+  max-width: 260px;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.prodPanel {
+  width: 260px;
+  flex-shrink: 0;
+  // JS sets --panel-max-h on parent .navPanels based on current rect.top
+  max-height: var(--panel-max-h, calc(100dvh - 88px));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+// ── Third column: edit detail ─────────────────────────────────────
+.detailPanel {
+  flex: 1;
+  min-width: 0;
+}
+
+// ── Panel header label ────────────────────────────────────────────
+.panelLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  padding: 0 2px 2px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+// ── Scroll-fade + arrow wrapper ───────────────────────────────────
+// mask-image is applied inline on .navList; this wrapper just provides
+// position: relative for the absolute arrow buttons.
+.fadeWrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+// Up / down scroll arrow buttons (same pattern as site's CategoryNav arrows)
+.scrollArrow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--card, #fff);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  color: var(--ink-muted);
+  cursor: pointer;
+  z-index: 3;
+  padding: 0;
+  transition: color var(--dur, 0.15s), border-color var(--dur, 0.15s), box-shadow var(--dur, 0.15s);
+
+  &:hover {
+    color: var(--ink-strong);
+    border-color: color-mix(in srgb, var(--ink) 20%, transparent);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.scrollArrowUp   { top: 2px; }
+.scrollArrowDown { bottom: 2px; }
+
+// ── Scrollable list inside panels ────────────────────────────────
+.navList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+// ── Panel footer actions ──────────────────────────────────────────
+.panelActions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: var(--space-2, 0.5rem);
+  border-top: 1px solid var(--hairline);
+}
+
+// Panel action buttons — on hover, fade out base bg/border so only ::before pseudo shows.
+.panelBtn {
+  // background isn't in .btn's default transition list — add it here
+  transition:
+    color var(--dur-fast) var(--ease-io),
+    border-color var(--dur) var(--ease-io),
+    background-color var(--dur) var(--ease-io),
+    transform var(--dur-fast) var(--ease-io);
+
+  &:hover:not(:disabled),
+  &:focus-visible:not(:disabled) {
+    background: transparent !important;
+    border-color: transparent !important;
+  }
+
+  &:hover:not(:disabled)::before,
+  &:focus-visible:not(:disabled)::before {
+    box-shadow: none !important;
+  }
+}
+
+// ── Inline add-product form ───────────────────────────────────────
+.addProdForm {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: var(--space-2, 0.5rem);
+  border-top: 1px solid var(--hairline);
+}
+
+.addProdFormRow {
+  display: flex;
+  gap: 6px;
+}
+
+// ── Inline add-category form ──────────────────────────────────────
+.addCatForm {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: var(--space-2, 0.5rem);
+  border-top: 1px solid var(--hairline);
+}
+
+.addCatFormRow {
+  display: flex;
+  gap: 6px;
+}
+
+
+// ── Category row: chip + collapse toggle ─────────────────────────
+.catRow {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+
+  > :first-child {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.subcatToggle {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm, 4px);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--ink-faint);
+  transition: color var(--dur, 0.15s), background var(--dur, 0.15s);
+
+  &:hover {
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+    color: var(--ink);
+  }
+}
+
+// ── Subcategory group (indented under category) ───────────────────
+.subcatGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 10px;
+  margin-left: 8px;
+  margin-top: 4px;
+  border-left: 1px solid var(--hairline);
+}
+
+// Inline add-subcat form (inside subcatGroup)
+.addSubcatForm {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.addSubcatFormRow {
+  display: flex;
+  gap: 4px;
+  flex-direction: column;
+}
+
+// ── Product nav item ──────────────────────────────────────────────
+.prodItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px var(--space-2, 0.5rem);
+  border-radius: var(--radius-md, 8px);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: start;
+  transition: background var(--dur, 0.15s);
+
+  &:hover {
+    background: color-mix(in srgb, var(--ink) 4%, transparent);
+  }
+
+  &[data-active] {
+    background: color-mix(in srgb, var(--blue, #0055ff) 10%, transparent);
+  }
+}
+
+.prodDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--ink-faint);
+
+  &[data-state="ok"]    { background: var(--ok, #16a34a); }
+  &[data-state="draft"] { background: var(--warn, #ca8a04); }
+  &[data-state="error"] { background: var(--danger, #dc2626); }
+}
+
+.prodInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.prodName {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  .prodItem[data-active] & {
+    color: var(--blue, #0055ff);
+  }
+}
+
+.prodMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.prodSlug {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-faint);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.prodPrice {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+// ── Category group in product list ───────────────────────────────
+.prodGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.prodGroupLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  padding: 8px 8px 2px;
+}
+
+// ── Empty state inside panel ──────────────────────────────────────
+.panelEmpty {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-faint);
+  padding: var(--space-2, 0.5rem) var(--space-2, 0.5rem);
+  text-align: center;
+}

@@ -92,7 +92,7 @@
 }
 
 .content {
-  padding: var(--space-5, 1.25rem) var(--space-6, 1.5rem);
+  padding: var(--space-2, 1.25rem) var(--space-2, 1.5rem);
   flex: 1;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -100,7 +100,7 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: var(--space-5, 1.25rem);
+  gap: var(--space-2, 1.25rem);
   min-height: 0;
 }
 
