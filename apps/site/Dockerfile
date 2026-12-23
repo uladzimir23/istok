@@ -21,6 +21,8 @@ FROM oven/bun:1.3-alpine AS exporter
 WORKDIR /app/apps/site
 COPY apps/site/ /app/apps/site/
 COPY --from=deps /app/apps/site/node_modules ./node_modules
+# pocketbase is hoisted to root by Bun (shared by site/admin/control-plane); copy both levels
+COPY --from=deps /app/node_modules /app/node_modules
 # pb-schemas is a workspace symlink in node_modules → needs the real package at /app/packages/pb-schemas
 COPY packages/pb-schemas /app/packages/pb-schemas
 ARG PB_URL=http://127.0.0.1:8090
