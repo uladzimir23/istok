@@ -38,6 +38,8 @@ COPY apps/site/ /app/apps/site/
 # packages/ нужны для @istok/pb-schemas (tsconfig path alias указывает туда).
 # SCSS design-system теперь в apps/site/src/shared/design-system/ (ADR-016).
 COPY packages/ /app/packages/
+# pb-schemas node_modules (zod) stripped by dockerignore — restore from deps stage
+COPY --from=deps /app/packages/pb-schemas/node_modules /app/packages/pb-schemas/node_modules
 COPY --from=deps /app/apps/site/node_modules /app/apps/site/node_modules
 # Bun may hoist some packages to root on Linux; include root node_modules for walkup resolution
 COPY --from=deps /app/node_modules /app/node_modules
