@@ -39,15 +39,19 @@ COPY apps/site/ /app/apps/site/
 # SCSS design-system теперь в apps/site/src/shared/design-system/ (ADR-016).
 COPY packages/ /app/packages/
 COPY --from=deps /app/apps/site/node_modules /app/apps/site/node_modules
+# Bun may hoist some packages to root on Linux; include root node_modules for walkup resolution
+COPY --from=deps /app/node_modules /app/node_modules
 # PB-снапшоты и скачанные фото из стадии exporter
 COPY --from=exporter /app/apps/site/.pb ./.pb
 COPY --from=exporter /app/apps/site/public/images/pb ./public/images/pb
 ENV NEXT_TELEMETRY_DISABLED=1
+# Both .bin dirs ensure next is found regardless of Bun's hoisting (Linux vs macOS may differ).
+ENV PATH="/app/apps/site/node_modules/.bin:/app/node_modules/.bin:${PATH}"
 # NEXT_PUBLIC_* бакутся в статику на билде — передаются через ARG → ENV.
 ARG NEXT_PUBLIC_PB_URL
 ENV NEXT_PUBLIC_PB_URL=$NEXT_PUBLIC_PB_URL
 # cwd = /app/apps/site → next.config.ts: output:"export" → /app/apps/site/out.
-RUN node_modules/.bin/next build
+RUN next build
 
 # ─── Stage 4: serve (nginx:alpine раздаёт static export) ─────────────────────
 FROM nginx:alpine AS runner
