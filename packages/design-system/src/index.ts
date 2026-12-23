@@ -16,10 +16,8 @@ export { Eyebrow } from './primitives/Eyebrow/Eyebrow.tsx';
 export { Switch } from './primitives/Switch/Switch.tsx';
 export { Select } from './primitives/Select/Select.tsx';
 export type { SelectOption, SelectProps } from './primitives/Select/Select.tsx';
-export { Combobox } from './primitives/Combobox/Combobox.tsx';
-export type { ComboboxOption, ComboboxProps } from './primitives/Combobox/Combobox.tsx';
-export { MultiCombobox } from './primitives/MultiCombobox/MultiCombobox.tsx';
-export type { MultiComboboxOption, MultiComboboxProps } from './primitives/MultiCombobox/MultiCombobox.tsx';
+export { TagInput } from './primitives/TagInput/TagInput.tsx';
+export type { TagInputProps } from './primitives/TagInput/TagInput.tsx';
 export { Checkbox } from './primitives/Checkbox/Checkbox.tsx';
 export { Radio } from './primitives/Radio/Radio.tsx';
 export { Spinner } from './primitives/Spinner/Spinner.tsx';
@@ -65,6 +63,12 @@ export { Empty } from './composites/feedback/Empty/Empty.tsx';
 
 // form/ — form-specific composites
 export { PasswordInput } from './composites/form/PasswordInput/PasswordInput.tsx';
+export { Repeater } from './composites/form/Repeater/Repeater.tsx';
+export type { RepeaterProps } from './composites/form/Repeater/Repeater.tsx';
+export { FieldRow } from './composites/form/FieldRow/FieldRow.tsx';
+export type { FieldRowProps } from './composites/form/FieldRow/FieldRow.tsx';
+export { MediaItemInput } from './composites/form/MediaItemInput/MediaItemInput.tsx';
+export type { MediaItemInputProps, MediaItemValue } from './composites/form/MediaItemInput/MediaItemInput.tsx';
 
 // nav/ — navigation, wayfinding
 export { PageHeader, type PageHeaderProps } from './composites/nav/PageHeader/PageHeader.tsx';

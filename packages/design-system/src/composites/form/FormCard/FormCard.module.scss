@@ -24,8 +24,8 @@
 .cardFields {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-4) 20px;
+  gap: var(--space-3);
+  padding: var(--space-3) 16px;
 }
 
 // ── FormField ────────────────────────────────────────────────────
@@ -48,7 +48,8 @@
   font-size: 9px;
   color: var(--ink-faint);
   line-height: 1.4;
-  margin-left: 8px;
+  margin-left: 6px;
+  font-weight: 400;
 }
 
 .fieldError {

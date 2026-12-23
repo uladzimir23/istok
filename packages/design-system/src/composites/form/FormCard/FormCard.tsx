@@ -15,7 +15,7 @@ export function FormCard({ title, children }: FormCardProps) {
 }
 
 export interface FormFieldProps {
-  label: ReactNode;
+  label?: ReactNode;
   hint?: ReactNode;
   error?: ReactNode;
   children: ReactNode;
@@ -23,10 +23,14 @@ export interface FormFieldProps {
 export function FormField({ label, hint, error, children }: FormFieldProps) {
   return (
     <div className={styles.field}>
-      <div className={styles.fieldLabel}>{label}</div>
+      {(label || hint) && (
+        <div className={styles.fieldLabel}>
+          {label}
+          {hint && <span className={styles.fieldHint}>{hint}</span>}
+        </div>
+      )}
       {children}
       {error && <div className={styles.fieldError}>{error}</div>}
-      {hint && <div className={styles.fieldHint}>{hint}</div>}
     </div>
   );
 }

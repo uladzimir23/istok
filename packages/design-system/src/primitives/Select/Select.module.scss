@@ -1,4 +1,5 @@
-// Select — trigger + field (list/item стили в Listbox/).
+// Select — trigger + field wrapper.
+// Visual layer (border, shadow, menu) delegated to Dropdown variant="field".
 
 .field {
   display: grid;
@@ -27,25 +28,16 @@
   color: var(--danger);
 }
 
-.select {
-  position: relative;
-  isolation: isolate;
+// ── Dropdown wrapper ──────────────────────────────────────────────
+.dropdown {
+  width: 100%;
 }
 
-// Hidden native <select> — для form submissions (рендерится только при name prop).
-.hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
-  pointer-events: none;
+.dropdownError > :first-child {
+  border-color: var(--danger);
 }
 
-// ── Trigger button ────────────────────────────────────────────────
+// ── Trigger button (borderless — Dropdown field variant owns the border) ──
 .trigger {
   display: flex;
   align-items: center;
@@ -53,37 +45,20 @@
   gap: 8px;
   width: 100%;
   padding: var(--input-pad-y) var(--input-pad-x);
-  background-color: var(--card);
-  border: 1px solid var(--hairline-soft);
-  border-radius: var(--radius-md);
+  background: transparent;
+  border: 0;
   font-family: var(--font-sans);
   font-size: var(--fs-sm);
   color: var(--ink);
   cursor: pointer;
   text-align: left;
-  outline: 3px solid transparent;
-  outline-offset: 0;
-  transition:
-    background-color var(--dur-slow) var(--ease),
-    border-color var(--dur-slow) var(--ease),
-    outline-color var(--dur-slow) var(--ease);
+  outline: none;
   box-sizing: border-box;
-}
-
-.trigger:hover:not(:disabled):not([data-open='true']) {
-  background-color: var(--surface);
-  border-color: var(--hairline);
-}
-
-.trigger:focus-visible,
-.select[data-open='true'] .trigger {
-  border-color: var(--accent);
-  outline-color: var(--accent-tint);
+  min-width: 0;
 }
 
 .trigger:disabled {
   cursor: not-allowed;
-  background-color: var(--surface);
   color: var(--ink-muted);
 }
 
@@ -99,13 +74,6 @@
   font-size: var(--fs-body);
 }
 
-.trigger[data-error] {
-  border-color: var(--danger);
-}
-.trigger[data-error]:focus-visible {
-  outline-color: var(--danger-tint);
-}
-
 .trigger[data-empty] .value {
   color: var(--ink-faint);
 }
@@ -119,9 +87,19 @@
 
 .chev {
   display: inline-flex;
+  flex-shrink: 0;
   color: var(--ink-muted);
-  transition: transform var(--dur-fast) var(--ease);
 }
-.select[data-open='true'] .chev {
-  transform: rotate(180deg);
+
+// Hidden native <select> — для form submissions (рендерится только при name prop).
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+  pointer-events: none;
 }

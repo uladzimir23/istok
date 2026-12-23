@@ -1,0 +1,72 @@
+.repeater {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 0.5rem);
+}
+
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2, 0.5rem);
+  padding: var(--space-2, 0.5rem);
+  padding-right: 28px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--hairline);
+  background: color-mix(in srgb, var(--ink) 2%, transparent);
+}
+
+.removeBtn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: none;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-faint);
+  transition: background var(--dur, 0.15s), color var(--dur, 0.15s), border-color var(--dur, 0.15s);
+
+  &:hover {
+    background: var(--danger, #dc2626);
+    color: #fff;
+    border-color: transparent;
+  }
+}
+
+.empty {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-faint);
+  text-align: center;
+  padding: var(--space-2, 0.5rem);
+}
+
+.addBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 6px;
+  border-radius: var(--radius-md, 8px);
+  background: none;
+  border: 1px dashed var(--hairline);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--ink-muted);
+  transition: background var(--dur, 0.15s), color var(--dur, 0.15s), border-style var(--dur, 0.15s);
+
+  &:hover {
+    background: color-mix(in srgb, var(--ink) 4%, transparent);
+    color: var(--ink);
+    border-style: solid;
+  }
+}

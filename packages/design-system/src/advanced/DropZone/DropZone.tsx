@@ -18,7 +18,6 @@ const DefaultIcon = () => (
   </svg>
 );
 
-// brand-lab .drop-zone canon — drag-drop upload с icon + title + browse.
 export function DropZone({
   accept,
   multiple = false,
@@ -54,9 +53,11 @@ export function DropZone({
         onChange={(e) => e.target.files && onFiles(e.target.files)}
       />
       <span className={styles.icon}>{icon}</span>
-      <h4 className={styles.title}>{title}</h4>
-      {description && <p className={styles.description}>{description}</p>}
-      <span className={styles.browse}>{browseLabel}</span>
+      <span className={styles.body}>
+        <span className={styles.title}>{title}</span>
+        {description && <span className={styles.description}>{description}</span>}
+        <span className={styles.browse}>{browseLabel}</span>
+      </span>
     </label>
   );
 }
