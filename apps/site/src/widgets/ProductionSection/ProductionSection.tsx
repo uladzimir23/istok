@@ -14,12 +14,12 @@ interface Step {
 const STEPS: Step[] = [
   {
     num: "02", title: "Каркас и сборка",
-    image: "/images/production/step-02.jpg",
+    image: "/videos/production-step-02-poster.jpg",
     video: "/videos/production-step-02.mp4",
     poster: "/videos/production-step-02-poster.jpg",
   },
-  { num: "03", title: "Обивка и отделка",    image: "/images/production/step-03.jpg", video: "/videos/production-step-03.mp4", poster: "/videos/production-step-03-poster.jpg" },
-  { num: "04", title: "Контроль и отгрузка", image: "/images/production/step-04.jpg", video: "/videos/production-step-04.mp4", poster: "/videos/production-step-04-poster.jpg" },
+  { num: "03", title: "Обивка и отделка",    image: "/videos/production-step-03-poster.jpg", video: "/videos/production-step-03.mp4", poster: "/videos/production-step-03-poster.jpg" },
+  { num: "04", title: "Контроль и отгрузка", image: "/videos/production-step-04-poster.jpg", video: "/videos/production-step-04.mp4", poster: "/videos/production-step-04-poster.jpg" },
 ];
 
 export function ProductionSection() {

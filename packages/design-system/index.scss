@@ -1,0 +1,3 @@
+// SCSS entry point for apps that import via loadPaths (e.g. apps/admin).
+// Forwards tokens + reset + base styles.
+@forward 'src/styles/global';
