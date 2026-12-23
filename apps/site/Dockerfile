@@ -47,7 +47,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ARG NEXT_PUBLIC_PB_URL
 ENV NEXT_PUBLIC_PB_URL=$NEXT_PUBLIC_PB_URL
 # cwd = /app/apps/site → next.config.ts: output:"export" → /app/apps/site/out.
-RUN npx next build
+RUN node_modules/.bin/next build
 
 # ─── Stage 4: serve (nginx:alpine раздаёт static export) ─────────────────────
 FROM nginx:alpine AS runner
